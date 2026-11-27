@@ -1,0 +1,160 @@
+# ---- mensajeria-workflows-durables ----
+- id: ejecucion-durable
+  termino: Ejecución durable
+  tipo: concepto
+  definicion: Modelo en el que la plataforma guarda el progreso de una función paso a paso, de modo que si el proceso muere otra máquina continúa desde el último paso completado en vez de empezar de cero.
+  ejemplo: "Un workflow de desembolso que espera 48 horas la decisión de un analista y sobrevive a varios reinicios de los servidores."
+  area: mensajeria
+  leccion: mensajeria-workflows-durables
+  coincidencias: [ejecución durable, Ejecución durable, durable execution, workflow durable, workflows durables, Workflows durables]
+  relacionados: [temporal, historial-de-eventos, replay, saga]
+- id: temporal
+  termino: Temporal
+  tipo: concepto
+  definicion: Plataforma de código abierto (también ofrecida como servicio, Temporal Cloud) para workflows durables. Tu código corre en tus workers y el servidor guarda el historial, los timers y las colas de tareas.
+  area: mensajeria
+  leccion: mensajeria-workflows-durables
+  coincidencias: [Temporal]
+  relacionados: [ejecucion-durable, task-queue, worker-versioning]
+- id: historial-de-eventos
+  termino: Historial de eventos
+  tipo: concepto
+  definicion: Registro ordenado de todo lo que le pasó a una ejecución de workflow (actividades programadas y completadas, timers, señales). Es la fuente de verdad para reconstruir su estado después de una caída.
+  area: mensajeria
+  leccion: mensajeria-workflows-durables
+  coincidencias: [historial de eventos, Historial de eventos]
+  relacionados: [replay, ejecucion-durable]
+- id: replay
+  termino: Replay
+  tipo: concepto
+  definicion: Volver a ejecutar o reprocesar algo que ya ocurrió a partir de su registro. En un workflow durable, reejecutar el código contra el historial para reconstruir el estado; en Kafka, releer mensajes desde un offset anterior.
+  area: mensajeria
+  leccion: mensajeria-workflows-durables
+  coincidencias: [replay, Replay]
+  relacionados: [historial-de-eventos, determinismo, redrive]
+- id: determinismo
+  termino: Determinismo
+  tipo: concepto
+  definicion: Propiedad de un código que, con las mismas entradas, toma siempre las mismas decisiones y produce los mismos resultados. Los workflows durables lo exigen para que el replay reconstruya el estado sin desviarse.
+  ejemplo: "Usar workflow.now() en vez de datetime.now() dentro de un workflow de Temporal."
+  area: mensajeria
+  leccion: mensajeria-workflows-durables
+  coincidencias: [determinismo, Determinismo, determinista, deterministas, no determinismo]
+  relacionados: [replay]
+- id: actividad-workflow
+  termino: Actividad (workflow)
+  tipo: concepto
+  definicion: Función con efectos externos (llamar una API, escribir en la base de datos) que un workflow invoca. Se ejecuta al menos una vez y se reintenta según una política, así que debe ser idempotente.
+  area: mensajeria
+  leccion: mensajeria-workflows-durables
+  coincidencias: [actividades idempotentes, Actividades idempotentes]
+  relacionados: [idempotencia, ejecucion-durable]
+- id: task-queue
+  termino: Task queue
+  tipo: concepto
+  definicion: Cola con nombre de la que los workers de Temporal toman tareas de workflow y de actividad. El cliente indica en qué task queue iniciar un workflow.
+  area: mensajeria
+  leccion: mensajeria-workflows-durables
+  coincidencias: [task queue, task queues]
+  relacionados: [temporal, worker]
+- id: continue-as-new
+  termino: Continue-As-New
+  tipo: concepto
+  definicion: Operación que cierra una ejecución de workflow y abre otra con el mismo id y el estado actual como entrada, para que el historial no crezca sin límite en procesos de semanas o años.
+  area: mensajeria
+  leccion: mensajeria-workflows-durables
+  coincidencias: [Continue-As-New]
+  relacionados: [historial-de-eventos, worker-versioning]
+- id: worker-versioning
+  termino: Worker Versioning
+  tipo: concepto
+  definicion: Mecanismo de Temporal (GA desde marzo de 2026) que identifica cada despliegue de workers como una versión, para que un workflow termine en el código donde empezó (PINNED) o pase al nuevo (AUTO_UPGRADE).
+  area: mensajeria
+  leccion: mensajeria-workflows-durables
+  coincidencias: [Worker Versioning]
+  relacionados: [temporal, replay, continue-as-new]
+- id: codec-payloads
+  termino: Codec de payloads
+  tipo: concepto
+  definicion: Componente del worker y del cliente que cifra (o comprime) los argumentos y resultados antes de enviarlos al servidor de workflows, para que el historial no guarde datos personales en claro.
+  area: mensajeria
+  leccion: mensajeria-workflows-durables
+  coincidencias: [codec de payloads, codec propio]
+  relacionados: [temporal, historial-de-eventos]
+- id: step-functions
+  termino: Step Functions
+  tipo: concepto
+  definicion: Servicio gestionado de AWS que orquesta pasos definidos como máquina de estados en JSON (ASL). Los flujos Standard pueden durar hasta un año; los Express, hasta 5 minutos.
+  area: mensajeria
+  leccion: mensajeria-workflows-durables
+  coincidencias: [Step Functions, AWS Step Functions]
+  relacionados: [ejecucion-durable, durable-functions]
+- id: durable-functions
+  termino: Durable Functions
+  tipo: concepto
+  definicion: Extensión de Azure Functions para escribir orquestaciones con estado en código (C#, JavaScript/TypeScript, Python, Java) usando historial y replay, con las mismas reglas de determinismo que Temporal.
+  area: mensajeria
+  leccion: mensajeria-workflows-durables
+  coincidencias: [Durable Functions, Azure Durable Functions]
+  relacionados: [ejecucion-durable, step-functions]
+- id: restate
+  termino: Restate
+  tipo: concepto
+  definicion: Servidor ligero de ejecución durable que guarda un diario de cada invocación y ofrece estado, timers y llamadas entre servicios durables, con SDK para TypeScript, Java, Kotlin, Python, Go y Rust, entre otros.
+  area: mensajeria
+  leccion: mensajeria-workflows-durables
+  coincidencias: [Restate]
+  relacionados: [ejecucion-durable, temporal]
+
+# ---- mensajeria-operacion-observabilidad ----
+- id: traceparent
+  termino: traceparent
+  tipo: concepto
+  definicion: Header del estándar W3C Trace Context con la versión, el id de la traza, el id del span padre y los flags de muestreo. Viaja en peticiones HTTP y en headers o atributos de mensajes para unir una traza entre servicios.
+  ejemplo: "traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"
+  area: mensajeria
+  leccion: mensajeria-operacion-observabilidad
+  coincidencias: [traceparent]
+  relacionados: [propagacion-de-contexto, traza, w3c]
+- id: propagacion-de-contexto
+  termino: Propagación de contexto
+  tipo: concepto
+  definicion: Copiar el contexto de la traza (traceparent, tracestate, baggage) en los headers de una petición o de un mensaje, para que el siguiente servicio relacione su trabajo con la operación que lo originó.
+  area: mensajeria
+  leccion: mensajeria-operacion-observabilidad
+  coincidencias: [propagación de contexto, Propagación de contexto, propagar el contexto, Propagar el contexto]
+  relacionados: [traceparent, baggage, opentelemetry]
+- id: baggage
+  termino: Baggage
+  tipo: concepto
+  definicion: Pares clave-valor que OpenTelemetry propaga junto con el contexto de la traza a todos los servicios de la cadena. Nunca debe llevar datos personales ni secretos.
+  area: mensajeria
+  leccion: mensajeria-operacion-observabilidad
+  coincidencias: [baggage]
+  relacionados: [propagacion-de-contexto, traceparent]
+- id: redrive
+  termino: Redrive
+  tipo: concepto
+  definicion: Devolver los mensajes de una DLQ a la cola original (o a otra) para reprocesarlos después de corregir la causa del fallo, idealmente con tasa limitada.
+  ejemplo: "StartMessageMoveTask de SQS moviendo la DLQ a su cola de origen a 10 mensajes por segundo."
+  area: mensajeria
+  leccion: mensajeria-operacion-observabilidad
+  coincidencias: [redrive, Redrive]
+  relacionados: [dlq, replay, idempotencia]
+- id: edad-mensaje-mas-viejo
+  termino: Edad del mensaje más viejo
+  tipo: concepto
+  definicion: Tiempo que lleva esperando el mensaje más antiguo sin procesar de una cola. Mide el atraso real que siente el usuario y no depende del volumen, por eso es mejor para alertar que la cantidad de mensajes.
+  ejemplo: "La métrica ApproximateAgeOfOldestMessage de SQS por encima de 10 minutos."
+  area: mensajeria
+  leccion: mensajeria-operacion-observabilidad
+  coincidencias: [edad del mensaje más viejo, Edad del mensaje más viejo, ApproximateAgeOfOldestMessage]
+  relacionados: [lag, dlq]
+- id: fair-queues
+  termino: Fair queues
+  tipo: concepto
+  definicion: Función de las colas estándar de SQS (desde julio de 2025) que, si cada mensaje lleva el id del tenant en MessageGroupId, detecta al tenant que acapara la cola y prioriza la entrega de los mensajes de los demás. No ordena ni limita al tenant ruidoso.
+  area: mensajeria
+  leccion: mensajeria-operacion-observabilidad
+  coincidencias: [fair queues, Fair queues, fair queue, fair queuing]
+  relacionados: [vecino-ruidoso, sqs, tenant]

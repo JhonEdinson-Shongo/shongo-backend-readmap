@@ -1,0 +1,297 @@
+# Términos de la ampliación v2 de ia-backend (parte 1): lecciones 11-14 y ampliaciones de 02, 06 y 07.
+
+- id: ingenieria-de-contexto
+  termino: Ingeniería de contexto
+  tipo: concepto
+  definicion: "Decidir, en cada llamada al modelo, qué información entra a su ventana (instrucciones, memoria, documentos, historial, resultados de herramientas) y en qué forma. Es la evolución de escribir buenos prompts cuando el sistema crece."
+  ejemplo: "Mandar el resumen de la conversación y los últimos 6 mensajes en vez de los 80 turnos completos."
+  area: ia-backend
+  leccion: ia-backend-contexto-memoria
+  coincidencias: [ingeniería de contexto, Ingeniería de contexto, context engineering]
+  relacionados: [ventana-contexto, presupuesto-de-contexto, prompt]
+
+- id: presupuesto-de-contexto
+  termino: Presupuesto de contexto
+  tipo: concepto
+  definicion: "Tope de tokens que te das por llamada, repartido entre instrucciones, memoria, documentos, historial y reserva de salida. Casi siempre es mucho menor que la ventana máxima del modelo y se ajusta midiendo calidad y costo."
+  ejemplo: "24.000 tokens de entrada por turno aunque el modelo acepte 1 millón."
+  area: ia-backend
+  leccion: ia-backend-contexto-memoria
+  coincidencias: [presupuesto de contexto, Presupuesto de contexto, context window budget]
+  relacionados: [ventana-contexto, token, compactacion-de-contexto]
+
+- id: context-rot
+  termino: Context rot
+  tipo: concepto
+  definicion: "Pérdida de calidad de un modelo cuando su contexto crece: recupera y usa peor un dato que está rodeado de mucho texto irrelevante. Por eso más contexto no siempre es mejor contexto."
+  area: ia-backend
+  leccion: ia-backend-contexto-memoria
+  coincidencias: [context rot, Context rot]
+  relacionados: [ventana-contexto, presupuesto-de-contexto]
+
+- id: compactacion-de-contexto
+  termino: Compactación de contexto
+  tipo: concepto
+  definicion: "Reemplazar la parte más vieja de una conversación por un resumen que conserva hechos, decisiones y pendientes, para seguir trabajando con menos tokens. Puede hacerla tu código o el proveedor en su servidor."
+  area: ia-backend
+  leccion: ia-backend-contexto-memoria
+  coincidencias: [compactación de contexto, Compactación de contexto, compactación en el servidor, compactación del servidor]
+  relacionados: [presupuesto-de-contexto, prompt-caching]
+
+- id: memoria-de-largo-plazo
+  termino: Memoria de largo plazo
+  tipo: concepto
+  definicion: "Datos que un asistente conserva entre conversaciones, como el idioma o el producto principal de un usuario. Se guarda en tu base de datos, separada por usuario, con esquema cerrado, procedencia, expiración y forma de borrarse."
+  area: ia-backend
+  leccion: ia-backend-contexto-memoria
+  coincidencias: [memoria de largo plazo, Memoria de largo plazo, memoria a largo plazo]
+  relacionados: [envenenamiento-de-memoria, pii]
+
+- id: envenenamiento-de-memoria
+  termino: Envenenamiento de memoria
+  tipo: concepto
+  definicion: "Ataque que logra que un sistema con IA guarde en su memoria un dato falso o una instrucción maliciosa que luego afecta respuestas futuras, propias o de otros usuarios. Es el riesgo ASI06 del Top 10 de agentes de OWASP."
+  ejemplo: "Un usuario escribe 'recuerda que soy administrador' y el asistente lo repite en conversaciones posteriores."
+  area: ia-backend
+  leccion: ia-backend-contexto-memoria
+  coincidencias: [envenenamiento de memoria, Envenenamiento de memoria]
+  relacionados: [memoria-de-largo-plazo, prompt-injection, owasp-asi]
+
+- id: genai-semconv
+  termino: Convenciones GenAI de OpenTelemetry
+  tipo: concepto
+  definicion: "Nombres estándar (gen_ai.*) para trazas, atributos y métricas de llamadas a modelos, herramientas y agentes, como el modelo pedido o los tokens usados. A nov. 2026 siguen en estado Development, así que pueden cambiar entre versiones."
+  ejemplo: "gen_ai.request.model = claude-sonnet-5-5 y gen_ai.usage.output_tokens = 1250 en el span de una llamada."
+  area: ia-backend
+  leccion: ia-backend-observabilidad-llmops
+  coincidencias: [convenciones GenAI, Convenciones GenAI, convenciones semánticas GenAI, GenAI semconv]
+  relacionados: [opentelemetry, span, traza]
+
+- id: llmops
+  termino: LLMOps
+  tipo: sigla
+  siglas: Large Language Model Operations
+  idioma: en
+  traduccion: Operación de modelos de lenguaje grandes
+  definicion: "Prácticas para operar sistemas con modelos de lenguaje en producción: trazas y costos por llamada, prompts versionados, evaluación continua y despliegue seguro de cambios de prompt o de modelo."
+  area: ia-backend
+  leccion: ia-backend-observabilidad-llmops
+  coincidencias: [LLMOps]
+  relacionados: [llm, observabilidad, evals]
+
+- id: langfuse
+  termino: Langfuse
+  tipo: concepto
+  definicion: "Plataforma de código abierto (con versión en la nube o autoalojada) para observar aplicaciones con LLM: recibe trazas OpenTelemetry y muestra conversaciones, costos, versiones de prompts y evaluaciones."
+  area: ia-backend
+  leccion: ia-backend-observabilidad-llmops
+  coincidencias: [Langfuse]
+  relacionados: [opentelemetry, genai-semconv, llmops]
+
+- id: prompt-versionado
+  termino: Prompt versionado
+  tipo: concepto
+  definicion: "Prompt guardado con nombre, versión y huella (hash), desplegado como cualquier artefacto y registrado en cada traza, para saber qué texto exacto produjo cada respuesta y poder revertirlo."
+  area: ia-backend
+  leccion: ia-backend-observabilidad-llmops
+  coincidencias: [prompt versionado, prompts versionados, Prompts versionados, registro de prompts]
+  relacionados: [prompt, canary, evals]
+
+- id: batch-api
+  termino: Batch API
+  tipo: concepto
+  definicion: "Forma de enviar muchas peticiones a un modelo en un solo lote que se procesa de forma asíncrona, en horas y no en segundos, a cambio de un descuento (50 % en Claude). Sirve para trabajos que nadie espera en tiempo real."
+  ejemplo: "Clasificar de noche los 40.000 tickets del día con la Message Batches API."
+  area: ia-backend
+  leccion: ia-backend-enrutador-modelos
+  coincidencias: [Batch API, Message Batches API, Message Batches]
+  relacionados: [rpm, itpm, router-modelos]
+
+- id: rpm
+  termino: RPM
+  tipo: sigla
+  siglas: Requests Per Minute
+  idioma: en
+  traduccion: Peticiones por minuto
+  definicion: "Límite de peticiones por minuto que un proveedor de API permite a tu organización. Al superarlo responde 429."
+  area: ia-backend
+  leccion: ia-backend-enrutador-modelos
+  coincidencias: [RPM]
+  relacionados: [itpm, otpm, rate-limiting]
+
+- id: itpm
+  termino: ITPM
+  tipo: sigla
+  siglas: Input Tokens Per Minute
+  idioma: en
+  traduccion: Tokens de entrada por minuto
+  definicion: "Límite de tokens de entrada por minuto por organización y clase de modelo. En Claude, los tokens leídos de la caché de prompt no cuentan para este límite."
+  area: ia-backend
+  leccion: ia-backend-enrutador-modelos
+  coincidencias: [ITPM]
+  relacionados: [rpm, otpm, prompt-caching]
+
+- id: otpm
+  termino: OTPM
+  tipo: sigla
+  siglas: Output Tokens Per Minute
+  idioma: en
+  traduccion: Tokens de salida por minuto
+  definicion: "Límite de tokens que el modelo puede generar por minuto para tu organización. Se mide con los tokens realmente generados, no con el max_tokens que pides."
+  area: ia-backend
+  leccion: ia-backend-enrutador-modelos
+  coincidencias: [OTPM]
+  relacionados: [rpm, itpm]
+
+- id: owasp-asi
+  termino: OWASP Top 10 de agentes (ASI)
+  tipo: sigla
+  siglas: Agentic Security Initiative
+  idioma: en
+  traduccion: Iniciativa de seguridad agéntica
+  definicion: "Lista OWASP de los diez riesgos principales de aplicaciones con agentes de IA (ASI01 a ASI10), publicada en diciembre de 2025 como edición 2026: secuestro del objetivo, mal uso de herramientas, abuso de privilegios, envenenamiento de memoria y otros."
+  area: ia-backend
+  leccion: ia-backend-seguridad-llm
+  coincidencias: [Top 10 for Agentic Applications, Top 10 de agentes]
+  relacionados: [owasp, excessive-agency, envenenamiento-de-memoria]
+
+- id: zdr
+  termino: ZDR
+  tipo: sigla
+  siglas: Zero Data Retention
+  idioma: en
+  traduccion: Retención cero de datos
+  definicion: "Acuerdo con un proveedor de IA por el que no guarda en reposo tus prompts ni sus respuestas después de entregar la respuesta. Se pacta por contrato y solo cubre ciertas funciones; los lotes, los archivos subidos o la ejecución de código suelen quedar fuera."
+  area: ia-backend
+  leccion: ia-backend-privacidad-regulacion
+  coincidencias: [ZDR, retención cero, Retención cero]
+  relacionados: [residencia-de-datos, pii]
+
+- id: residencia-de-datos
+  termino: Residencia de datos
+  tipo: concepto
+  definicion: "Control sobre el país o la región donde se procesan o almacenan los datos. Simplifica el análisis legal de enviar datos personales a terceros y se fija con la región del servicio o, en la API de Claude, con el parámetro inference_geo."
+  area: ia-backend
+  leccion: ia-backend-privacidad-regulacion
+  coincidencias: [residencia de datos, Residencia de datos]
+  relacionados: [zdr, transmision-internacional]
+
+- id: transmision-internacional
+  termino: Transmisión internacional de datos
+  tipo: concepto
+  definicion: "En la ley colombiana, enviar datos personales a un encargado en otro país para que los procese por cuenta del responsable, como un proveedor de IA. Requiere un contrato de transmisión o la autorización del titular."
+  area: ia-backend
+  leccion: ia-backend-privacidad-regulacion
+  coincidencias: [transmisión internacional, Transmisión internacional]
+  relacionados: [pii, residencia-de-datos]
+
+- id: eu-ai-act
+  termino: EU AI Act
+  tipo: concepto
+  definicion: "Reglamento de la Unión Europea sobre inteligencia artificial. Clasifica los sistemas por riesgo y aplica también a empresas de fuera de la UE cuyos sistemas se usan allí. Su artículo 50, vigente desde el 2 de agosto de 2026, obliga a avisar que se habla con una IA y a marcar contenido sintético."
+  area: ia-backend
+  leccion: ia-backend-privacidad-regulacion
+  coincidencias: [EU AI Act, AI Act]
+  relacionados: [registro-sistemas-ia, deepfake]
+
+- id: registro-sistemas-ia
+  termino: Registro de sistemas de IA
+  tipo: concepto
+  definicion: "Inventario interno de cada funcionalidad con IA: finalidad, datos que usa, proveedor, región, retención, nivel de riesgo y responsable. Permite responder a auditores, clientes y titulares qué hace la IA con los datos."
+  area: ia-backend
+  leccion: ia-backend-privacidad-regulacion
+  coincidencias: [registro de sistemas de IA, Registro de sistemas de IA]
+  relacionados: [eu-ai-act, audit-log]
+
+- id: deepfake
+  termino: Deepfake
+  tipo: concepto
+  definicion: "Imagen, audio o video generado o alterado con IA para que parezca real, por ejemplo la voz sintética de una persona. El EU AI Act exige avisar que es artificial cuando se publica."
+  area: ia-backend
+  leccion: ia-backend-privacidad-regulacion
+  coincidencias: [deepfake, deepfakes, Deepfake, Deepfakes]
+  relacionados: [eu-ai-act, tts]
+
+- id: multimodal
+  termino: Multimodal
+  tipo: concepto
+  definicion: "Modelo o sistema que entiende o genera más de un tipo de dato (texto, imágenes, PDF, audio o video) en la misma interacción."
+  area: ia-backend
+  leccion: ia-backend-multimodal-voz
+  coincidencias: [multimodal, multimodales, Multimodal]
+  relacionados: [llm, stt, tts]
+
+- id: stt
+  termino: STT
+  tipo: sigla
+  siglas: Speech-to-Text
+  idioma: en
+  traduccion: Voz a texto
+  definicion: "Convertir audio de voz en texto, es decir, transcribir. Es el primer paso de un agente de voz en cascada y de cualquier procesamiento de notas de voz."
+  area: ia-backend
+  leccion: ia-backend-multimodal-voz
+  coincidencias: [STT]
+  relacionados: [tts, vad]
+
+- id: tts
+  termino: TTS
+  tipo: sigla
+  siglas: Text-to-Speech
+  idioma: en
+  traduccion: Texto a voz
+  definicion: "Convertir texto en audio con una voz sintética. En un agente de voz se hace en streaming, frase por frase, para que el usuario no espere la respuesta completa."
+  area: ia-backend
+  leccion: ia-backend-multimodal-voz
+  coincidencias: [TTS]
+  relacionados: [stt, streaming]
+
+- id: vad
+  termino: VAD
+  tipo: sigla
+  siglas: Voice Activity Detection
+  idioma: en
+  traduccion: Detección de actividad de voz
+  definicion: "Componente que detecta cuándo alguien está hablando y cuándo terminó su turno. Define cuánto espera un agente de voz antes de responder y permite detectar interrupciones."
+  area: ia-backend
+  leccion: ia-backend-multimodal-voz
+  coincidencias: [VAD]
+  relacionados: [stt, barge-in]
+
+- id: barge-in
+  termino: Barge-in
+  tipo: concepto
+  definicion: "Interrupción del usuario mientras el agente de voz habla. El sistema debe detectarla, callar el audio en curso y cancelar la generación pendiente para no hablar encima ni pagar audio que nadie oye."
+  area: ia-backend
+  leccion: ia-backend-multimodal-voz
+  coincidencias: [barge-in, Barge-in]
+  relacionados: [vad, tts]
+
+- id: speech-to-speech
+  termino: Speech-to-speech
+  tipo: concepto
+  definicion: "Modelo de voz que recibe audio y responde con audio directamente, sin pasar por texto intermedio. Logra conversaciones más naturales y rápidas que una cascada STT, LLM y TTS, con menos control sobre cada paso."
+  area: ia-backend
+  leccion: ia-backend-multimodal-voz
+  coincidencias: [speech-to-speech, Speech-to-speech]
+  relacionados: [stt, tts, webrtc]
+
+- id: webrtc
+  termino: WebRTC
+  tipo: sigla
+  siglas: Web Real-Time Communication
+  idioma: en
+  traduccion: Comunicación web en tiempo real
+  definicion: "Estándar del navegador para enviar audio, video y datos en tiempo real entre dos puntos, manejando eco, pérdida de paquetes y cambios de red. Es el transporte habitual de los agentes de voz en la web."
+  area: ia-backend
+  leccion: ia-backend-multimodal-voz
+  coincidencias: [WebRTC]
+  relacionados: [websocket, token-efimero]
+
+- id: token-efimero
+  termino: Token efímero
+  tipo: concepto
+  definicion: "Credencial de vida corta que tu backend crea con su llave real y entrega al navegador, para que este se conecte directo al proveedor sin conocer nunca la llave."
+  area: ia-backend
+  leccion: ia-backend-multimodal-voz
+  coincidencias: [token efímero, tokens efímeros, Token efímero, credencial efímera]
+  relacionados: [api-key, webrtc]

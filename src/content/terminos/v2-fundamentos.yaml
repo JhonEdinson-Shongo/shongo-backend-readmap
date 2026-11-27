@@ -1,0 +1,569 @@
+# Diccionario de términos: ampliación v2 del área fundamentos
+# Formato y reglas: sección «Términos (diccionario y tooltips)» de AGENTS.md.
+
+# ---------------------------------------------------------------- Sistema operativo
+
+- id: cgroup
+  termino: cgroup
+  tipo: concepto
+  definicion: "Mecanismo del kernel de Linux que agrupa procesos y les pone límites y contabilidad de CPU, memoria, número de procesos y E/S. Docker y Kubernetes lo usan para aplicar los límites de cada contenedor."
+  ejemplo: "Un pod con limits.memory de 1 GiB tiene memory.max = 1073741824 en su cgroup."
+  area: fundamentos
+  leccion: fundamentos-sistema-operativo
+  coincidencias: [cgroup, cgroups, cgroup v2]
+  relacionados: [oom-killer, throttling]
+
+- id: file-descriptor
+  termino: File descriptor
+  tipo: concepto
+  definicion: "Número entero con el que un proceso se refiere a un recurso abierto: un archivo, un socket, un pipe. Cada conexión TCP consume uno y el kernel limita cuántos puede tener abiertos cada proceso."
+  ejemplo: "El error «Too many open files» (EMFILE) aparece cuando el proceso llega a su límite de file descriptors."
+  area: fundamentos
+  leccion: fundamentos-sistema-operativo
+  coincidencias: [file descriptor, file descriptors, File descriptor, File descriptors]
+  relacionados: [ulimit]
+
+- id: ulimit
+  termino: ulimit
+  tipo: concepto
+  definicion: "Comando de la shell para ver o cambiar los límites de recursos de un proceso, como los archivos abiertos. Solo afecta a la sesión actual: los servicios toman sus límites de systemd o del runtime de contenedores."
+  area: fundamentos
+  leccion: fundamentos-sistema-operativo
+  coincidencias: [ulimit]
+  relacionados: [file-descriptor]
+
+- id: oom-killer
+  termino: OOM killer
+  tipo: concepto
+  definicion: "Parte del kernel de Linux que, cuando se acaba la memoria del sistema o de un cgroup, elige un proceso y lo mata con SIGKILL para liberar RAM. El proceso no alcanza a registrar nada."
+  ejemplo: "Un pod que muere con estado OOMKilled y código de salida 137."
+  area: fundamentos
+  leccion: fundamentos-sistema-operativo
+  coincidencias: [OOM killer]
+  relacionados: [oom, cgroup, sigkill]
+
+- id: page-cache
+  termino: Page cache
+  tipo: concepto
+  definicion: "Memoria donde el kernel guarda copias de los archivos leídos o escritos para no ir al disco cada vez. Se libera sola cuando un proceso necesita esa RAM, por eso la memoria «libre» de un servidor sano parece baja."
+  area: fundamentos
+  leccion: fundamentos-sistema-operativo
+  coincidencias: [page cache, Page cache]
+  relacionados: [memoria-virtual]
+
+- id: memoria-virtual
+  termino: Memoria virtual
+  tipo: concepto
+  definicion: "Espacio de direcciones propio que el sistema operativo le da a cada proceso. El kernel solo le asigna RAM física a las páginas que el proceso usa de verdad, por eso la memoria virtual de un proceso puede ser mucho mayor que su RSS."
+  area: fundamentos
+  leccion: fundamentos-sistema-operativo
+  coincidencias: [memoria virtual, Memoria virtual]
+  relacionados: [rss, overcommit]
+
+- id: overcommit
+  termino: Overcommit
+  tipo: concepto
+  definicion: "Política de Linux que deja a los procesos reservar más memoria de la que existe, apostando a que no toda se usará. Si la apuesta falla, entra el OOM killer."
+  area: fundamentos
+  leccion: fundamentos-sistema-operativo
+  coincidencias: [overcommit, Overcommit]
+  relacionados: [memoria-virtual, oom-killer]
+
+- id: syscall
+  termino: Syscall
+  tipo: concepto
+  definicion: "Llamada al sistema: petición que un proceso le hace al kernel para algo que no puede hacer solo, como abrir un archivo, leer de un socket o reservar memoria. Herramientas como strace las muestran en vivo."
+  ejemplo: "openat, read, write, connect y epoll_wait son syscalls."
+  area: fundamentos
+  leccion: fundamentos-sistema-operativo
+  coincidencias: [syscall, syscalls, Syscall, Syscalls]
+
+- id: time-wait
+  termino: TIME_WAIT
+  tipo: concepto
+  definicion: "Estado en el que queda una conexión TCP durante unos 60 segundos después de cerrarse, ocupando su puerto. Abrir y cerrar cientos de conexiones por segundo hacia el mismo destino agota los puertos efímeros."
+  area: fundamentos
+  leccion: fundamentos-sistema-operativo
+  coincidencias: [TIME_WAIT]
+  relacionados: [puerto-efimero]
+
+- id: puerto-efimero
+  termino: Puerto efímero
+  tipo: concepto
+  definicion: "Puerto local temporal que el sistema operativo asigna a cada conexión saliente. En Linux hay unos 28.000 por defecto, y si se agotan las conexiones nuevas fallan con «Cannot assign requested address»."
+  area: fundamentos
+  leccion: fundamentos-sistema-operativo
+  coincidencias: [puertos efímeros, puerto efímero, Puertos efímeros]
+  relacionados: [time-wait]
+
+- id: conntrack
+  termino: conntrack
+  tipo: concepto
+  definicion: "Tabla del kernel de Linux que sigue el estado de cada conexión que pasa por el firewall o por el NAT de los contenedores. Si se llena, el kernel descarta paquetes nuevos al azar."
+  area: fundamentos
+  leccion: fundamentos-sistema-operativo
+  coincidencias: [conntrack]
+
+- id: ebpf
+  termino: eBPF
+  tipo: sigla
+  siglas: extended Berkeley Packet Filter
+  idioma: en
+  traduccion: Filtro de paquetes de Berkeley extendido
+  definicion: "Tecnología de Linux que permite cargar programas pequeños y verificados dentro del kernel para observar o filtrar eventos sin modificar las aplicaciones. Hoy se usa mucho más allá de los paquetes: profiling, trazas y seguridad."
+  area: fundamentos
+  leccion: fundamentos-rendimiento-profiling
+  coincidencias: [eBPF]
+  relacionados: [profiling]
+
+# ---------------------------------------------------------------- Rendimiento y concurrencia
+
+- id: microbenchmark
+  termino: Microbenchmark
+  tipo: concepto
+  definicion: "Medición repetida del tiempo o la memoria de una función pequeña, con calentamiento y estadística, para comparar dos implementaciones. No reemplaza una prueba de carga."
+  ejemplo: "Comparar Array.includes contra Set.has con tinybench o BenchmarkDotNet."
+  area: fundamentos
+  leccion: fundamentos-rendimiento-profiling
+  coincidencias: [microbenchmark, microbenchmarks, Microbenchmark, Microbenchmarks]
+  relacionados: [profiling]
+
+- id: free-threading
+  termino: Free-threading
+  tipo: concepto
+  definicion: "Compilación de CPython sin GIL, en la que varios hilos ejecutan código Python en paralelo. Tiene soporte oficial desde Python 3.14, pero es un build opcional que se instala aparte (python3.14t)."
+  area: fundamentos
+  leccion: fundamentos-concurrencia-async
+  coincidencias: [free-threading, free-threaded, Free-threading]
+  relacionados: [gil, hilo]
+
+# ---------------------------------------------------------------- Depuración
+
+- id: depurador
+  termino: Depurador (debugger)
+  tipo: concepto
+  definicion: "Herramienta que ejecuta un programa paso a paso, lo detiene en breakpoints y muestra las variables y la pila de llamadas. En Python es debugpy, en Node el inspector de V8 y en .NET el depurador del SDK."
+  area: fundamentos
+  leccion: fundamentos-depuracion
+  coincidencias: [depurador, depuradores, Depurador, debugger]
+  relacionados: [breakpoint]
+
+- id: breakpoint
+  termino: Breakpoint
+  tipo: concepto
+  definicion: "Punto del código donde el depurador detiene la ejecución para inspeccionar variables y la pila de llamadas. Puede ser condicional y detenerse solo si se cumple una expresión."
+  area: fundamentos
+  leccion: fundamentos-depuracion
+  coincidencias: [breakpoint, breakpoints, Breakpoint, Breakpoints]
+  relacionados: [depurador, logpoint]
+
+- id: logpoint
+  termino: Logpoint
+  tipo: concepto
+  definicion: "Breakpoint que no detiene el programa: solo escribe un mensaje con valores de variables. Sirve cuando pausar el proceso afectaría a otros usuarios."
+  area: fundamentos
+  leccion: fundamentos-depuracion
+  coincidencias: [logpoint, logpoints, Logpoint]
+  relacionados: [breakpoint]
+
+- id: caso-minimo-reproduccion
+  termino: Caso mínimo de reproducción
+  tipo: concepto
+  definicion: "La entrada más pequeña y el programa más corto que todavía producen el fallo. Se convierte en prueba automatizada y es lo que compartes cuando pides ayuda."
+  area: fundamentos
+  leccion: fundamentos-depuracion
+  coincidencias: [caso mínimo de reproducción, Caso mínimo de reproducción, caso mínimo]
+
+- id: git-bisect
+  termino: git bisect
+  tipo: concepto
+  definicion: "Comando de git que hace una búsqueda binaria en el historial para encontrar el primer commit que introdujo un fallo. Con git bisect run, un script decide en cada paso si el commit es bueno o malo."
+  area: fundamentos
+  leccion: fundamentos-depuracion
+  coincidencias: [git bisect, bisect]
+
+- id: slopsquatting
+  termino: Slopsquatting
+  tipo: concepto
+  definicion: "Ataque en el que alguien publica en npm o PyPI un paquete con el nombre que los asistentes de IA suelen inventar, para que quien copie la sugerencia lo instale sin revisar."
+  area: fundamentos
+  leccion: fundamentos-depuracion
+  coincidencias: [slopsquatting, Slopsquatting]
+
+# ---------------------------------------------------------------- Git avanzado
+
+- id: reflog
+  termino: Reflog
+  tipo: concepto
+  definicion: "Registro local de a dónde apuntaron HEAD y tus ramas. Permite recuperar commits que ya no están en ninguna rama mientras no expiren (90 días por defecto, 30 para los inalcanzables)."
+  area: fundamentos
+  leccion: fundamentos-git-avanzado
+  coincidencias: [reflog, Reflog]
+
+- id: git-revert
+  termino: Revert
+  tipo: concepto
+  definicion: "Commit nuevo que aplica el cambio inverso de otro commit. Deshace sin reescribir la historia, por eso es seguro en ramas compartidas."
+  area: fundamentos
+  leccion: fundamentos-git-avanzado
+  coincidencias: [revert, Revert]
+  relacionados: [cherry-pick]
+
+- id: cherry-pick
+  termino: Cherry-pick
+  tipo: concepto
+  definicion: "Aplicar el cambio de un commit concreto sobre otra rama, creando un commit nuevo con otro hash. Es la forma habitual de llevar un hotfix a una rama de release."
+  area: fundamentos
+  leccion: fundamentos-git-avanzado
+  coincidencias: [cherry-pick, Cherry-pick, cherry-picks]
+  relacionados: [backport, hotfix]
+
+- id: backport
+  termino: Backport
+  tipo: concepto
+  definicion: "Llevar un arreglo hecho en la rama principal a versiones anteriores que siguen en soporte o en producción."
+  area: fundamentos
+  leccion: fundamentos-git-avanzado
+  coincidencias: [backport, backports, Backport]
+  relacionados: [cherry-pick]
+
+- id: hotfix
+  termino: Hotfix
+  tipo: concepto
+  definicion: "Corrección urgente que se publica fuera del ciclo normal de versiones para arreglar un fallo en producción."
+  area: fundamentos
+  leccion: fundamentos-git-avanzado
+  coincidencias: [hotfix, hotfixes, Hotfix]
+
+- id: rerere
+  termino: rerere
+  tipo: sigla
+  siglas: Reuse Recorded Resolution
+  idioma: en
+  traduccion: Reusar la resolución registrada
+  definicion: "Opción de git que recuerda cómo resolviste un conflicto y aplica la misma resolución sola cuando ese conflicto vuelve a aparecer."
+  area: fundamentos
+  leccion: fundamentos-git-avanzado
+  coincidencias: [rerere]
+
+- id: force-with-lease
+  termino: --force-with-lease
+  tipo: concepto
+  definicion: "Forma segura de forzar un push: falla si la rama remota tiene commits que tu repositorio no había visto, en vez de borrarlos."
+  area: fundamentos
+  leccion: fundamentos-git-avanzado
+  coincidencias: [--force-with-lease, force-with-lease]
+
+- id: tag-anotado
+  termino: Tag anotado
+  tipo: concepto
+  definicion: "Etiqueta de git con autor, fecha, mensaje y opcionalmente firma, que apunta a un commit. Es la que se usa para marcar versiones publicadas."
+  area: fundamentos
+  leccion: fundamentos-git-avanzado
+  coincidencias: [tag anotado, tags anotados, Tag anotado]
+
+- id: conventional-commits
+  termino: Conventional Commits
+  tipo: concepto
+  definicion: "Convención para los mensajes de commit (tipo(alcance): resumen, como feat o fix) que permite calcular la siguiente versión semver y generar el changelog de forma automática."
+  area: fundamentos
+  leccion: fundamentos-git-avanzado
+  coincidencias: [Conventional Commits]
+  relacionados: [changelog, semver]
+
+- id: changelog
+  termino: Changelog
+  tipo: concepto
+  definicion: "Registro legible para humanos de los cambios de cada versión, agrupados por tipo (funcionalidades, correcciones, cambios que rompen compatibilidad)."
+  area: fundamentos
+  leccion: fundamentos-git-avanzado
+  coincidencias: [changelog, Changelog]
+
+# ---------------------------------------------------------------- Errores e inmutabilidad
+
+- id: result
+  termino: Result
+  tipo: concepto
+  definicion: "Tipo que representa «éxito con un valor» o «error esperado» y obliga a quien llama a revisar cuál recibió. También se le llama Either. Se usa para errores de negocio en vez de excepciones."
+  area: fundamentos
+  leccion: fundamentos-errores-inmutabilidad
+  coincidencias: [Result, Either]
+  relacionados: [funcion-pura]
+
+- id: funcion-pura
+  termino: Función pura
+  tipo: concepto
+  definicion: "Función cuyo resultado depende solo de sus argumentos y que no produce efectos secundarios: no escribe en la base de datos, no lee el reloj, no modifica lo que recibe. Se prueba sin mocks."
+  area: fundamentos
+  leccion: fundamentos-errores-inmutabilidad
+  coincidencias: [función pura, funciones puras, Función pura, Funciones puras]
+  relacionados: [inmutabilidad]
+
+- id: inmutabilidad
+  termino: Inmutabilidad
+  tipo: concepto
+  definicion: "Propiedad de un dato que no puede cambiar después de creado. Para «modificarlo» se crea una copia, así ninguna otra parte del código lo altera a tus espaldas."
+  area: fundamentos
+  leccion: fundamentos-errores-inmutabilidad
+  coincidencias: [inmutabilidad, Inmutabilidad, inmutable, inmutables]
+  relacionados: [funcion-pura]
+
+- id: functional-core-imperative-shell
+  termino: Functional core, imperative shell
+  tipo: concepto
+  definicion: "Estilo de diseño que pone las reglas de negocio en funciones puras (el núcleo) y deja la E/S, el reloj y los logs en una capa delgada alrededor (la cáscara)."
+  area: fundamentos
+  leccion: fundamentos-errores-inmutabilidad
+  coincidencias: [Functional core, imperative shell, functional core, imperative shell]
+  relacionados: [funcion-pura]
+
+# ---------------------------------------------------------------- Texto, números y bytes
+
+- id: nfc
+  termino: NFC
+  tipo: sigla
+  siglas: Normalization Form Canonical Composition
+  idioma: en
+  traduccion: Forma de normalización por composición canónica
+  definicion: "Forma de normalización Unicode que une cada letra con su tilde en un solo code point (é = U+00E9). Es la forma recomendada para guardar y comparar texto."
+  area: fundamentos
+  leccion: fundamentos-datos-codificacion
+  coincidencias: [NFC]
+  relacionados: [nfd, nfkc, code-point]
+
+- id: nfd
+  termino: NFD
+  tipo: sigla
+  siglas: Normalization Form Canonical Decomposition
+  idioma: en
+  traduccion: Forma de normalización por descomposición canónica
+  definicion: "Forma de normalización Unicode que separa cada letra de sus marcas (é = e + tilde combinable). macOS y algunos exportes la producen, y se usa como paso intermedio para quitar tildes."
+  area: fundamentos
+  leccion: fundamentos-datos-codificacion
+  coincidencias: [NFD]
+  relacionados: [nfc]
+
+- id: nfkc
+  termino: NFKC
+  tipo: sigla
+  siglas: Normalization Form Compatibility Composition
+  idioma: en
+  traduccion: Forma de normalización por composición de compatibilidad
+  definicion: "Como NFC, pero además unifica caracteres «equivalentes» (ﬁ → fi, Ａ → A, ² → 2). Útil para nombres de usuario y claves de búsqueda, y hay que aplicarla antes de validar."
+  area: fundamentos
+  leccion: fundamentos-datos-codificacion
+  coincidencias: [NFKC]
+  relacionados: [nfc]
+
+- id: code-point
+  termino: Code point
+  tipo: concepto
+  definicion: "Número que Unicode asigna a cada carácter abstracto, escrito como U+00E9. Una letra visible puede estar formada por uno o varios code points."
+  area: fundamentos
+  leccion: fundamentos-datos-codificacion
+  coincidencias: [code point, code points]
+  relacionados: [grafema, utf-8]
+
+- id: grafema
+  termino: Grafema
+  tipo: concepto
+  definicion: "Lo que una persona percibe como «un carácter» en pantalla. Puede ocupar varios code points, como una e con tilde combinable o un emoji con tono de piel."
+  area: fundamentos
+  leccion: fundamentos-datos-codificacion
+  coincidencias: [grafema, grafemas]
+  relacionados: [code-point]
+
+- id: ieee-754
+  termino: IEEE 754
+  tipo: sigla
+  siglas: Institute of Electrical and Electronics Engineers, estándar 754
+  idioma: en
+  traduccion: Estándar 754 del Instituto de Ingenieros Eléctricos y Electrónicos
+  definicion: "Estándar de números de punto flotante binario que usan float, number y double. No representa exactamente valores como 0.1, por eso 0.1 + 0.2 da 0.30000000000000004 y no sirve para dinero."
+  area: fundamentos
+  leccion: fundamentos-datos-codificacion
+  coincidencias: [IEEE 754]
+
+- id: endianness
+  termino: Endianness
+  tipo: concepto
+  definicion: "Orden en que se guardan los bytes de un número de varios bytes. Big-endian pone primero el más significativo (orden de red); little-endian, el menos significativo (lo habitual en x86 y ARM)."
+  area: fundamentos
+  leccion: fundamentos-datos-codificacion
+  coincidencias: [endianness, Endianness, big-endian, little-endian, orden de red]
+
+- id: base64
+  termino: Base64
+  tipo: concepto
+  definicion: "Forma de representar bytes como texto ASCII: cada 3 bytes se vuelven 4 caracteres, un 33 % más. La variante base64url cambia + y / por - y _ para usarla en URLs y JWT."
+  area: fundamentos
+  leccion: fundamentos-datos-codificacion
+  coincidencias: [Base64, base64, base64url]
+
+- id: protobuf
+  termino: Protobuf
+  tipo: concepto
+  definicion: "Formato binario de serialización de Google (Protocol Buffers) con esquema en archivos .proto. Envía números de campo en vez de nombres, por eso es compacto, y esos números nunca se cambian ni se reutilizan."
+  area: fundamentos
+  leccion: fundamentos-datos-codificacion
+  coincidencias: [Protobuf, Protocol Buffers]
+  relacionados: [messagepack, grpc]
+
+- id: messagepack
+  termino: MessagePack
+  tipo: concepto
+  definicion: "Formato binario parecido a JSON y sin esquema. Es más compacto que JSON en números y estructura, pero sigue enviando el nombre de cada campo."
+  area: fundamentos
+  leccion: fundamentos-datos-codificacion
+  coincidencias: [MessagePack]
+  relacionados: [protobuf, json]
+
+# ---------------------------------------------------------------- Algoritmos para backend
+
+- id: recursion
+  termino: Recursión
+  tipo: concepto
+  definicion: "Técnica en la que una función se llama a sí misma con un problema más pequeño hasta llegar a un caso base. Cada llamada ocupa espacio en la pila, por eso tiene un límite de profundidad."
+  area: fundamentos
+  leccion: fundamentos-algoritmos-backend
+  coincidencias: [recursión, Recursión, recursiva, recursivo]
+
+- id: bfs
+  termino: BFS
+  tipo: sigla
+  siglas: Breadth-First Search
+  idioma: en
+  traduccion: Búsqueda primero en anchura
+  definicion: "Recorrido de un grafo por niveles usando una cola: visita primero los vecinos directos y luego los vecinos de estos. Encuentra el camino con menos saltos."
+  area: fundamentos
+  leccion: fundamentos-algoritmos-backend
+  coincidencias: [BFS]
+  relacionados: [dfs]
+
+- id: dfs
+  termino: DFS
+  tipo: sigla
+  siglas: Depth-First Search
+  idioma: en
+  traduccion: Búsqueda primero en profundidad
+  definicion: "Recorrido de un grafo que sigue un camino hasta el fondo antes de retroceder, con recursión o con una pila. Sirve para detectar ciclos y explorar dependencias."
+  area: fundamentos
+  leccion: fundamentos-algoritmos-backend
+  coincidencias: [DFS]
+  relacionados: [bfs, orden-topologico]
+
+- id: dag
+  termino: DAG
+  tipo: sigla
+  siglas: Directed Acyclic Graph
+  idioma: en
+  traduccion: Grafo dirigido acíclico
+  definicion: "Grafo cuyas aristas tienen dirección y que no tiene ciclos. Modela dependencias entre jobs, migraciones o paquetes."
+  area: fundamentos
+  leccion: fundamentos-algoritmos-backend
+  coincidencias: [DAG, DAGs]
+  relacionados: [orden-topologico]
+
+- id: orden-topologico
+  termino: Orden topológico
+  tipo: concepto
+  definicion: "Orden de los nodos de un grafo dirigido en el que cada nodo aparece después de los nodos de los que depende. Solo existe si no hay ciclos. El algoritmo de Kahn lo calcula y a la vez detecta los ciclos."
+  area: fundamentos
+  leccion: fundamentos-algoritmos-backend
+  coincidencias: [orden topológico, Orden topológico]
+  relacionados: [dag]
+
+- id: busqueda-binaria
+  termino: Búsqueda binaria
+  tipo: concepto
+  definicion: "Búsqueda en datos ordenados que descarta la mitad del rango en cada paso. Encuentra un valor entre un millón en unas 20 comparaciones."
+  area: fundamentos
+  leccion: fundamentos-algoritmos-backend
+  coincidencias: [búsqueda binaria, Búsqueda binaria]
+  relacionados: [git-bisect]
+
+# ---------------------------------------------------------------- Algoritmos de sistemas
+
+- id: hashing-consistente
+  termino: Hashing consistente
+  tipo: concepto
+  definicion: "Forma de repartir claves entre servidores ubicando claves y servidores en un anillo de hashes. Al agregar o quitar un servidor solo se mueve cerca de 1/N de las claves, en vez de casi todas."
+  area: fundamentos
+  leccion: fundamentos-algoritmos-sistemas
+  coincidencias: [hashing consistente, Hashing consistente]
+  relacionados: [nodo-virtual]
+
+- id: nodo-virtual
+  termino: Nodo virtual
+  tipo: concepto
+  definicion: "Cada uno de los muchos puntos que ocupa un mismo servidor en el anillo de hashing consistente. Reparten la carga de forma pareja y, si un nodo cae, su carga se divide entre todos los demás."
+  area: fundamentos
+  leccion: fundamentos-algoritmos-sistemas
+  coincidencias: [nodos virtuales, nodo virtual, vnodes]
+  relacionados: [hashing-consistente]
+
+- id: bloom-filter
+  termino: Bloom filter
+  tipo: concepto
+  definicion: "Estructura probabilística de pocos bits por elemento que responde «seguro no está» o «probablemente está». Nunca da falsos negativos, y la tasa de falsos positivos se elige al dimensionarlo (1 % son unos 9,6 bits por elemento)."
+  area: fundamentos
+  leccion: fundamentos-algoritmos-sistemas
+  coincidencias: [Bloom filter, Bloom filters]
+
+- id: hyperloglog
+  termino: HyperLogLog
+  tipo: concepto
+  definicion: "Algoritmo que estima cuántos elementos distintos se han visto usando memoria fija. En Redis ocupa como máximo 12 KB, con un error estándar de 0,81 %."
+  ejemplo: "Contar usuarios únicos por día con PFADD y PFCOUNT."
+  area: fundamentos
+  leccion: fundamentos-algoritmos-sistemas
+  coincidencias: [HyperLogLog, HLL]
+
+- id: merkle-tree
+  termino: Merkle tree
+  tipo: concepto
+  definicion: "Árbol en el que cada hoja es el hash de un bloque de datos y cada nodo interno es el hash de sus hijos. Permite detectar qué parte difiere entre dos copias sin enviarlas completas, como en la anti-entropía de Cassandra o en los objetos de git."
+  area: fundamentos
+  leccion: fundamentos-algoritmos-sistemas
+  coincidencias: [Merkle tree, Merkle trees]
+
+- id: lsm-tree
+  termino: LSM-tree
+  tipo: sigla
+  siglas: Log-Structured Merge-tree
+  idioma: en
+  traduccion: Árbol de fusión estructurado como log
+  definicion: "Estructura de almacenamiento que acumula las escrituras en memoria y las vuelca a disco en archivos ordenados e inmutables que luego se compactan. Favorece las escrituras masivas (RocksDB, Cassandra) a cambio de compactación y lecturas más costosas."
+  area: fundamentos
+  leccion: fundamentos-algoritmos-sistemas
+  coincidencias: [LSM-tree, LSM-trees, LSM]
+  relacionados: [b-tree, sstable]
+
+- id: sstable
+  termino: SSTable
+  tipo: sigla
+  siglas: Sorted String Table
+  idioma: en
+  traduccion: Tabla de cadenas ordenadas
+  definicion: "Archivo inmutable con pares clave-valor ordenados por clave, que un LSM-tree produce al vaciar su memoria a disco. La compactación fusiona varios en uno."
+  area: fundamentos
+  leccion: fundamentos-algoritmos-sistemas
+  coincidencias: [SSTable, SSTables]
+  relacionados: [lsm-tree]
+
+- id: skip-list
+  termino: Skip list
+  tipo: concepto
+  definicion: "Lista enlazada ordenada con niveles de «carriles expresos» elegidos al azar, que logra búsqueda e inserción en O(log n). Es la base de los sorted sets de Redis y de la memtable de RocksDB."
+  area: fundamentos
+  leccion: fundamentos-algoritmos-sistemas
+  coincidencias: [skip list, skip lists, Skip list, Skip lists]
+  relacionados: [sorted-set]
+
+- id: geohash
+  termino: Geohash
+  tipo: concepto
+  definicion: "Codificación de una coordenada en un texto en base 32 donde un prefijo común indica celdas cercanas. Con 6 caracteres la celda mide unos 1,2 km × 0,6 km, y una búsqueda por radio debe revisar también las 8 celdas vecinas."
+  area: fundamentos
+  leccion: fundamentos-algoritmos-sistemas
+  coincidencias: [geohash, Geohash]

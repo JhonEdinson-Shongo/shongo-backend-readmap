@@ -1,0 +1,523 @@
+# Términos de la ampliación v2 de seguridad (parte B: lecciones 23-27 y ampliaciones de 12, 14, 15 y 16).
+
+# ---- Ataques HTTP y proxies (23) ----
+- id: request-smuggling
+  termino: Request smuggling
+  tipo: concepto
+  definicion: Ataque que aprovecha que dos servidores encadenados (por ejemplo, un CDN y tu app) no coinciden en dónde termina una petición HTTP, para colar una segunda petición dentro del cuerpo de la primera.
+  ejemplo: Una petición con Content-Length y Transfer-Encoding a la vez que el proxy y la app interpretan distinto.
+  area: seguridad
+  leccion: seguridad-ataques-http-proxies
+  coincidencias: [request smuggling, Request smuggling]
+  relacionados: [proxy, crlf]
+
+- id: crlf
+  termino: CRLF
+  tipo: sigla
+  siglas: Carriage Return Line Feed
+  idioma: en
+  traduccion: Retorno de carro y salto de línea
+  definicion: Los caracteres \r\n que separan las líneas de los headers HTTP. Si un dato del usuario los incluye y llega a un header, el atacante puede agregar headers o cuerpos falsos (inyección CRLF).
+  area: seguridad
+  leccion: seguridad-ataques-http-proxies
+  coincidencias: [CRLF]
+  relacionados: [header]
+
+- id: x-forwarded-for
+  termino: X-Forwarded-For
+  tipo: concepto
+  definicion: Header que agregan los proxies con la IP del cliente original. Cualquiera puede enviarlo, así que solo es confiable el valor que agregó tu propio proxy, leído de derecha a izquierda.
+  area: seguridad
+  leccion: seguridad-ataques-http-proxies
+  coincidencias: [X-Forwarded-For]
+  relacionados: [proxy, reverse-proxy]
+
+- id: password-reset-poisoning
+  termino: Password reset poisoning
+  tipo: concepto
+  definicion: Ataque en el que se manipula el header Host (o X-Forwarded-Host) de la petición de "olvidé mi contraseña" para que el enlace del correo apunte al dominio del atacante y le entregue el token.
+  area: seguridad
+  leccion: seguridad-ataques-http-proxies
+  coincidencias: [password reset poisoning, Password reset poisoning]
+
+# ---- Verificación (24) ----
+- id: pentest
+  termino: Pentest
+  tipo: concepto
+  definicion: Prueba de penetración. Un equipo autorizado ataca tu sistema con un alcance, reglas y tiempo definidos, y entrega un informe con hallazgos reproducibles y su severidad.
+  area: seguridad
+  leccion: seguridad-verificacion-pentest-bug-bounty
+  coincidencias: [pentest, pentests, Pentest]
+  relacionados: [bug-bounty, caja-gris]
+
+- id: caja-gris
+  termino: Caja gris
+  tipo: concepto
+  definicion: Modalidad de prueba de seguridad en la que el equipo recibe cuentas de prueba y documentación (pero no el código completo). Es la más eficiente para APIs.
+  area: seguridad
+  leccion: seguridad-verificacion-pentest-bug-bounty
+  coincidencias: [caja gris, Caja gris]
+
+- id: bug-bounty
+  termino: Bug bounty
+  tipo: concepto
+  definicion: Programa que paga recompensas a investigadores externos por vulnerabilidades válidas dentro de un alcance definido.
+  area: seguridad
+  leccion: seguridad-verificacion-pentest-bug-bounty
+  coincidencias: [bug bounty, Bug bounty]
+  relacionados: [vdp, pentest]
+
+- id: vdp
+  termino: VDP
+  tipo: sigla
+  siglas: Vulnerability Disclosure Policy
+  idioma: en
+  traduccion: Política de divulgación de vulnerabilidades
+  definicion: Política pública que explica cómo reportarte una vulnerabilidad, qué tiempos de respuesta esperar y que no habrá acciones legales contra quien reporte de buena fe.
+  area: seguridad
+  leccion: seguridad-verificacion-pentest-bug-bounty
+  coincidencias: [VDP]
+  relacionados: [bug-bounty, security-txt]
+
+- id: security-txt
+  termino: security.txt
+  tipo: concepto
+  definicion: Archivo estándar (RFC 9116) en /.well-known/security.txt que indica cómo contactar al equipo de seguridad. Los campos Contact y Expires son obligatorios.
+  area: seguridad
+  leccion: seguridad-verificacion-pentest-bug-bounty
+  coincidencias: [security.txt]
+  relacionados: [vdp]
+
+- id: puerto-seguro
+  termino: Puerto seguro (safe harbor)
+  tipo: concepto
+  definicion: Compromiso, dentro de una política de divulgación, de no emprender acciones legales contra investigaciones de buena fe que respeten las reglas.
+  area: seguridad
+  leccion: seguridad-verificacion-pentest-bug-bounty
+  coincidencias: [puerto seguro, Puerto seguro, safe harbor]
+
+# ---- Cumplimiento (25) ----
+- id: iso-27001
+  termino: ISO 27001
+  tipo: concepto
+  definicion: Norma internacional que certifica un sistema de gestión de seguridad de la información (SGSI). La versión 2022 tiene 93 controles en su Anexo A.
+  area: seguridad
+  leccion: seguridad-cumplimiento-auditorias
+  coincidencias: [ISO 27001, ISO/IEC 27001, ISO/IEC 27001:2022]
+  relacionados: [soc-2]
+
+- id: saq
+  termino: SAQ
+  tipo: sigla
+  siglas: Self-Assessment Questionnaire
+  idioma: en
+  traduccion: Cuestionario de autoevaluación
+  definicion: Formulario de PCI DSS con el que un comercio valida su cumplimiento sin auditoría externa. El tipo (A, A-EP, D…) depende de cómo se capturan los datos de tarjeta.
+  area: seguridad
+  leccion: seguridad-cumplimiento-auditorias
+  coincidencias: [SAQ]
+  relacionados: [pci-dss, pan]
+
+- id: pan
+  termino: PAN
+  tipo: sigla
+  siglas: Primary Account Number
+  idioma: en
+  traduccion: Número principal de cuenta
+  definicion: El número de la tarjeta de pago. Si nunca toca tus servidores (iframe o página de la pasarela), tu alcance de PCI DSS se reduce al mínimo.
+  area: seguridad
+  leccion: seguridad-cumplimiento-auditorias
+  coincidencias: [PAN]
+  relacionados: [pci-dss, tokenizacion]
+
+- id: tokenizacion
+  termino: Tokenización
+  tipo: concepto
+  definicion: Reemplazar un dato sensible (como el número de tarjeta) por un token sin valor fuera del sistema que lo emitió. El dato real queda en la bóveda del proveedor.
+  area: seguridad
+  leccion: seguridad-cumplimiento-auditorias
+  coincidencias: [tokenización, Tokenización]
+  relacionados: [pan, pci-dss]
+
+- id: sfc
+  termino: SFC
+  tipo: sigla
+  siglas: Superintendencia Financiera de Colombia
+  idioma: es
+  definicion: Entidad que vigila a bancos, aseguradoras, fiduciarias y otras entidades financieras en Colombia, y fija sus requisitos mínimos de seguridad de la información y ciberseguridad.
+  area: seguridad
+  leccion: seguridad-cumplimiento-auditorias
+  coincidencias: [SFC]
+
+- id: sri
+  termino: SRI
+  tipo: sigla
+  siglas: Subresource Integrity
+  idioma: en
+  traduccion: Integridad de subrecursos
+  definicion: Atributo integrity con el hash de un script o estilo externo. El navegador se niega a ejecutarlo si el contenido descargado no coincide con ese hash.
+  ejemplo: '<script src="https://cdn.example/lib.js" integrity="sha384-...">'
+  area: seguridad
+  leccion: seguridad-cumplimiento-auditorias
+  coincidencias: [SRI]
+  relacionados: [csp]
+
+- id: magecart
+  termino: Magecart
+  tipo: concepto
+  definicion: Nombre con que se conocen los ataques que inyectan un script en la página de pago para copiar los datos de tarjeta (skimming web).
+  area: seguridad
+  leccion: seguridad-cumplimiento-auditorias
+  coincidencias: [Magecart, skimmer, skimming web]
+  relacionados: [sri, csp]
+
+# ---- Nube y contenedores (26) ----
+- id: scp-aws
+  termino: SCP
+  tipo: sigla
+  siglas: Service Control Policy
+  idioma: en
+  traduccion: Política de control de servicios
+  definicion: Política de AWS Organizations que pone un techo de permisos a todas las cuentas de una unidad. Ni el administrador de una cuenta puede hacer lo que la SCP niega.
+  area: seguridad
+  leccion: seguridad-nube-contenedores
+  coincidencias: [SCP, SCPs]
+  relacionados: [iam, aws]
+
+- id: cspm
+  termino: CSPM
+  tipo: sigla
+  siglas: Cloud Security Posture Management
+  idioma: en
+  traduccion: Gestión de la postura de seguridad en la nube
+  definicion: Herramientas que revisan de forma continua la configuración de la nube contra reglas como los CIS Benchmarks y reportan desviaciones.
+  area: seguridad
+  leccion: seguridad-nube-contenedores
+  coincidencias: [CSPM]
+  relacionados: [cis-benchmarks]
+
+- id: cis-benchmarks
+  termino: CIS Benchmarks
+  tipo: concepto
+  definicion: Guías públicas del Center for Internet Security con configuraciones seguras recomendadas para nubes, sistemas operativos, Kubernetes y bases de datos.
+  area: seguridad
+  leccion: seguridad-nube-contenedores
+  coincidencias: [CIS Benchmarks, CIS]
+  relacionados: [cspm]
+
+- id: mitre-attack
+  termino: MITRE ATT&CK
+  tipo: concepto
+  definicion: Base de conocimiento pública de tácticas y técnicas de atacantes reales, con matrices para empresas, nube y contenedores. Sirve para mapear qué detecta tu monitoreo.
+  area: seguridad
+  leccion: seguridad-nube-contenedores
+  coincidencias: [MITRE ATT&CK, ATT&CK]
+
+- id: ruta-de-ataque
+  termino: Ruta de ataque
+  tipo: concepto
+  definicion: Cadena de pasos (vulnerabilidad, credencial, permiso, recurso) que lleva a un atacante desde la entrada hasta los datos. Defender es cortar varios eslabones.
+  area: seguridad
+  leccion: seguridad-nube-contenedores
+  coincidencias: [ruta de ataque, rutas de ataque, Ruta de ataque]
+  relacionados: [movimiento-lateral]
+
+- id: cloudtrail
+  termino: CloudTrail
+  tipo: concepto
+  definicion: Servicio de AWS que registra cada llamada a la API de control de la cuenta (quién creó, cambió o borró qué). Es la fuente principal de detección y forense en AWS.
+  area: seguridad
+  leccion: seguridad-nube-contenedores
+  coincidencias: [CloudTrail]
+  relacionados: [guardduty, audit-log]
+
+- id: guardduty
+  termino: GuardDuty
+  tipo: concepto
+  definicion: Servicio de detección gestionada de AWS que analiza CloudTrail, tráfico y actividad de EKS y S3 para marcar credenciales robadas, minería y otros comportamientos sospechosos.
+  area: seguridad
+  leccion: seguridad-nube-contenedores
+  coincidencias: [GuardDuty]
+  relacionados: [cloudtrail]
+
+- id: pod-security-admission
+  termino: Pod Security Admission
+  tipo: concepto
+  definicion: Control integrado de Kubernetes que aplica a cada namespace un nivel de seguridad para los pods (privileged, baseline o restricted) y rechaza los que no cumplen.
+  area: seguridad
+  leccion: seguridad-nube-contenedores
+  coincidencias: [Pod Security Admission, PSA]
+  relacionados: [kubernetes, pod]
+
+- id: falco
+  termino: Falco
+  tipo: concepto
+  definicion: Herramienta de la CNCF que detecta en tiempo de ejecución comportamientos sospechosos dentro de contenedores, como una shell abierta o la escritura en binarios del sistema.
+  area: seguridad
+  leccion: seguridad-nube-contenedores
+  coincidencias: [Falco]
+  relacionados: [kubernetes]
+
+# ---- Identidad empresarial (27) ----
+- id: saml
+  termino: SAML
+  tipo: sigla
+  siglas: Security Assertion Markup Language
+  idioma: en
+  traduccion: Lenguaje de marcado para aserciones de seguridad
+  definicion: Estándar XML de SSO empresarial. El proveedor de identidad firma una aserción que dice quién es el usuario y tu aplicación la verifica antes de crear la sesión.
+  area: seguridad
+  leccion: seguridad-identidad-empresarial
+  coincidencias: [SAML, SAML 2.0]
+  relacionados: [sso, oidc, xml-signature-wrapping]
+
+- id: xml-signature-wrapping
+  termino: XML signature wrapping
+  tipo: concepto
+  definicion: Ataque a SAML en el que se mueve el nodo firmado dentro del documento y se agrega una aserción falsa; si el código lee un nodo distinto al que verificó, el atacante elige la identidad.
+  area: seguridad
+  leccion: seguridad-identidad-empresarial
+  coincidencias: [XML signature wrapping, signature wrapping]
+  relacionados: [saml]
+
+- id: scim
+  termino: SCIM
+  tipo: sigla
+  siglas: System for Cross-domain Identity Management
+  idioma: en
+  traduccion: Sistema para la gestión de identidades entre dominios
+  definicion: API REST estándar (RFC 7643 y 7644) con la que el proveedor de identidad del cliente crea, actualiza y desactiva usuarios y grupos en tu aplicación.
+  area: seguridad
+  leccion: seguridad-identidad-empresarial
+  coincidencias: [SCIM, SCIM 2.0]
+  relacionados: [saml, sso]
+
+- id: impersonacion
+  termino: Impersonación
+  tipo: concepto
+  definicion: Que un agente de soporte actúe dentro de la cuenta de un cliente. Bien hecha, el token indica quién actúa realmente (claim act), vence en minutos, es de solo lectura y queda auditada.
+  area: seguridad
+  leccion: seguridad-identidad-empresarial
+  coincidencias: [impersonación, Impersonación]
+  relacionados: [token-exchange, audit-log]
+
+- id: token-exchange
+  termino: Token exchange
+  tipo: concepto
+  definicion: Flujo de OAuth (RFC 8693) en el que un servicio cambia el token que recibió por otro con distinta audiencia y alcance, registrando opcionalmente quién actúa en nombre de quién.
+  area: seguridad
+  leccion: seguridad-identidad-empresarial
+  coincidencias: [token exchange, Token exchange]
+  relacionados: [oauth, impersonacion]
+
+- id: par
+  termino: PAR
+  tipo: sigla
+  siglas: Pushed Authorization Requests
+  idioma: en
+  traduccion: Solicitudes de autorización enviadas previamente
+  definicion: Extensión de OAuth (RFC 9126) en la que el cliente envía los parámetros de autorización directo al servidor por un canal trasero y solo pasa por el navegador una referencia opaca.
+  area: seguridad
+  leccion: seguridad-identidad-empresarial
+  coincidencias: [PAR]
+  relacionados: [oauth]
+
+- id: step-up
+  termino: Step-up
+  tipo: concepto
+  definicion: Pedir una autenticación más fuerte o más reciente solo para una operación sensible (transferir dinero, cambiar el correo), en lugar de exigirla en todo el login.
+  area: seguridad
+  leccion: seguridad-identidad-empresarial
+  coincidencias: [step-up, Step-up]
+  relacionados: [mfa]
+
+- id: identidad-no-humana
+  termino: Identidad no humana
+  tipo: concepto
+  definicion: Identidad que usa una máquina y no una persona, como una service account, un token de CI, una integración o un agente de IA. Necesita dueño, alcance mínimo y vencimiento.
+  area: seguridad
+  leccion: seguridad-identidad-empresarial
+  coincidencias: [identidades no humanas, identidad no humana]
+
+# ---- Criptografía (ampliación de 12) ----
+- id: aead
+  termino: AEAD
+  tipo: sigla
+  siglas: Authenticated Encryption with Associated Data
+  idioma: en
+  traduccion: Cifrado autenticado con datos asociados
+  definicion: Familia de cifrados que protegen a la vez la confidencialidad y la integridad del mensaje, y además autentican datos que no se cifran (AAD). AES-GCM y ChaCha20-Poly1305 son AEAD.
+  area: seguridad
+  leccion: seguridad-cifrado-datos
+  coincidencias: [AEAD]
+  relacionados: [aes-gcm, aad]
+
+- id: hkdf
+  termino: HKDF
+  tipo: sigla
+  siglas: HMAC-based Key Derivation Function
+  idioma: en
+  traduccion: Función de derivación de llaves basada en HMAC
+  definicion: Función que deriva una o varias llaves criptográficas de un secreto inicial, usando un contexto (info) distinto para cada uso.
+  area: seguridad
+  leccion: seguridad-cifrado-datos
+  coincidencias: [HKDF]
+  relacionados: [hmac]
+
+- id: criptografia-post-cuantica
+  termino: Criptografía post-cuántica
+  tipo: concepto
+  definicion: Algoritmos diseñados para resistir ataques de computadores cuánticos, que romperían RSA y la criptografía de curvas elípticas. NIST los estandarizó en 2024 (ML-KEM, ML-DSA, SLH-DSA).
+  area: seguridad
+  leccion: seguridad-cifrado-datos
+  coincidencias: [criptografía post-cuántica, Criptografía post-cuántica, post-cuántica, post-cuántico, post-cuánticos]
+  relacionados: [ml-kem, ml-dsa, cosecha-ahora-descifra-despues]
+
+- id: ml-kem
+  termino: ML-KEM
+  tipo: sigla
+  siglas: Module-Lattice-Based Key-Encapsulation Mechanism
+  idioma: en
+  traduccion: Mecanismo de encapsulación de llaves basado en retículos modulares
+  definicion: Algoritmo post-cuántico (FIPS 203) para acordar un secreto compartido. Se usa combinado con X25519 en el TLS híbrido.
+  area: seguridad
+  leccion: seguridad-cifrado-datos
+  coincidencias: [ML-KEM, ML-KEM-768]
+  relacionados: [criptografia-post-cuantica, tls-hibrido]
+
+- id: ml-dsa
+  termino: ML-DSA
+  tipo: sigla
+  siglas: Module-Lattice-Based Digital Signature Algorithm
+  idioma: en
+  traduccion: Algoritmo de firma digital basado en retículos modulares
+  definicion: Algoritmo post-cuántico de firma digital (FIPS 204), pensado para reemplazar a RSA y ECDSA en firmas.
+  area: seguridad
+  leccion: seguridad-cifrado-datos
+  coincidencias: [ML-DSA]
+  relacionados: [criptografia-post-cuantica, slh-dsa]
+
+- id: slh-dsa
+  termino: SLH-DSA
+  tipo: sigla
+  siglas: Stateless Hash-Based Digital Signature Algorithm
+  idioma: en
+  traduccion: Algoritmo de firma digital basado en hashes y sin estado
+  definicion: Algoritmo post-cuántico de firma (FIPS 205) cuya seguridad depende solo de funciones hash. Firmas más grandes y lentas, pero con supuestos muy conservadores.
+  area: seguridad
+  leccion: seguridad-cifrado-datos
+  coincidencias: [SLH-DSA]
+  relacionados: [ml-dsa]
+
+- id: tls-hibrido
+  termino: TLS híbrido
+  tipo: concepto
+  definicion: Intercambio de llaves de TLS 1.3 que combina un algoritmo clásico y uno post-cuántico (X25519MLKEM768); la conexión es segura mientras cualquiera de los dos lo sea.
+  area: seguridad
+  leccion: seguridad-cifrado-datos
+  coincidencias: [TLS híbrido, TLS 1.3 híbrido, X25519MLKEM768]
+  relacionados: [tls, ml-kem]
+
+- id: cosecha-ahora-descifra-despues
+  termino: Cosecha ahora, descifra después
+  tipo: concepto
+  definicion: Estrategia de un adversario que graba hoy tráfico cifrado para descifrarlo cuando tenga un computador cuántico. Hace urgente la transición para datos de larga confidencialidad.
+  area: seguridad
+  leccion: seguridad-cifrado-datos
+  coincidencias: ["Cosecha ahora, descifra después", "harvest now, decrypt later", cosechar ahora y descifrar después]
+  relacionados: [criptografia-post-cuantica]
+
+- id: cripto-agilidad
+  termino: Cripto-agilidad
+  tipo: concepto
+  definicion: Capacidad de un sistema para cambiar de algoritmo o de llave criptográfica con configuración y rotación, sin reescribir código ni formatos.
+  area: seguridad
+  leccion: seguridad-cifrado-datos
+  coincidencias: [cripto-agilidad, Cripto-agilidad, agilidad criptográfica]
+  relacionados: [cbom]
+
+- id: cbom
+  termino: CBOM
+  tipo: sigla
+  siglas: Cryptographic Bill of Materials
+  idioma: en
+  traduccion: Inventario de componentes criptográficos
+  definicion: Inventario de los algoritmos, llaves, certificados y librerías criptográficas que usa un sistema. Es el punto de partida para planear la migración post-cuántica.
+  area: seguridad
+  leccion: seguridad-cifrado-datos
+  coincidencias: [CBOM]
+  relacionados: [sbom, cripto-agilidad]
+
+- id: fips
+  termino: FIPS
+  tipo: sigla
+  siglas: Federal Information Processing Standards
+  idioma: en
+  traduccion: Estándares federales de procesamiento de información
+  definicion: Estándares del gobierno de EE. UU., publicados por NIST, que definen algoritmos y requisitos criptográficos (por ejemplo, FIPS 203 para ML-KEM).
+  area: seguridad
+  coincidencias: [FIPS]
+  relacionados: [nist]
+
+# ---- Detección (ampliación de 15) ----
+- id: deteccion-como-codigo
+  termino: Detección como código
+  tipo: concepto
+  definicion: Tratar las reglas de detección como software, versionadas en un repositorio, revisadas en PR, con casos de prueba en CI y desplegadas automáticamente al SIEM.
+  area: seguridad
+  leccion: seguridad-auditoria-incidentes
+  coincidencias: [detección como código, Detección como código]
+  relacionados: [sigma, siem]
+
+- id: sigma
+  termino: Sigma
+  tipo: concepto
+  definicion: Formato abierto en YAML para escribir reglas de detección una vez y convertirlas a la consulta de distintos SIEM (Splunk, Elastic, Sentinel…).
+  area: seguridad
+  leccion: seguridad-auditoria-incidentes
+  coincidencias: [Sigma]
+  relacionados: [deteccion-como-codigo, siem]
+
+- id: honeytoken
+  termino: Honeytoken
+  tipo: concepto
+  definicion: Señuelo que nadie legítimo usa (una fila falsa, una llave de nube sin permisos, un documento rastreable). Cualquier uso es una alerta casi sin falsos positivos.
+  area: seguridad
+  leccion: seguridad-auditoria-incidentes
+  coincidencias: [honeytoken, honeytokens, Honeytokens, canary tokens]
+
+- id: simulacro-de-mesa
+  termino: Simulacro de mesa (tabletop)
+  tipo: concepto
+  definicion: Ejercicio en el que el equipo recorre un incidente ficticio por etapas y decide qué haría, con el runbook en la mano, para encontrar huecos antes de un incidente real.
+  area: seguridad
+  leccion: seguridad-auditoria-incidentes
+  coincidencias: [simulacro de mesa, simulacros de mesa, Simulacros de mesa, tabletop]
+  relacionados: [runbook]
+
+# ---- Cadena de suministro y base de datos (ampliaciones de 16 y 14) ----
+- id: zizmor
+  termino: zizmor
+  tipo: concepto
+  definicion: Herramienta de análisis estático para workflows de GitHub Actions que detecta triggers peligrosos, actions sin fijar por SHA, permisos excesivos e inyección de plantillas.
+  area: seguridad
+  leccion: seguridad-cadena-suministro
+  coincidencias: [zizmor]
+  relacionados: [ci]
+
+- id: release-inmutable
+  termino: Release inmutable
+  tipo: concepto
+  definicion: Versión publicada cuyo contenido y etiqueta no se pueden modificar después. Evita que alguien con acceso al repositorio reescriba una versión que otros ya usan.
+  area: seguridad
+  leccion: seguridad-cadena-suministro
+  coincidencias: [releases inmutables, release inmutable]
+
+- id: pgaudit
+  termino: pgaudit
+  tipo: concepto
+  definicion: Extensión de PostgreSQL que registra en el log del motor las sentencias ejecutadas por clase (DDL, escritura, roles) o por objeto, útil para auditorías regulatorias.
+  area: seguridad
+  leccion: seguridad-zero-trust
+  coincidencias: [pgaudit]
+  relacionados: [postgresql, audit-log]

@@ -1,0 +1,351 @@
+# Diccionario de términos: ampliación v2 de bases-datos (lecciones 11-15 y ajustes a 06 y 09).
+# Formato y reglas: sección «Términos (diccionario y tooltips)» de AGENTS.md.
+# MVCC, WAL, PITR, CTE, JSON, réplica, sharding y read-your-writes ya existen en a-d/e-o/p-z.
+
+# ---------------------------------------------------------------- SQL avanzado
+
+- id: funcion-de-ventana
+  termino: Función de ventana
+  tipo: concepto
+  definicion: "Función que calcula un valor para cada fila mirando un grupo de filas relacionadas (su «ventana»), sin colapsarlas como hace GROUP BY. Sirve para rankings, acumulados y comparar con la fila anterior."
+  ejemplo: "SUM(monto) OVER (PARTITION BY restaurante_id ORDER BY ocurrido_en, id) para el saldo acumulado de cada restaurante."
+  area: bases-datos
+  leccion: bases-datos-sql-avanzado
+  coincidencias: [función de ventana, funciones de ventana, Función de ventana, Funciones de ventana]
+  relacionados: [cte]
+
+- id: cte-recursiva
+  termino: CTE recursiva
+  tipo: concepto
+  definicion: "Consulta WITH RECURSIVE que se refiere a sí misma: parte de un caso base y repite un paso hasta que no salen filas nuevas. Se usa para recorrer árboles y jerarquías de profundidad variable."
+  ejemplo: "Obtener todas las subcategorías de «Comida rápida», sin importar cuántos niveles tenga el árbol."
+  area: bases-datos
+  leccion: bases-datos-sql-avanzado
+  coincidencias: [CTE recursiva, CTE recursivas]
+  relacionados: [cte]
+
+- id: lateral
+  termino: LATERAL
+  tipo: concepto
+  definicion: "Modificador de JOIN que deja a una subconsulta usar columnas de las tablas que aparecen antes, como un «para cada fila, ejecuta esto». Es la forma eficiente de traer los últimos N registros de cada grupo."
+  area: bases-datos
+  leccion: bases-datos-sql-avanzado
+  coincidencias: [LATERAL]
+  relacionados: [join, funcion-de-ventana]
+
+- id: anti-join
+  termino: Anti-join
+  tipo: concepto
+  definicion: "Consulta que devuelve las filas de una tabla que NO tienen pareja en otra (por ejemplo, clientes sin pedidos). Se escribe con NOT EXISTS; NOT IN falla en silencio si la subconsulta trae algún NULL."
+  area: bases-datos
+  leccion: bases-datos-sql-avanzado
+  coincidencias: [anti-join, anti-joins]
+  relacionados: [join]
+
+- id: upsert
+  termino: UPSERT
+  tipo: concepto
+  definicion: "Operación que inserta un registro o, si ya existe uno con la misma llave única, lo actualiza (o lo devuelve), de forma atómica. En PostgreSQL es INSERT ... ON CONFLICT; en MySQL, ON DUPLICATE KEY UPDATE; en MongoDB, la opción upsert."
+  ejemplo: "Sincronizar el catálogo que manda el POS sin duplicar productos aunque lleguen dos envíos a la vez."
+  area: bases-datos
+  leccion: bases-datos-sql-avanzado
+  coincidencias: [UPSERT, upsert, upserts, Upsert]
+  relacionados: [idempotencia, condicion-de-carrera]
+
+# ---------------------------------------------------------------- JSONB
+
+- id: jsonb
+  termino: jsonb
+  tipo: concepto
+  definicion: "Tipo de PostgreSQL que guarda JSON en formato binario ya descompuesto, lo que permite consultarlo por contenido e indexarlo con GIN. No conserva espacios, orden de llaves ni llaves duplicadas."
+  ejemplo: "atributos @> '{\"color\": \"negro\"}' encuentra los productos negros usando el índice GIN."
+  area: bases-datos
+  leccion: bases-datos-jsonb
+  coincidencias: [jsonb, JSONB]
+  relacionados: [json, gin, columna-generada]
+
+- id: jsonpath
+  termino: jsonpath
+  tipo: concepto
+  definicion: "Lenguaje de rutas del estándar SQL/JSON para navegar y filtrar dentro de un documento JSON, por ejemplo «las variantes con stock mayor a cero»."
+  ejemplo: "atributos @? '$.variantes[*] ? (@.stock > 0)'"
+  area: bases-datos
+  leccion: bases-datos-jsonb
+  coincidencias: [jsonpath]
+  relacionados: [jsonb]
+
+- id: toast
+  termino: TOAST
+  tipo: sigla
+  siglas: The Oversized-Attribute Storage Technique
+  idioma: en
+  traduccion: Técnica de almacenamiento de atributos sobredimensionados
+  definicion: "Mecanismo de PostgreSQL que comprime y guarda fuera de la fila los valores grandes (más de unos 2 KB), como documentos jsonb o textos largos. Leer o cambiar una parte del valor obliga a traerlo completo."
+  area: bases-datos
+  leccion: bases-datos-jsonb
+  coincidencias: [TOAST]
+  relacionados: [jsonb]
+
+- id: columna-generada
+  termino: Columna generada
+  tipo: concepto
+  definicion: "Columna cuyo valor calcula la base a partir de otras columnas de la misma fila. STORED la guarda en disco y se puede indexar; VIRTUAL, la opción por defecto desde PostgreSQL 18, se calcula al leer y no admite índices."
+  ejemplo: "marca text GENERATED ALWAYS AS (atributos->>'marca') STORED"
+  area: bases-datos
+  leccion: bases-datos-jsonb
+  coincidencias: [columna generada, columnas generadas, Columna generada, Columnas generadas]
+  relacionados: [jsonb, indice]
+
+- id: eav
+  termino: EAV
+  tipo: sigla
+  siglas: Entity-Attribute-Value
+  idioma: en
+  traduccion: Entidad-atributo-valor
+  definicion: "Modelo que guarda cada atributo como una fila aparte (entidad, nombre del atributo, valor en texto). Es flexible, pero obliga a un JOIN por cada filtro y pierde los tipos; jsonb suele reemplazarlo con ventaja."
+  area: bases-datos
+  leccion: bases-datos-jsonb
+  coincidencias: [EAV]
+  relacionados: [jsonb, normalizacion]
+
+# ---------------------------------------------------------------- Mantenimiento
+
+- id: xid
+  termino: XID
+  tipo: sigla
+  siglas: Transaction ID
+  idioma: en
+  traduccion: Identificador de transacción
+  definicion: "Número de 32 bits que PostgreSQL asigna a cada transacción que escribe. Cada versión de fila guarda qué XID la creó y cuál la borró, y así MVCC decide qué ve cada transacción."
+  area: bases-datos
+  leccion: bases-datos-mantenimiento-vacuum
+  coincidencias: [XID, XIDs]
+  relacionados: [mvcc, xid-wraparound]
+
+- id: xid-wraparound
+  termino: XID wraparound
+  tipo: concepto
+  definicion: "Agotamiento del contador de transacciones de PostgreSQL, que solo distingue unos 2.100 millones hacia atrás. Si VACUUM no congela a tiempo las filas viejas, la base deja de aceptar escrituras para no corromper datos."
+  ejemplo: "ERROR: database is not accepting commands that assign new transaction IDs to avoid wraparound data loss."
+  area: bases-datos
+  leccion: bases-datos-mantenimiento-vacuum
+  coincidencias: [XID wraparound, wraparound]
+  relacionados: [xid, vacuum, autovacuum]
+
+- id: vacuum
+  termino: VACUUM
+  tipo: concepto
+  definicion: "Comando de mantenimiento de PostgreSQL que elimina las tuplas muertas que dejan UPDATE y DELETE, actualiza el mapa de visibilidad y congela filas viejas para evitar el wraparound. No bloquea lecturas ni escrituras; VACUUM FULL sí."
+  area: bases-datos
+  leccion: bases-datos-mantenimiento-vacuum
+  coincidencias: [VACUUM, vacuum]
+  relacionados: [autovacuum, tupla-muerta, bloat, mvcc]
+
+- id: autovacuum
+  termino: Autovacuum
+  tipo: concepto
+  definicion: "Proceso de PostgreSQL que lanza VACUUM y ANALYZE solo cuando una tabla acumula suficientes cambios. Viene activado y se ajusta por tabla; desactivarlo no evita el vacuum anti-wraparound."
+  area: bases-datos
+  leccion: bases-datos-mantenimiento-vacuum
+  coincidencias: [autovacuum, Autovacuum]
+  relacionados: [vacuum, tupla-muerta]
+
+- id: tupla-muerta
+  termino: Tupla muerta
+  tipo: concepto
+  definicion: "Versión vieja de una fila que dejó un UPDATE o un DELETE. Ya nadie la necesita, pero ocupa espacio hasta que VACUUM la limpia, y solo puede limpiarla si ninguna transacción abierta podría verla."
+  area: bases-datos
+  leccion: bases-datos-mantenimiento-vacuum
+  coincidencias: [tupla muerta, tuplas muertas, Tupla muerta, Tuplas muertas]
+  relacionados: [mvcc, vacuum, bloat]
+
+- id: bloat
+  termino: Bloat
+  tipo: concepto
+  definicion: "Espacio desperdiciado en tablas e índices por tuplas muertas o páginas medio vacías. La tabla ocupa y se lee como si tuviera muchos más datos de los que realmente tiene."
+  ejemplo: "Una tabla con 24 GB de datos útiles que ocupa 160 GB en disco."
+  area: bases-datos
+  leccion: bases-datos-mantenimiento-vacuum
+  coincidencias: [bloat, Bloat]
+  relacionados: [tupla-muerta, vacuum, repack]
+
+- id: hot-update
+  termino: HOT
+  tipo: sigla
+  siglas: Heap-Only Tuple
+  idioma: en
+  traduccion: Tupla solo en el heap
+  definicion: "Actualización de PostgreSQL que no cambia columnas indexadas y cabe en la misma página, así que no escribe en ningún índice. Es más barata y genera menos bloat; se favorece con un fillfactor menor a 100."
+  area: bases-datos
+  leccion: bases-datos-mantenimiento-vacuum
+  coincidencias: [HOT update, HOT updates, HOT]
+  relacionados: [fillfactor, bloat]
+
+- id: fillfactor
+  termino: fillfactor
+  tipo: concepto
+  definicion: "Porcentaje de cada página que PostgreSQL llena al insertar. Bajarlo (por ejemplo a 85) deja espacio libre para que los UPDATE quepan en la misma página y sean HOT."
+  area: bases-datos
+  leccion: bases-datos-mantenimiento-vacuum
+  coincidencias: [fillfactor]
+  relacionados: [hot-update]
+
+- id: visibility-map
+  termino: Visibility map
+  tipo: concepto
+  definicion: "Mapa que marca qué páginas de una tabla tienen solo filas visibles para todos. Lo mantiene VACUUM y permite que un Index Only Scan no tenga que ir a la tabla."
+  area: bases-datos
+  leccion: bases-datos-mantenimiento-vacuum
+  coincidencias: [visibility map, mapa de visibilidad]
+  relacionados: [vacuum, indice-cubriente]
+
+- id: repack
+  termino: REPACK
+  tipo: concepto
+  definicion: "Comando de PostgreSQL 19 que reescribe una tabla compacta para devolver el espacio del bloat; con CONCURRENTLY lo hace mientras la tabla sigue en uso. Reemplaza a VACUUM FULL y CLUSTER; en versiones previas se usa la extensión pg_repack."
+  area: bases-datos
+  leccion: bases-datos-mantenimiento-vacuum
+  coincidencias: [REPACK, pg_repack]
+  relacionados: [bloat, vacuum]
+
+- id: slot-de-replicacion
+  termino: Slot de replicación
+  tipo: concepto
+  definicion: "Registro en el primario que recuerda hasta dónde leyó un consumidor (una réplica o un conector de CDC) para no borrar el WAL que aún le falta. Si el consumidor desaparece, el slot retiene WAL sin límite y frena la limpieza."
+  ejemplo: "Un conector de Debezium apagado hace tres semanas cuyo slot sigue reteniendo 900 GB de WAL."
+  area: bases-datos
+  leccion: bases-datos-mantenimiento-vacuum
+  coincidencias: [slot de replicación, slots de replicación, Slot de replicación, slot lógico, slots lógicos]
+  relacionados: [wal, cdc, replica]
+
+- id: idle-in-transaction
+  termino: Idle in transaction
+  tipo: concepto
+  definicion: "Estado de una sesión que abrió una transacción y no está haciendo nada, sin COMMIT ni ROLLBACK. Retiene bloqueos y el horizonte de limpieza; se corta con idle_in_transaction_session_timeout."
+  area: bases-datos
+  leccion: bases-datos-mantenimiento-vacuum
+  coincidencias: [idle in transaction]
+  relacionados: [transaccion, vacuum]
+
+# ---------------------------------------------------------------- Backups y réplicas
+
+- id: lsn
+  termino: LSN
+  tipo: sigla
+  siglas: Log Sequence Number
+  idioma: en
+  traduccion: Número de secuencia del log
+  definicion: "Posición dentro del WAL de PostgreSQL, escrita como dos números hexadecimales (0/0306EE20). Sirve para saber si una réplica ya aplicó una escritura o hasta dónde recuperar un backup."
+  ejemplo: "Guardar pg_current_wal_insert_lsn() tras escribir y en la réplica ejecutar WAIT FOR LSN antes de leer."
+  area: bases-datos
+  leccion: bases-datos-pooling-escalado
+  coincidencias: [LSN, LSNs]
+  relacionados: [wal, replica, read-your-writes]
+
+- id: base-backup
+  termino: Base backup
+  tipo: concepto
+  definicion: "Copia física de todos los archivos de datos de un clúster de PostgreSQL, tomada de forma coordinada con la base en marcha. Es el punto de partida sobre el que se reaplica el WAL en un PITR."
+  area: bases-datos
+  leccion: bases-datos-backups-pitr
+  coincidencias: [base backup, base backups, Base backup]
+  relacionados: [pitr, wal, backup-fisico]
+
+- id: backup-logico
+  termino: Backup lógico
+  tipo: concepto
+  definicion: "Copia de una base como definiciones y datos exportados (pg_dump). Es portable entre versiones y permite restaurar una sola tabla, pero refleja un solo instante y restaurarlo en bases grandes tarda horas."
+  area: bases-datos
+  leccion: bases-datos-backups-pitr
+  coincidencias: [backup lógico, backups lógicos, Backup lógico]
+  relacionados: [backup-fisico]
+
+- id: backup-fisico
+  termino: Backup físico
+  tipo: concepto
+  definicion: "Copia de los archivos del clúster completo. Junto con el WAL archivado permite volver a cualquier instante posterior, pero solo se restaura en la misma versión mayor de PostgreSQL."
+  area: bases-datos
+  leccion: bases-datos-backups-pitr
+  coincidencias: [backup físico, backups físicos, Backup físico]
+  relacionados: [base-backup, pitr, backup-logico]
+
+- id: archivado-wal
+  termino: Archivado de WAL
+  tipo: concepto
+  definicion: "Copia continua de cada segmento completo del WAL a un almacenamiento externo. Es lo que hace posible el PITR; si un segmento falta, la recuperación no puede pasar de ese punto."
+  area: bases-datos
+  leccion: bases-datos-backups-pitr
+  coincidencias: [archivado de WAL, archivado del WAL, archivado continuo]
+  relacionados: [wal, pitr, rpo]
+
+- id: replica-con-retraso
+  termino: Réplica con retraso
+  tipo: concepto
+  definicion: "Réplica configurada para aplicar los cambios con una demora fija (por ejemplo una hora, con recovery_min_apply_delay). Sirve para recuperar rápido datos borrados por error antes de que la réplica también los borre."
+  area: bases-datos
+  leccion: bases-datos-backups-pitr
+  coincidencias: [réplica con retraso, réplicas con retraso]
+  relacionados: [replica, pitr]
+
+# ---------------------------------------------------------------- Motores y escala
+
+- id: rcsi
+  termino: RCSI
+  tipo: sigla
+  siglas: Read Committed Snapshot Isolation
+  idioma: en
+  traduccion: Aislamiento de lectura confirmada con instantáneas
+  definicion: "Opción de SQL Server que hace que READ COMMITTED lea la última versión confirmada en lugar de esperar los bloqueos de los escritores. Viene activa en Azure SQL Database, pero no en SQL Server instalado."
+  area: bases-datos
+  leccion: bases-datos-elegir-motor
+  coincidencias: [RCSI]
+  relacionados: [aislamiento-de-transacciones, mvcc]
+
+- id: gap-lock
+  termino: Gap lock
+  tipo: concepto
+  definicion: "Bloqueo de InnoDB (MySQL y MariaDB) sobre el hueco entre registros de un índice, que impide insertar en ese rango. Junto con el next-key lock aparece en REPEATABLE READ y causa esperas y deadlocks inesperados."
+  area: bases-datos
+  leccion: bases-datos-elegir-motor
+  coincidencias: [gap lock, gap locks, next-key lock, next-key locks]
+  relacionados: [lock, deadlock, aislamiento-de-transacciones]
+
+- id: collation
+  termino: Collation
+  tipo: concepto
+  definicion: "Conjunto de reglas para comparar y ordenar texto: si «Ana» y «ana» son iguales, si «José» y «Jose» lo son y en qué orden van. Cambia el resultado de WHERE, índices únicos y ORDER BY."
+  ejemplo: "En MySQL con utf8mb4_0900_ai_ci, 'José' = 'jose' es verdadero; en PostgreSQL por defecto, no."
+  area: bases-datos
+  leccion: bases-datos-elegir-motor
+  coincidencias: [collation, collations, Collation, Collations]
+  relacionados: [utf-8]
+
+- id: t-sql
+  termino: T-SQL
+  tipo: sigla
+  siglas: Transact-SQL
+  idioma: en
+  traduccion: SQL transaccional
+  definicion: "Dialecto de SQL de Microsoft SQL Server y Azure SQL. Tiene sintaxis propia para limitar filas (TOP), devolver lo escrito (OUTPUT) y dar pistas de bloqueo (WITH (UPDLOCK, READPAST))."
+  area: bases-datos
+  leccion: bases-datos-elegir-motor
+  coincidencias: [T-SQL]
+  relacionados: [sql]
+
+- id: sql-distribuido
+  termino: SQL distribuido (NewSQL)
+  tipo: concepto
+  definicion: "Bases de datos relacionales que reparten las tablas en rangos entre muchos nodos y replican cada rango con consenso, ofreciendo SQL y transacciones ACID a escala horizontal. Ejemplos - CockroachDB, YugabyteDB, Spanner, Aurora DSQL."
+  area: bases-datos
+  leccion: bases-datos-pooling-escalado
+  coincidencias: [NewSQL, SQL distribuido]
+  relacionados: [sharding, raft, acid]
+
+- id: rama-de-base-de-datos
+  termino: Rama de base de datos (branching)
+  tipo: concepto
+  definicion: "Copia instantánea de una base, creada sin duplicar los datos gracias a almacenamiento copy-on-write; la rama solo guarda lo que cambia. Se usa para ensayar migraciones y para entornos de preview."
+  area: bases-datos
+  leccion: bases-datos-migraciones
+  coincidencias: [ramas de base de datos, rama de base de datos]
+  relacionados: [migracion, staging]

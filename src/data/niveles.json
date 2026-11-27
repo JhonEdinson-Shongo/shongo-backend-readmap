@@ -1,0 +1,14 @@
+[
+  { "id": "jr", "nombre": "Junior", "orden": 1, "color": "#7dd3a8",
+    "lema": "Que funcione, que se entienda y que no sea inseguro.",
+    "espera": ["Construye endpoints y CRUDs guiado por buenas prácticas", "Entiende HTTP, SQL básico y la terminal", "Nunca guarda contraseñas en texto plano ni secretos en el código", "Escribe pruebas simples y lee errores con calma"] },
+  { "id": "semi-mid", "nombre": "Semi-mid", "orden": 2, "color": "#6cc7f0",
+    "lema": "Listo para producción: validado, versionado y observable.",
+    "espera": ["Diseña tablas con semántica e índices", "Implementa autenticación con tokens bien almacenados", "Consume APIs externas con timeouts y reintentos", "Usa caché, colas y migraciones sin miedo"] },
+  { "id": "semi-sr", "nombre": "Semi-senior", "orden": 3, "color": "#f5c26b",
+    "lema": "Piensa en fallos, concurrencia, escala y trade-offs.",
+    "espera": ["Resuelve concurrencia (inventarios, dobles cobros) con transacciones y bloqueos", "Elige entre consistencia y disponibilidad con criterio", "Protege contra abuso: rate limiting, DDoS, inyección de prompts", "Dimensiona máquinas y conecta servicios de nube con identidades, no llaves"] },
+  { "id": "sr", "nombre": "Senior", "orden": 4, "color": "#ff5d73",
+    "lema": "Diseña sistemas, decide con datos y hace crecer al equipo.",
+    "espera": ["Diseña sistemas distribuidos y documenta decisiones (ADRs)", "Define SLOs, responde incidentes y controla costos", "Arquitectura de seguridad: zero trust, auditoría, cadena de suministro", "Orquesta agentes de IA con evaluación, límites y observabilidad"] }
+]

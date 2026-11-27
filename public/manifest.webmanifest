@@ -1,0 +1,11 @@
+{
+  "name": "Shongo Backend Roadmap",
+  "short_name": "Backend Roadmap",
+  "description": "Curso para llegar a ingeniero backend senior, con progreso guardado en tu navegador.",
+  "lang": "es",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07080c",
+  "theme_color": "#07080c",
+  "icons": [{ "src": "icono.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,29 @@
+# Dependencias y build
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+coverage/
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Editor y sistema
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Herramientas locales
+.claude/settings.local.json
+*.sqlite

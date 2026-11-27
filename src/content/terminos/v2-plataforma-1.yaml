@@ -1,0 +1,725 @@
+# Términos de la ampliación v2: área plataforma (lecciones 1-4) y ampliaciones de infra.
+
+# ---- iac ----
+- id: iac
+  termino: IaC
+  tipo: sigla
+  siglas: Infrastructure as Code
+  idioma: en
+  traduccion: Infraestructura como código
+  definicion: Práctica de describir servidores, redes, bases y permisos en archivos versionados que una herramienta aplica de forma repetible, en lugar de crearlos a mano en la consola.
+  ejemplo: "Un módulo de Terraform que crea el bucket privado y cifrado de cada servicio."
+  area: plataforma
+  leccion: plataforma-iac-terraform
+  coincidencias: [IaC]
+  relacionados: [terraform, hcl, opentofu, drift]
+- id: hcl
+  termino: HCL
+  tipo: sigla
+  siglas: HashiCorp Configuration Language
+  idioma: en
+  traduccion: Lenguaje de configuración de HashiCorp
+  definicion: Lenguaje declarativo de Terraform y OpenTofu para describir providers, recursos, variables y outputs.
+  area: plataforma
+  leccion: plataforma-iac-terraform
+  coincidencias: [HCL]
+  relacionados: [terraform, iac]
+- id: opentofu
+  termino: OpenTofu
+  tipo: concepto
+  definicion: Bifurcación abierta (licencia MPL) de Terraform mantenida en la Linux Foundation, compatible con HCL y con cifrado nativo del estado.
+  area: plataforma
+  leccion: plataforma-iac-terraform
+  coincidencias: [OpenTofu]
+  relacionados: [terraform, busl]
+- id: busl
+  termino: BUSL
+  tipo: sigla
+  siglas: Business Source License
+  idioma: en
+  traduccion: Licencia de fuente de negocio
+  definicion: Licencia de código visible pero no libre que prohíbe usar el software en productos que compitan con su autor. Terraform la adoptó en 2023.
+  area: plataforma
+  leccion: plataforma-iac-terraform
+  coincidencias: [BUSL]
+  relacionados: [opentofu]
+- id: pulumi
+  termino: Pulumi
+  tipo: concepto
+  definicion: Herramienta de infraestructura como código que usa lenguajes generales (Python, TypeScript, C#, Go) en lugar de un lenguaje propio, con el mismo modelo de estado y vista previa de cambios.
+  area: plataforma
+  leccion: plataforma-iac-terraform
+  coincidencias: [Pulumi]
+  relacionados: [iac, terraform]
+- id: tfstate
+  termino: Estado de Terraform (tfstate)
+  tipo: concepto
+  definicion: Archivo donde Terraform u OpenTofu registra qué recurso real corresponde a cada bloque del código. Guarda valores sensibles en texto plano, así que vive en un backend remoto cifrado y con lock.
+  ejemplo: "farmacia-tfstate-prod/api/terraform.tfstate en S3 con use_lockfile = true."
+  area: plataforma
+  leccion: plataforma-iac-terraform
+  coincidencias: [tfstate]
+  relacionados: [terraform, drift]
+- id: drift
+  termino: Drift
+  tipo: concepto
+  definicion: Diferencia entre lo que declara el código de infraestructura y lo que realmente existe en la nube, casi siempre por cambios manuales.
+  ejemplo: "Alguien abrió el puerto 5432 desde la consola y el plan nocturno lo marca como cambio."
+  area: plataforma
+  leccion: plataforma-iac-terraform
+  coincidencias: [drift, Drift]
+  relacionados: [iac, tfstate]
+- id: policy-as-code
+  termino: Policy-as-code
+  tipo: concepto
+  definicion: Reglas de seguridad, costo o cumplimiento escritas como código que se evalúan automáticamente en CI sobre la infraestructura o el plan, en lugar de revisarse a ojo.
+  ejemplo: "Una regla de Conftest que bloquea cualquier plan de producción que destruya una base de datos."
+  area: plataforma
+  leccion: plataforma-iac-terraform
+  coincidencias: [policy-as-code, Policy-as-code]
+  relacionados: [conftest, checkov, iac]
+- id: conftest
+  termino: Conftest
+  tipo: concepto
+  definicion: Herramienta que evalúa archivos estructurados (como el plan de Terraform en JSON) contra políticas escritas en Rego, el lenguaje de Open Policy Agent.
+  area: plataforma
+  leccion: plataforma-iac-terraform
+  coincidencias: [Conftest]
+  relacionados: [policy-as-code]
+- id: checkov
+  termino: Checkov
+  tipo: concepto
+  definicion: Escáner de configuración de infraestructura (Terraform, Kubernetes, Dockerfiles) con cientos de reglas incluidas, como buckets sin cifrar o puertos abiertos a internet.
+  area: plataforma
+  leccion: plataforma-iac-terraform
+  coincidencias: [Checkov]
+  relacionados: [policy-as-code]
+- id: bicep
+  termino: Bicep
+  tipo: concepto
+  definicion: Lenguaje de infraestructura como código de Microsoft, exclusivo de Azure, que compila a plantillas ARM.
+  area: plataforma
+  leccion: plataforma-iac-terraform
+  coincidencias: [Bicep]
+  relacionados: [iac]
+- id: clickops
+  termino: ClickOps
+  tipo: concepto
+  definicion: Crear y cambiar infraestructura con clics en la consola web del proveedor, sin código ni historial revisable.
+  area: plataforma
+  leccion: plataforma-iac-terraform
+  coincidencias: [ClickOps]
+  relacionados: [iac, drift]
+- id: radio-de-explosion
+  termino: Radio de explosión
+  tipo: concepto
+  definicion: Cuánto daño puede causar un error o un compromiso. Se reduce dividiendo estados, cuentas o permisos para que un fallo afecte solo una parte.
+  area: plataforma
+  leccion: plataforma-iac-terraform
+  coincidencias: [radio de explosión, Radio de explosión]
+
+# ---- redes ----
+- id: vnet
+  termino: VNet
+  tipo: sigla
+  siglas: Virtual Network
+  idioma: en
+  traduccion: Red virtual
+  definicion: Red privada aislada de Azure, equivalente a la VPC de AWS. Es regional y se divide en subredes que abarcan todas las zonas de la región.
+  ejemplo: "Una VNet 10.40.0.0/16 con una subred para Container Apps y otra para el Postgres flexible server."
+  area: plataforma
+  leccion: plataforma-redes-nube
+  coincidencias: [VNet, VNets]
+  relacionados: [vpc, subred-privada]
+- id: cidr
+  termino: CIDR
+  tipo: sigla
+  siglas: Classless Inter-Domain Routing
+  idioma: en
+  traduccion: Enrutamiento entre dominios sin clases
+  definicion: Notación que describe un rango de IPs con una dirección y un prefijo, como 10.20.0.0/16. Cuanto mayor el número tras la barra, menos direcciones tiene el rango.
+  ejemplo: "10.20.16.0/20 son 4.096 direcciones para la subred de aplicaciones."
+  area: plataforma
+  leccion: plataforma-redes-nube
+  coincidencias: [CIDR]
+  relacionados: [vpc, rfc-1918]
+- id: rfc-1918
+  termino: RFC 1918
+  tipo: concepto
+  definicion: Estándar que reserva tres rangos de IPv4 para redes privadas (10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16). Esas direcciones no se enrutan en internet.
+  area: plataforma
+  leccion: plataforma-redes-nube
+  coincidencias: [RFC 1918]
+  relacionados: [cidr, ip]
+- id: subred-privada
+  termino: Subred privada
+  tipo: concepto
+  definicion: Subred cuya tabla de rutas no tiene salida directa a internet. Sus recursos no tienen IP pública y nadie de afuera puede iniciar una conexión hacia ellos.
+  ejemplo: "La subred de datos donde vive el PostgreSQL gestionado, sin ruta al Internet Gateway."
+  area: plataforma
+  leccion: plataforma-redes-nube
+  coincidencias: [subred privada, subredes privadas, Subred privada, Subredes privadas]
+  relacionados: [subred-publica, route-table, nat]
+- id: subred-publica
+  termino: Subred pública
+  tipo: concepto
+  definicion: Subred cuya tabla de rutas envía el tráfico de internet a un Internet Gateway. Ahí van solo el balanceador y el NAT, nunca la base de datos.
+  area: plataforma
+  leccion: plataforma-redes-nube
+  coincidencias: [subred pública, subredes públicas, Subred pública]
+  relacionados: [subred-privada, internet-gateway]
+- id: route-table
+  termino: Route table
+  tipo: concepto
+  definicion: Tabla de rutas asociada a una subred que dice a dónde va cada destino (la propia VPC, el Internet Gateway, el NAT o un endpoint). Es lo que hace pública o privada a una subred.
+  area: plataforma
+  leccion: plataforma-redes-nube
+  coincidencias: [route table, route tables, tabla de rutas, Tabla de rutas]
+  relacionados: [subred-privada, subred-publica]
+- id: internet-gateway
+  termino: Internet Gateway
+  tipo: concepto
+  definicion: Componente de AWS que conecta una VPC con internet en ambos sentidos. Una subred es pública cuando su tabla de rutas apunta a él.
+  area: plataforma
+  leccion: plataforma-redes-nube
+  coincidencias: [Internet Gateway]
+  relacionados: [subred-publica, route-table]
+- id: security-group
+  termino: Security group
+  tipo: concepto
+  definicion: Firewall con estado asociado a cada interfaz de red en AWS. Solo tiene reglas de permitir y, si aceptas una conexión, la respuesta sale sola. Puede referenciar a otros grupos en vez de rangos de IP.
+  ejemplo: "La base acepta el puerto 5432 solo desde el security group de la API."
+  area: plataforma
+  leccion: plataforma-redes-nube
+  coincidencias: [security group, security groups, Security group, Security groups]
+  relacionados: [nacl, nsg]
+- id: nacl
+  termino: NACL
+  tipo: sigla
+  siglas: Network Access Control List
+  idioma: en
+  traduccion: Lista de control de acceso de red
+  definicion: Firewall sin estado de AWS que se aplica a toda una subred, con reglas numeradas de permitir y denegar. Como no recuerda conexiones, hay que permitir también el tráfico de respuesta.
+  area: plataforma
+  leccion: plataforma-redes-nube
+  coincidencias: [NACL, NACLs]
+  relacionados: [security-group, puerto-efimero]
+- id: nsg
+  termino: NSG
+  tipo: sigla
+  siglas: Network Security Group
+  idioma: en
+  traduccion: Grupo de seguridad de red
+  definicion: Firewall con estado de Azure que se asocia a una interfaz o a una subred, con reglas de permitir y denegar ordenadas por prioridad.
+  area: plataforma
+  leccion: plataforma-redes-nube
+  coincidencias: [NSG, NSGs]
+  relacionados: [security-group, vnet]
+- id: private-endpoint
+  termino: Private endpoint
+  tipo: concepto
+  definicion: Interfaz de red con IP privada dentro de tu VPC que da acceso a un servicio gestionado (Secrets Manager, Key Vault, Postgres gestionado) sin pasar por internet. En AWS se llama endpoint de interfaz (PrivateLink), en Azure Private Endpoint y en GCP Private Service Connect.
+  ejemplo: "secretsmanager.us-east-1.amazonaws.com resuelve a 10.20.70.15 dentro de la VPC."
+  area: plataforma
+  leccion: plataforma-redes-nube
+  coincidencias: [private endpoint, private endpoints, Private Endpoint, Private endpoint, endpoint privado, endpoints privados, endpoint de interfaz, endpoints de interfaz, Endpoints de interfaz, PrivateLink, Private Link, Private Service Connect]
+  relacionados: [dns-privado, gateway-endpoint]
+- id: gateway-endpoint
+  termino: Gateway endpoint
+  tipo: concepto
+  definicion: VPC endpoint de AWS para S3 y DynamoDB que se agrega a las tablas de rutas. Es gratis y saca ese tráfico del NAT y de internet.
+  area: plataforma
+  leccion: plataforma-redes-nube
+  coincidencias: [gateway endpoint, gateway endpoints, Gateway endpoint, Gateway endpoints]
+  relacionados: [private-endpoint, nat, s3]
+- id: dns-privado
+  termino: DNS privado
+  tipo: concepto
+  definicion: Zona DNS que solo responde dentro de tus redes (Route 53 private hosted zone, Azure Private DNS, Cloud DNS privado). Hace que el nombre público de un servicio resuelva a la IP privada de su endpoint.
+  area: plataforma
+  leccion: plataforma-redes-nube
+  coincidencias: [DNS privado, zona DNS privada, zonas DNS privadas]
+  relacionados: [private-endpoint, dns]
+- id: peering
+  termino: Peering
+  tipo: concepto
+  definicion: Conexión directa entre dos redes privadas para que se hablen con IPs privadas. No es transitiva y no funciona si los rangos de las redes se solapan.
+  area: plataforma
+  leccion: plataforma-redes-nube
+  coincidencias: [peering, Peering]
+  relacionados: [transit-gateway, cidr]
+- id: transit-gateway
+  termino: Transit Gateway
+  tipo: concepto
+  definicion: Enrutador central de AWS que conecta muchas VPC, VPN y enlaces on-prem en un modelo hub-and-spoke. Su equivalente en Azure es Virtual WAN.
+  area: plataforma
+  leccion: plataforma-redes-nube
+  coincidencias: [Transit Gateway, Virtual WAN]
+  relacionados: [peering, hub-and-spoke]
+- id: hub-and-spoke
+  termino: Hub-and-spoke
+  tipo: concepto
+  definicion: Topología donde una red central (hub) concentra la conectividad, la VPN y la inspección, y las demás redes (spokes) solo se conectan a ella.
+  area: plataforma
+  leccion: plataforma-redes-nube
+  coincidencias: [hub-and-spoke, Hub-and-spoke]
+  relacionados: [transit-gateway, peering]
+- id: egress
+  termino: Egress
+  tipo: concepto
+  definicion: Tráfico que sale de tu red hacia afuera. Controlarlo (lista de destinos permitidos, firewall de salida) frena exfiltraciones y SSRF, y suele ser una línea importante de la factura.
+  area: plataforma
+  leccion: plataforma-redes-nube
+  coincidencias: [egress, Egress]
+  relacionados: [nat, ssrf]
+- id: flow-logs
+  termino: Flow logs
+  tipo: concepto
+  definicion: Registros de cada conexión aceptada o rechazada en la red (origen, destino, puerto, bytes). Sirven para investigar incidentes y encontrar qué consume el NAT.
+  area: plataforma
+  leccion: plataforma-redes-nube
+  coincidencias: [flow logs, Flow logs, VPC Flow Logs, VNet flow logs]
+  relacionados: [vpc, observabilidad]
+- id: session-manager
+  termino: Session Manager
+  tipo: concepto
+  definicion: Servicio de AWS Systems Manager que abre una consola o un túnel a una máquina autenticando con IAM, sin puerto 22 abierto ni IP pública, y deja auditada cada sesión.
+  area: plataforma
+  leccion: plataforma-redes-nube
+  coincidencias: [Session Manager, SSM Session Manager]
+  relacionados: [bastion, iap]
+- id: iap
+  termino: IAP
+  tipo: sigla
+  siglas: Identity-Aware Proxy
+  idioma: en
+  traduccion: Proxy consciente de identidad
+  definicion: Servicio de Google Cloud que da acceso a máquinas y aplicaciones privadas verificando la identidad de cada usuario, sin exponer puertos a internet.
+  area: plataforma
+  leccion: plataforma-redes-nube
+  coincidencias: [IAP]
+  relacionados: [session-manager, bastion]
+
+# ---- serverless ----
+- id: cold-start
+  termino: Cold start
+  tipo: concepto
+  definicion: Latencia extra de la primera invocación en un entorno de ejecución nuevo, porque la plataforma debe descargar el código, arrancar el runtime y correr la inicialización de la app.
+  ejemplo: "La línea REPORT de Lambda muestra Init Duration: 812 ms solo en las invocaciones frías."
+  area: plataforma
+  leccion: plataforma-serverless
+  coincidencias: [cold start, cold starts, Cold start, Cold starts]
+  relacionados: [serverless, snapstart, provisioned-concurrency]
+- id: faas
+  termino: FaaS
+  tipo: sigla
+  siglas: Function as a Service
+  idioma: en
+  traduccion: Función como servicio
+  definicion: Modelo serverless en el que subes solo una función (un handler) y la plataforma la ejecuta en respuesta a eventos, escalando y cobrando por invocación.
+  ejemplo: AWS Lambda, Azure Functions y Cloud Run functions.
+  area: plataforma
+  leccion: plataforma-serverless
+  coincidencias: [FaaS]
+  relacionados: [serverless, aws-lambda]
+- id: aws-lambda
+  termino: AWS Lambda
+  tipo: concepto
+  definicion: Servicio de funciones de AWS que ejecuta tu código ante eventos (colas, HTTP, archivos, cron) en entornos aislados que crea y destruye la plataforma; cada entorno atiende una invocación a la vez.
+  area: plataforma
+  leccion: plataforma-serverless
+  coincidencias: [Lambda, AWS Lambda]
+  relacionados: [faas, cold-start, serverless]
+- id: azure-functions
+  termino: Azure Functions
+  tipo: concepto
+  definicion: Servicio de funciones de Azure. Para proyectos nuevos se usa el plan Flex Consumption, que escala a cero, se integra con la red virtual y permite instancias siempre listas.
+  area: plataforma
+  leccion: plataforma-serverless
+  coincidencias: [Azure Functions]
+  relacionados: [faas, serverless]
+- id: cloud-run
+  termino: Cloud Run
+  tipo: concepto
+  definicion: Servicio de Google Cloud que ejecuta contenedores sin administrar servidores; escala a cero, atiende muchas peticiones por instancia y permite instancias mínimas para evitar arranques en frío.
+  area: plataforma
+  leccion: plataforma-serverless
+  coincidencias: [Cloud Run]
+  relacionados: [serverless, contenedor, gcp]
+- id: entorno-de-ejecucion
+  termino: Entorno de ejecución
+  tipo: concepto
+  definicion: La micro-VM aislada donde corre una función serverless. Se crea en el cold start, se reutiliza entre invocaciones y la plataforma la destruye cuando quiere, así que nada guardado ahí es durable.
+  area: plataforma
+  leccion: plataforma-serverless
+  coincidencias: [entorno de ejecución]
+  relacionados: [cold-start, aws-lambda]
+- id: snapstart
+  termino: SnapStart
+  tipo: concepto
+  definicion: Función de Lambda que toma un snapshot del entorno ya inicializado al publicar una versión y restaura desde él, reduciendo el cold start. Soporta Java, Python y .NET, no Node.js.
+  area: plataforma
+  leccion: plataforma-serverless
+  coincidencias: [SnapStart]
+  relacionados: [cold-start, aws-lambda]
+- id: provisioned-concurrency
+  termino: Provisioned concurrency
+  tipo: concepto
+  definicion: Entornos de Lambda inicializados de antemano y siempre encendidos, que eliminan el cold start de esas instancias a cambio de pagar por tenerlas listas aunque no reciban tráfico.
+  area: plataforma
+  leccion: plataforma-serverless
+  coincidencias: [provisioned concurrency]
+  relacionados: [cold-start, concurrencia-reservada]
+- id: concurrencia-reservada
+  termino: Concurrencia reservada
+  tipo: concepto
+  definicion: Número máximo de entornos simultáneos que puede usar una función, que además queda apartado de la cuota de la cuenta. Sirve de fusible para proteger bases de datos y APIs detrás de la función.
+  area: plataforma
+  leccion: plataforma-serverless
+  coincidencias: [concurrencia reservada, Concurrencia reservada]
+  relacionados: [throttling, provisioned-concurrency]
+- id: native-aot
+  termino: Native AOT
+  tipo: concepto
+  definicion: Compilación de .NET a código nativo antes de ejecutar (ahead-of-time), sin JIT al arrancar. Reduce mucho el tiempo de inicio y la memoria, a cambio de limitar la reflexión y exigir librerías compatibles con trimming.
+  area: plataforma
+  leccion: plataforma-serverless
+  coincidencias: [Native AOT]
+  relacionados: [cold-start, jit, dotnet]
+- id: rds-proxy
+  termino: RDS Proxy
+  tipo: concepto
+  definicion: Proxy gestionado de AWS que se pone delante de RDS o Aurora y reparte miles de conexiones de clientes (por ejemplo, funciones Lambda) sobre un pool pequeño de conexiones reales a la base.
+  area: plataforma
+  leccion: plataforma-serverless
+  coincidencias: [RDS Proxy]
+  relacionados: [pool-conexiones, rds, aws-lambda]
+- id: partial-batch-response
+  termino: Partial batch response
+  tipo: concepto
+  definicion: Respuesta de una función que consume un lote de mensajes indicando solo los ids que fallaron, para que la cola reintente esos y no el lote completo. En Lambda se activa con ReportBatchItemFailures.
+  area: plataforma
+  leccion: plataforma-serverless
+  coincidencias: [partial batch response, Partial batch response, respuesta parcial]
+  relacionados: [sqs, dlq, idempotencia]
+- id: visibility-timeout
+  termino: Visibility timeout
+  tipo: concepto
+  definicion: Tiempo durante el cual SQS oculta un mensaje que un consumidor recibió. Si no se borra antes de que venza, el mensaje vuelve a ser visible y otro consumidor lo toma, lo que genera duplicados si es más corto que el procesamiento.
+  area: plataforma
+  leccion: plataforma-serverless
+  coincidencias: [visibility timeout, Visibility timeout]
+  relacionados: [sqs, idempotencia]
+- id: event-source-mapping
+  termino: Event source mapping
+  tipo: concepto
+  definicion: Recurso de Lambda que lee de una cola o stream (SQS, Kinesis, Kafka), arma lotes e invoca la función; ahí se configuran el tamaño del lote, la respuesta parcial y la concurrencia máxima.
+  area: plataforma
+  leccion: plataforma-serverless
+  coincidencias: [event source mapping]
+  relacionados: [sqs, aws-lambda, partial-batch-response]
+- id: eventbridge
+  termino: EventBridge
+  tipo: concepto
+  definicion: Bus de eventos gestionado de AWS que enruta eventos entre servicios según reglas por contenido, y también programa tareas tipo cron. Entrega al menos una vez.
+  area: plataforma
+  leccion: plataforma-serverless
+  coincidencias: [EventBridge]
+  relacionados: [event-driven, aws-lambda]
+
+# ---- cdn-edge ----
+- id: pop-cdn
+  termino: PoP
+  tipo: sigla
+  siglas: Point of Presence
+  idioma: en
+  traduccion: Punto de presencia
+  definicion: Centro de datos de una CDN ubicado cerca de los usuarios, donde se termina la conexión TLS y se guardan copias de las respuestas para no ir hasta el servidor de origen.
+  ejemplo: "Un usuario de Cali se conecta al PoP de Bogotá en vez de cruzar hasta un servidor en Virginia."
+  area: plataforma
+  leccion: plataforma-cdn-edge
+  coincidencias: [PoP, PoPs]
+  relacionados: [cdn, edge, anycast]
+- id: anycast
+  termino: Anycast
+  tipo: concepto
+  definicion: Técnica de red en la que la misma dirección IP se anuncia desde muchos sitios a la vez, y el enrutamiento de internet lleva a cada usuario al sitio más cercano. Las CDNs la usan para acercar el tráfico y repartir ataques DDoS.
+  area: plataforma
+  leccion: plataforma-cdn-edge
+  coincidencias: [Anycast, anycast]
+  relacionados: [pop-cdn, cdn, ddos]
+- id: origin-shield
+  termino: Origin shield
+  tipo: concepto
+  definicion: Capa intermedia de caché de la CDN por la que pasan todos los PoPs antes de pedir algo al servidor de origen, para que un contenido nuevo genere una sola petición al origen y no una por cada PoP.
+  area: plataforma
+  leccion: plataforma-cdn-edge
+  coincidencias: [Origin shield, origin shield]
+  relacionados: [cdn, pop-cdn]
+- id: cache-control
+  termino: Cache-Control
+  tipo: concepto
+  definicion: Header HTTP con el que el servidor indica quién puede guardar una respuesta (navegador, CDN o nadie) y por cuánto tiempo, con directivas como public, private, no-store o max-age.
+  ejemplo: "Cache-Control: public, max-age=60, s-maxage=300"
+  area: plataforma
+  leccion: plataforma-cdn-edge
+  coincidencias: [Cache-Control]
+  relacionados: [s-maxage, stale-while-revalidate, cdn]
+- id: s-maxage
+  termino: s-maxage
+  tipo: concepto
+  definicion: Directiva de Cache-Control que fija cuántos segundos puede guardar la respuesta una caché compartida (CDN o proxy). Para esas cachés reemplaza a max-age, sin cambiar lo que guarda el navegador.
+  area: plataforma
+  leccion: plataforma-cdn-edge
+  coincidencias: [s-maxage]
+  relacionados: [cache-control, cdn]
+- id: stale-while-revalidate
+  termino: stale-while-revalidate
+  tipo: concepto
+  definicion: Directiva de Cache-Control que permite servir una copia ya vencida durante unos segundos mientras la caché pide una versión fresca en segundo plano, para que el usuario no espere al origen. Su pareja stale-if-error permite servir la copia vieja si el origen falla.
+  area: plataforma
+  leccion: plataforma-cdn-edge
+  coincidencias: [stale-while-revalidate, stale-if-error]
+  relacionados: [cache-control, s-maxage]
+- id: cache-key
+  termino: Cache key
+  tipo: concepto
+  definicion: Conjunto de partes de la petición (host, ruta, query y a veces algunos headers) que una caché usa para decidir si dos peticiones pueden recibir la misma copia guardada.
+  ejemplo: "Dejar las cookies fuera de la cache key y ordenar la query para que ?a=1&b=2 y ?b=2&a=1 sean la misma copia."
+  area: plataforma
+  leccion: plataforma-cdn-edge
+  coincidencias: [cache key, Cache key]
+  relacionados: [cdn, vary]
+- id: vary
+  termino: Vary
+  tipo: concepto
+  definicion: Header de respuesta que le dice a las cachés qué headers de la petición cambian el contenido, para que guarden una copia distinta por cada valor. Usarlo con headers muy variables, como Cookie o User-Agent, vuelve inútil la caché.
+  ejemplo: "Vary: Accept-Encoding para guardar una copia comprimida con gzip y otra con brotli."
+  area: plataforma
+  leccion: plataforma-cdn-edge
+  coincidencias: [Vary]
+  relacionados: [cache-key, cache-control]
+- id: etag
+  termino: ETag
+  tipo: concepto
+  definicion: Identificador de la versión de una respuesta, normalmente un hash de su contenido. El cliente o la CDN lo reenvía en If-None-Match y, si nada cambió, el servidor responde 304 sin cuerpo.
+  area: plataforma
+  leccion: plataforma-cdn-edge
+  coincidencias: [ETag, ETags]
+  relacionados: [cache-control, cdn]
+- id: surrogate-key
+  termino: Surrogate key
+  tipo: concepto
+  definicion: Etiqueta que el origen añade a una respuesta (Surrogate-Key en Fastly, Cache-Tag en Cloudflare) para luego purgar de la CDN, de una sola vez, todas las URLs que comparten esa etiqueta.
+  ejemplo: "Marcar la ficha, los listados y la búsqueda con producto-123 y purgar solo ese tag cuando cambia el precio."
+  area: plataforma
+  leccion: plataforma-cdn-edge
+  coincidencias: [Surrogate-Key, Cache-Tag]
+  relacionados: [cdn, cache-key]
+- id: edge-function
+  termino: Edge function
+  tipo: concepto
+  definicion: Código pequeño y sin estado que corre en los PoPs de una CDN (Cloudflare Workers, CloudFront Functions, Lambda@Edge) para reescribir, redirigir o responder peticiones sin llegar al origen, con límites estrictos de CPU y tamaño.
+  area: plataforma
+  leccion: plataforma-cdn-edge
+  coincidencias: [Edge functions, edge functions, edge function, Edge function]
+  relacionados: [edge, pop-cdn, cdn]
+- id: web-cache-deception
+  termino: Web cache deception
+  tipo: concepto
+  definicion: Ataque en el que se engaña a la CDN para que guarde una respuesta privada de la víctima bajo una URL que parece estática (por ejemplo /mi-cuenta/x.css) y luego el atacante la lee desde la caché.
+  area: plataforma
+  leccion: plataforma-cdn-edge
+  coincidencias: [web cache deception, Web cache deception]
+  relacionados: [cache-poisoning, cdn]
+- id: cache-poisoning
+  termino: Cache poisoning
+  tipo: concepto
+  definicion: Ataque que aprovecha un header que cambia la respuesta pero no forma parte de la cache key para que la caché guarde una versión maliciosa y se la entregue a todos los usuarios.
+  area: plataforma
+  leccion: plataforma-cdn-edge
+  coincidencias: [cache poisoning, Cache poisoning]
+  relacionados: [web-cache-deception, cache-key]
+
+# ---- infra-propios ----
+- id: gateway-api
+  termino: Gateway API
+  tipo: concepto
+  definicion: API estándar de Kubernetes para la entrada de tráfico al clúster. Separa el Gateway (puertos y certificados, lo administra plataforma) de las rutas (HTTPRoute, GRPCRoute) que declara cada equipo, y reemplaza a Ingress.
+  ejemplo: "Un Gateway público con TLS en el namespace entrada y un HTTPRoute api.boletas.co que reparte 90/10 entre la versión estable y el canary."
+  area: infra
+  leccion: infra-kubernetes
+  coincidencias: [Gateway API]
+  relacionados: [kubernetes, httproute, ingress-k8s]
+- id: httproute
+  termino: HTTPRoute
+  tipo: concepto
+  definicion: Objeto de la Gateway API donde un equipo declara cómo llega el tráfico HTTP a su servicio (host, rutas, pesos entre versiones, timeouts) colgándolo de un Gateway compartido.
+  area: infra
+  leccion: infra-kubernetes
+  coincidencias: [HTTPRoute, HTTPRoutes]
+  relacionados: [gateway-api]
+- id: ingress-k8s
+  termino: Ingress
+  tipo: concepto
+  definicion: Objeto clásico de Kubernetes para exponer HTTP desde fuera del clúster, atendido por un controlador como ingress-nginx. Su API está congelada y ese controlador se retiró en marzo de 2026; lo reemplaza la Gateway API.
+  area: infra
+  leccion: infra-kubernetes
+  coincidencias: [Ingress, ingress-nginx]
+  relacionados: [gateway-api, kubernetes]
+- id: distroless
+  termino: Distroless
+  tipo: concepto
+  definicion: Imagen de contenedor que solo trae el runtime y las librerías mínimas para tu app, sin shell ni gestor de paquetes. Reduce la superficie de ataque y los CVE que reporta el escáner.
+  ejemplo: "La imagen aspnet:10.0-noble-chiseled de .NET sigue esta idea."
+  area: infra
+  leccion: infra-docker-basico
+  coincidencias: [distroless, Distroless, chiseled]
+  relacionados: [imagen-endurecida, imagen-contenedor]
+- id: imagen-endurecida
+  termino: Imagen endurecida
+  tipo: concepto
+  definicion: Imagen base mínima mantenida con parches frecuentes, firmada y con SBOM, pensada para producción con muy pocos CVE. Ejemplos son Docker Hardened Images (gratis desde diciembre de 2025) y Chainguard.
+  area: infra
+  leccion: infra-docker-basico
+  coincidencias: [imagen endurecida, imágenes endurecidas, Imágenes endurecidas, Docker Hardened Images]
+  relacionados: [distroless, sbom, cadena-de-suministro]
+- id: multi-arch
+  termino: Imagen multi-arquitectura
+  tipo: concepto
+  definicion: Una sola etiqueta de imagen que contiene variantes para varias CPU (por ejemplo linux/amd64 y linux/arm64); cada nodo descarga la que le corresponde. Se construye con docker buildx.
+  area: infra
+  leccion: infra-docker-basico
+  coincidencias: [multi-arquitectura, multi-arch]
+  relacionados: [arm, imagen-contenedor]
+- id: fetch-metadata
+  termino: Fetch Metadata
+  tipo: concepto
+  definicion: Headers Sec-Fetch-Site, Sec-Fetch-Mode y Sec-Fetch-Dest que el navegador agrega a cada petición indicando desde qué sitio y con qué intención llega. El servidor los usa para rechazar peticiones cruzadas (CSRF, XSSI) en un solo lugar.
+  area: infra
+  leccion: infra-proxy-tls
+  coincidencias: [Fetch Metadata]
+  relacionados: [csrf, header]
+- id: corp
+  termino: CORP
+  tipo: sigla
+  siglas: Cross-Origin-Resource-Policy
+  idioma: en
+  traduccion: Política de recursos entre orígenes
+  definicion: Header de respuesta que dice desde qué sitios se puede cargar un recurso (same-origin, same-site o cross-origin). Evita que otra página incruste tus respuestas para filtrar datos.
+  area: infra
+  leccion: infra-proxy-tls
+  coincidencias: [CORP, Cross-Origin-Resource-Policy]
+  relacionados: [coop, coep, header]
+- id: coop
+  termino: COOP
+  tipo: sigla
+  siglas: Cross-Origin-Opener-Policy
+  idioma: en
+  traduccion: Política de apertura entre orígenes
+  definicion: Header que aísla tu página de las ventanas que la abren o que ella abre desde otro sitio, para que no puedan manipularse mediante window.opener.
+  area: infra
+  leccion: infra-proxy-tls
+  coincidencias: [COOP, Cross-Origin-Opener-Policy]
+  relacionados: [corp, coep]
+- id: coep
+  termino: COEP
+  tipo: sigla
+  siglas: Cross-Origin-Embedder-Policy
+  idioma: en
+  traduccion: Política de incrustación entre orígenes
+  definicion: Header que obliga a que todo recurso de terceros cargado por la página declare que lo permite (con CORP o CORS). Junto con COOP habilita el aislamiento completo, pero rompe recursos que no cumplan.
+  area: infra
+  leccion: infra-proxy-tls
+  coincidencias: [COEP, Cross-Origin-Embedder-Policy]
+  relacionados: [corp, coop]
+- id: permissions-policy
+  termino: Permissions-Policy
+  tipo: concepto
+  definicion: Header que limita qué funciones del navegador (cámara, micrófono, geolocalización, pagos) pueden usar tu página y los iframes que incrusta.
+  ejemplo: "Permissions-Policy: camera=(), microphone=(), geolocation=()"
+  area: infra
+  leccion: infra-proxy-tls
+  coincidencias: [Permissions-Policy]
+  relacionados: [header, csp]
+- id: trusted-types
+  termino: Trusted Types
+  tipo: concepto
+  definicion: Mecanismo del navegador, activado con una directiva de CSP, que impide pasar cadenas de texto crudas a funciones peligrosas del DOM como innerHTML; obliga a que pasen por una política que las sanea.
+  area: infra
+  leccion: infra-proxy-tls
+  coincidencias: [Trusted Types]
+  relacionados: [csp, xss]
+- id: workload-identity-federation
+  termino: Workload Identity Federation
+  tipo: concepto
+  definicion: Mecanismo de Google Cloud que cambia un token de otro proveedor (GitHub, AWS, Azure, Kubernetes) por credenciales temporales de GCP, sin llaves JSON de cuenta de servicio.
+  ejemplo: "GitHub Actions despliega en Cloud Run con google-github-actions/auth y un proveedor OIDC que solo acepta un repositorio."
+  area: infra
+  leccion: infra-nube-aws-azure
+  coincidencias: [Workload Identity Federation]
+  relacionados: [oidc, gcp, managed-identity]
+- id: adc
+  termino: ADC
+  tipo: sigla
+  siglas: Application Default Credentials
+  idioma: en
+  traduccion: Credenciales predeterminadas de la aplicación
+  definicion: Cadena de credenciales de los SDK de Google Cloud. Busca una variable de entorno, luego tu sesión local de gcloud y, en producción, la cuenta de servicio adjunta al recurso.
+  area: infra
+  leccion: infra-nube-aws-azure
+  coincidencias: [ADC]
+  relacionados: [gcp, workload-identity-federation]
+- id: finops
+  termino: FinOps
+  tipo: concepto
+  definicion: Práctica que junta ingeniería, finanzas y negocio para que el gasto en la nube sea visible, tenga dueño y se mida contra el valor que produce (por ejemplo, el costo por pedido).
+  area: infra
+  leccion: infra-escalado-costos
+  coincidencias: [FinOps]
+  relacionados: [costo-unitario, showback-chargeback]
+- id: costo-unitario
+  termino: Costo unitario
+  tipo: concepto
+  definicion: Costo de infraestructura dividido por una unidad del negocio (pedido, factura, tenant, request). Dice si el sistema se vuelve más o menos eficiente aunque la factura total suba.
+  ejemplo: "USD 10.200 al mes / 1,4 millones de pedidos = USD 0,0073 por pedido."
+  area: infra
+  leccion: infra-escalado-costos
+  coincidencias: [costo unitario, Costo unitario, costo por pedido, costo por unidad]
+  relacionados: [finops]
+- id: showback-chargeback
+  termino: Showback / chargeback
+  tipo: concepto
+  definicion: Mostrarle a cada equipo o cliente cuánto cuesta lo que usa (showback) o cargárselo de verdad a su presupuesto (chargeback). Normalmente se empieza por el primero.
+  area: infra
+  leccion: infra-escalado-costos
+  coincidencias: [showback, Showback, chargeback, Chargeback]
+  relacionados: [finops, costo-unitario]
+- id: sci-carbono
+  termino: SCI
+  tipo: sigla
+  siglas: Software Carbon Intensity
+  idioma: en
+  traduccion: Intensidad de carbono del software
+  definicion: Especificación de la Green Software Foundation (norma ISO/IEC 21031) que mide las emisiones de un software por unidad funcional, sumando energía por intensidad de la red más las emisiones de fabricación del hardware.
+  ejemplo: "SCI = (E × I + M) por pedido."
+  area: infra
+  leccion: infra-escalado-costos
+  coincidencias: [SCI]
+  relacionados: [carbon-aware, costo-unitario]
+- id: carbon-aware
+  termino: Carbon-aware
+  tipo: concepto
+  definicion: Programar los trabajos que toleran espera en las horas o regiones donde la electricidad viene de fuentes más limpias, usando datos de intensidad de carbono de la red.
+  area: infra
+  leccion: infra-escalado-costos
+  coincidencias: [carbon-aware, Carbon-aware]
+  relacionados: [sci-carbono, finops]
+- id: dora
+  termino: Métricas DORA
+  tipo: concepto
+  definicion: Cuatro métricas de la investigación DevOps Research and Assessment para medir la entrega de software (frecuencia de despliegue, lead time de cambios, tasa de fallo de cambios y tiempo de recuperación).
+  area: infra
+  leccion: infra-ci-cd
+  coincidencias: [DORA, Métricas DORA, métricas DORA]
+  relacionados: [ci-cd]

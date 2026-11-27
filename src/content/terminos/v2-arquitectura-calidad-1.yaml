@@ -1,0 +1,336 @@
+# Diccionario de términos: ampliación v2, arquitectura y calidad (lote 1)
+# Formato y reglas: sección «Términos (diccionario y tooltips)» de AGENTS.md.
+
+# ---------------------------------------------------------------- Arquitectura: requisitos y trade-offs
+
+- id: atributo-de-calidad
+  termino: Atributo de calidad
+  tipo: concepto
+  definicion: "Propiedad medible de cómo se comporta un sistema, como la latencia, la disponibilidad, la seguridad, el costo o la facilidad de cambio, en contraste con lo que el sistema hace (sus funciones)."
+  ejemplo: "«Con 2.000 pagos por minuto, el p99 de POST /pagos es menor a 800 ms» es un escenario del atributo latencia."
+  area: arquitectura
+  leccion: arquitectura-requisitos-tradeoffs
+  coincidencias: [atributo de calidad, atributos de calidad, Atributo de calidad, Atributos de calidad]
+  relacionados: [requisito-no-funcional, trade-off, fitness-function]
+
+- id: trade-off
+  termino: Trade-off
+  tipo: concepto
+  definicion: "Decisión en la que mejorar una cualidad del sistema empeora otra, por ejemplo más consistencia a cambio de más latencia o más disponibilidad a cambio de más costo. Diseñar es elegir conscientemente qué se sacrifica."
+  area: arquitectura
+  leccion: arquitectura-requisitos-tradeoffs
+  coincidencias: [trade-off, trade-offs, Trade-off, Trade-offs]
+  relacionados: [atributo-de-calidad, adr]
+
+- id: fitness-function
+  termino: Fitness function
+  tipo: concepto
+  definicion: "Verificación automática que comprueba que la arquitectura sigue cumpliendo un atributo de calidad: reglas de dependencias entre módulos, máximo de consultas SQL por endpoint, umbrales de latencia o alertas de costo. Corre en CI o en producción."
+  ejemplo: "Una prueba que falla si GET /pedidos hace más de 2 consultas a la base de datos."
+  area: arquitectura
+  leccion: arquitectura-requisitos-tradeoffs
+  coincidencias: [fitness function, fitness functions, Fitness function, Fitness functions]
+  relacionados: [atributo-de-calidad]
+
+- id: arbol-de-utilidad
+  termino: Árbol de utilidad
+  tipo: concepto
+  definicion: "Lista jerárquica de atributos de calidad y sus escenarios, cada uno calificado por importancia para el negocio y dificultad técnica. Sirve para decidir qué requisitos definen la arquitectura."
+  area: arquitectura
+  leccion: arquitectura-requisitos-tradeoffs
+  coincidencias: [árbol de utilidad, Árbol de utilidad]
+  relacionados: [atributo-de-calidad]
+
+- id: disponibilidad-compuesta
+  termino: Disponibilidad compuesta
+  tipo: concepto
+  definicion: "Disponibilidad real de una operación que depende de varios componentes en serie. Se calcula multiplicando sus disponibilidades, así que siempre es menor que la del componente más débil."
+  ejemplo: "Tres dependencias de 99,9 % en serie dan cerca de 99,7 %."
+  area: arquitectura
+  leccion: arquitectura-requisitos-tradeoffs
+  coincidencias: [disponibilidad compuesta, Disponibilidad compuesta]
+  relacionados: [slo]
+
+# ---------------------------------------------------------------- Arquitectura: código legado
+
+- id: codigo-legado
+  termino: Código legado
+  tipo: concepto
+  definicion: "Código que no tiene pruebas automáticas y por eso no se puede cambiar con seguridad, sin importar su edad. Incluye código reciente que nadie del equipo entiende, por ejemplo el generado por IA sin revisión."
+  area: arquitectura
+  leccion: arquitectura-legado-refactor
+  coincidencias: [código legado, Código legado]
+  relacionados: [prueba-de-caracterizacion, costura]
+
+- id: golden-master
+  termino: Golden master
+  tipo: concepto
+  definicion: "Archivo versionado con las salidas del sistema para muchas entradas, contra el que se comparan las ejecuciones siguientes. También se conoce como approval testing o snapshot testing."
+  area: arquitectura
+  leccion: arquitectura-legado-refactor
+  coincidencias: [golden master, Golden master]
+  relacionados: [prueba-de-caracterizacion]
+
+- id: costura
+  termino: Costura (seam)
+  tipo: concepto
+  definicion: "Punto donde puedes cambiar el comportamiento del código sin editarlo en ese lugar, por ejemplo un parámetro, una interfaz inyectada o un import que la prueba reemplaza. Permite aislar dependencias difíciles como el reloj o la red."
+  area: arquitectura
+  leccion: arquitectura-legado-refactor
+  coincidencias: [costura, costuras, Costuras, seam, seams]
+  relacionados: [codigo-legado, inyeccion-de-dependencias]
+
+- id: sprout
+  termino: Sprout (brotar)
+  tipo: concepto
+  definicion: "Técnica para agregar funcionalidad a código legado escribiéndola en una función o clase nueva y probada, que el código viejo llama desde una sola línea."
+  area: arquitectura
+  leccion: arquitectura-legado-refactor
+  coincidencias: [sprout, Sprout]
+  relacionados: [codigo-legado]
+
+- id: branch-by-abstraction
+  termino: Branch by abstraction
+  tipo: concepto
+  definicion: "Forma de reemplazar un componente grande poco a poco en la rama principal. Se pone una abstracción delante, la implementación vieja y la nueva conviven detrás de ella, y un flag decide cuál responde hasta que la vieja se borra."
+  area: arquitectura
+  leccion: arquitectura-legado-refactor
+  coincidencias: [branch by abstraction, Branch by abstraction, Branch By Abstraction]
+  relacionados: [feature-flag, strangler-fig, expand-contract]
+
+- id: comparacion-en-sombra
+  termino: Comparación en sombra
+  tipo: concepto
+  definicion: "Ejecutar la implementación nueva junto a la vieja con tráfico real, devolver siempre el resultado viejo y registrar las diferencias. Encuentra casos que las pruebas no imaginaron sin que el usuario note nada."
+  area: arquitectura
+  leccion: arquitectura-legado-refactor
+  coincidencias: [comparación en sombra, Comparación en sombra]
+  relacionados: [branch-by-abstraction]
+
+# ---------------------------------------------------------------- Arquitectura: resiliencia del servidor
+
+- id: load-shedding
+  termino: Load shedding
+  tipo: concepto
+  definicion: "Rechazar a propósito y de forma barata parte de las peticiones (con 503 y Retry-After) cuando el servidor está saturado, para que las que sí acepta terminen a tiempo en lugar de que todas lleguen tarde."
+  area: arquitectura
+  leccion: arquitectura-resiliencia
+  coincidencias: [load shedding, Load shedding]
+  relacionados: [backpressure, bulkhead, rate-limiting]
+
+- id: bulkhead
+  termino: Bulkhead
+  tipo: concepto
+  definicion: "Separar recursos (hilos, conexiones, cupos de concurrencia o instancias) por tipo de trabajo, como los compartimentos estancos de un barco, para que la saturación de una parte no hunda a las demás."
+  ejemplo: "Reservar 80 cupos de concurrencia para el checkout y solo 10 para recomendaciones."
+  area: arquitectura
+  leccion: arquitectura-resiliencia
+  coincidencias: [bulkhead, bulkheads, Bulkhead, Bulkheads]
+  relacionados: [load-shedding, circuit-breaker]
+
+- id: falla-en-cascada
+  termino: Falla en cascada
+  tipo: concepto
+  definicion: "Falla en la que la caída de una parte traslada su carga a las demás, que también se saturan y caen, hasta tumbar el sistema completo."
+  area: arquitectura
+  leccion: arquitectura-resiliencia
+  coincidencias: [falla en cascada, fallas en cascada, Falla en cascada, Fallas en cascada]
+  relacionados: [load-shedding, retry-storm, falla-metaestable]
+
+- id: falla-metaestable
+  termino: Falla metaestable
+  tipo: concepto
+  definicion: "Estado en el que un sistema sigue caído aunque la causa inicial ya desapareció, porque un efecto que se alimenta a sí mismo (reintentos, caché fría, colas con trabajo vencido) mantiene la carga por encima de la capacidad."
+  area: arquitectura
+  leccion: arquitectura-resiliencia
+  coincidencias: [falla metaestable, fallas metaestables, Falla metaestable, Fallas metaestables]
+  relacionados: [falla-en-cascada, retry-storm]
+
+- id: degradacion-elegante
+  termino: Degradación elegante
+  tipo: concepto
+  definicion: "Apagar o simplificar funciones en orden de importancia cuando hay sobrecarga o una dependencia falla (sin recomendaciones, resultados de caché, modo solo lectura) para que lo esencial siga funcionando."
+  area: arquitectura
+  leccion: arquitectura-resiliencia
+  coincidencias: [degradación elegante, Degradación elegante, graceful degradation]
+  relacionados: [fallback, feature-flag, load-shedding]
+
+- id: presupuesto-de-reintentos
+  termino: Presupuesto de reintentos
+  tipo: concepto
+  definicion: "Límite a la cantidad de reintentos en proporción al tráfico normal (por ejemplo, máximo un 10 % de las peticiones). Cuando se agota, el cliente deja de reintentar para no multiplicar la carga sobre un servicio en problemas."
+  area: arquitectura
+  leccion: arquitectura-resiliencia
+  coincidencias: [presupuesto de reintentos, Presupuesto de reintentos, retry budget]
+  relacionados: [reintento, retry-storm]
+
+- id: goodput
+  termino: Goodput
+  tipo: concepto
+  definicion: "Cantidad de trabajo útil que un sistema entrega a tiempo, a diferencia del throughput, que cuenta también las respuestas que llegan cuando el cliente ya se fue."
+  area: arquitectura
+  leccion: arquitectura-resiliencia
+  coincidencias: [goodput]
+  relacionados: [load-shedding]
+
+# ---------------------------------------------------------------- Arquitectura: casos de diseño
+
+- id: fila-virtual
+  termino: Fila virtual
+  tipo: concepto
+  definicion: "Sala de espera que asigna turnos y deja entrar usuarios al sistema a un ritmo controlado, convirtiendo una avalancha de apertura (boletería, lanzamientos) en un flujo constante."
+  area: arquitectura
+  leccion: arquitectura-casos-diseno
+  coincidencias: [fila virtual, Fila virtual]
+  relacionados: [load-shedding, rate-limiting]
+
+- id: top-k
+  termino: Top-K
+  tipo: concepto
+  definicion: "Los K elementos con mayor puntaje en una ventana de tiempo, como los 100 productos más vendidos de la última hora. Se calcula exacto con sorted sets o aproximado con estructuras probabilísticas."
+  area: arquitectura
+  leccion: arquitectura-casos-diseno
+  coincidencias: [Top-K, top-K]
+  relacionados: [sorted-set, count-min-sketch]
+
+- id: count-min-sketch
+  termino: Count-Min Sketch
+  tipo: concepto
+  definicion: "Estructura probabilística de memoria fija que estima cuántas veces apareció cada elemento en un flujo enorme. Puede sobreestimar, pero nunca subestima, y se usa para rankings aproximados."
+  area: arquitectura
+  leccion: arquitectura-casos-diseno
+  coincidencias: [Count-Min Sketch]
+  relacionados: [top-k]
+
+- id: heartbeat
+  termino: Heartbeat
+  tipo: concepto
+  definicion: "Señal periódica que un cliente o servicio envía para indicar que sigue vivo o conectado. Si deja de llegar durante un tiempo (TTL), se le considera desconectado."
+  ejemplo: "La app envía un heartbeat cada 30 s y la presencia «en línea» vence a los 60 s sin señal."
+  area: arquitectura
+  leccion: arquitectura-casos-diseno
+  coincidencias: [heartbeat, heartbeats, Heartbeat]
+  relacionados: [websocket, ttl]
+
+- id: clave-caliente
+  termino: Clave caliente (hot key)
+  tipo: concepto
+  definicion: "Clave o fila que recibe una parte desproporcionada del tráfico y concentra la carga en un solo shard o bloqueo. Se mitiga dividiéndola en sub-claves o cacheándola cerca del cliente."
+  area: arquitectura
+  leccion: arquitectura-casos-diseno
+  coincidencias: [clave caliente, claves calientes, Claves calientes, hot key, hot keys]
+  relacionados: [sharding, redis]
+
+# ---------------------------------------------------------------- Calidad: mutación y propiedades
+
+- id: mutation-testing
+  termino: Mutation testing
+  tipo: concepto
+  definicion: "Técnica que introduce bugs pequeños a propósito en el código (mutantes) y corre las pruebas para ver si los detectan. Mide si las pruebas fallarían ante un error, algo que la cobertura no mide."
+  ejemplo: "Stryker cambia un >= por > y, si ninguna prueba falla, reporta un mutante sobreviviente."
+  area: calidad
+  leccion: calidad-mutacion-propiedades
+  coincidencias: [mutation testing, Mutation testing, pruebas de mutación]
+  relacionados: [mutante, mutation-score, prueba-unitaria]
+
+- id: mutante
+  termino: Mutante
+  tipo: concepto
+  definicion: "Copia del código con un cambio pequeño introducido a propósito, como cambiar un operador o borrar una llamada. Está muerto si alguna prueba falla y sobrevive si todas pasan."
+  area: calidad
+  leccion: calidad-mutacion-propiedades
+  coincidencias: [mutante, mutantes, Mutante, Mutantes]
+  relacionados: [mutation-testing]
+
+- id: mutation-score
+  termino: Mutation score
+  tipo: concepto
+  definicion: "Porcentaje de mutantes válidos que las pruebas detectan. Un 60–80 % en el código de dominio suele ser una buena meta."
+  area: calidad
+  leccion: calidad-mutacion-propiedades
+  coincidencias: [mutation score, Mutation score]
+  relacionados: [mutation-testing, mutante]
+
+- id: property-based-testing
+  termino: Property-based testing
+  tipo: concepto
+  definicion: "Estilo de prueba en el que se afirma una propiedad que debe cumplirse para cualquier entrada válida (que las cuotas sumen el total, que serializar y leer devuelva lo mismo) y una librería genera cientos de entradas para intentar romperla."
+  ejemplo: "Hypothesis, fast-check y FsCheck."
+  area: calidad
+  leccion: calidad-mutacion-propiedades
+  coincidencias: [property-based testing, Property-based testing, pruebas basadas en propiedades]
+  relacionados: [shrinking, prueba-unitaria]
+
+- id: shrinking
+  termino: Shrinking
+  tipo: concepto
+  definicion: "Proceso por el que una librería de property-based testing reduce una entrada que falló hasta el contraejemplo más pequeño que sigue fallando, para que sea fácil de entender y depurar."
+  area: calidad
+  leccion: calidad-mutacion-propiedades
+  coincidencias: [shrinking, Shrinking]
+  relacionados: [property-based-testing]
+
+# ---------------------------------------------------------------- Calidad: pruebas de contrato
+
+- id: prueba-de-contrato
+  termino: Prueba de contrato
+  tipo: concepto
+  definicion: "Prueba que verifica que un consumidor y un proveedor de una API o de mensajes siguen hablando el mismo idioma (rutas, campos, tipos, códigos), sin levantar todo el sistema junto."
+  area: calidad
+  leccion: calidad-pruebas-contrato
+  coincidencias: [prueba de contrato, pruebas de contrato, Prueba de contrato, Pruebas de contrato]
+  relacionados: [consumer-driven-contracts, openapi, e2e]
+
+- id: consumer-driven-contracts
+  termino: Consumer-driven contracts
+  tipo: concepto
+  definicion: "Enfoque de pruebas de contrato en el que cada consumidor declara, con sus propias pruebas, las peticiones que hace y los campos que usa, y el proveedor verifica todos esos contratos antes de desplegar. También se le conoce como CDC testing."
+  area: calidad
+  leccion: calidad-pruebas-contrato
+  coincidencias: [consumer-driven contracts, Consumer-driven contracts, consumer-driven contract testing]
+  relacionados: [prueba-de-contrato, pact]
+
+- id: pact
+  termino: Pact
+  tipo: concepto
+  definicion: "Herramienta de código abierto para consumer-driven contracts sobre HTTP y mensajes, con librerías para Python, JavaScript/TypeScript y .NET. El consumidor genera un archivo de contrato (el pact) y el proveedor lo verifica."
+  area: calidad
+  leccion: calidad-pruebas-contrato
+  coincidencias: [Pact]
+  relacionados: [consumer-driven-contracts, pact-broker]
+
+- id: pact-broker
+  termino: Pact Broker
+  tipo: concepto
+  definicion: "Servidor que guarda los contratos y los resultados de verificación por versión, rama y ambiente, y responde si una versión es compatible con lo desplegado. Existe autoalojado y como servicio (PactFlow)."
+  area: calidad
+  leccion: calidad-pruebas-contrato
+  coincidencias: [Pact Broker]
+  relacionados: [pact, can-i-deploy]
+
+- id: can-i-deploy
+  termino: can-i-deploy
+  tipo: concepto
+  definicion: "Comando del Pact Broker que responde sí o no a la pregunta de si una versión de un servicio es compatible con las versiones de sus consumidores y proveedores que están en el ambiente destino. Se usa como paso obligatorio antes de desplegar."
+  area: calidad
+  leccion: calidad-pruebas-contrato
+  coincidencias: [can-i-deploy]
+  relacionados: [pact-broker]
+
+- id: provider-state
+  termino: Provider state
+  tipo: concepto
+  definicion: "Precondición con nombre que el proveedor prepara antes de reproducir una interacción de un contrato, por ejemplo sembrar en la base de prueba que el SKU CAM-001 tiene 12 unidades."
+  area: calidad
+  leccion: calidad-pruebas-contrato
+  coincidencias: [provider state, provider states, Provider state, Provider states]
+  relacionados: [pact]
+
+- id: oasdiff
+  termino: oasdiff
+  tipo: concepto
+  definicion: "Herramienta de línea de comandos que compara dos versiones de una especificación OpenAPI y detecta breaking changes. Se usa en CI para bloquear cambios incompatibles en una API."
+  area: calidad
+  leccion: calidad-pruebas-contrato
+  coincidencias: [oasdiff]
+  relacionados: [openapi, breaking-change]

@@ -1,0 +1,491 @@
+# Términos de la ampliación v2 de seguridad (parte A: lecciones 17-22 y correcciones de 02, 05, 10 y 11).
+# Formato y reglas: sección «Términos (diccionario y tooltips)» de AGENTS.md.
+
+# ---- Ciclo de vida de la cuenta (17) ----
+- id: enumeracion-de-cuentas
+  termino: Enumeración de cuentas
+  tipo: concepto
+  definicion: "Descubrir qué correos o teléfonos están registrados en un sistema porque responde distinto (mensaje, código HTTP o tiempo de respuesta) cuando la cuenta existe. Sirve al atacante para armar listas de víctimas."
+  ejemplo: "Un registro que responde «ese correo ya tiene cuenta» deja probar miles de correos."
+  area: seguridad
+  leccion: seguridad-ciclo-vida-cuenta
+  coincidencias: [enumeración de cuentas, Enumeración de cuentas, enumerar cuentas]
+  relacionados: [rate-limiting, token-de-un-solo-uso]
+
+- id: token-de-un-solo-uso
+  termino: Token de un solo uso
+  tipo: concepto
+  definicion: "Valor aleatorio, generado con un CSPRNG, que autoriza una sola acción (verificar un correo, restablecer una contraseña). Se guarda hasheado, vence en minutos y se marca como usado de forma atómica para que no sirva dos veces."
+  area: seguridad
+  leccion: seguridad-ciclo-vida-cuenta
+  coincidencias: [token de un solo uso, tokens de un solo uso, Tokens de un solo uso]
+  relacionados: [csprng, enumeracion-de-cuentas]
+
+- id: reautenticacion
+  termino: Reautenticación
+  tipo: concepto
+  definicion: "Volver a pedir la contraseña, la passkey o el segundo factor aunque la sesión ya esté abierta, antes de una acción sensible como cambiar el correo o borrar la cuenta. Frena a quien robó una sesión."
+  area: seguridad
+  leccion: seguridad-ciclo-vida-cuenta
+  coincidencias: [reautenticación, Reautenticación]
+  relacionados: [mfa, passkey]
+
+- id: spf
+  termino: SPF
+  tipo: sigla
+  siglas: Sender Policy Framework
+  idioma: en
+  traduccion: Marco de políticas del remitente
+  definicion: "Registro DNS de tipo TXT que dice qué servidores pueden enviar correo en nombre de tu dominio. El servidor que recibe un mensaje lo consulta para detectar remitentes falsificados."
+  area: seguridad
+  leccion: seguridad-ciclo-vida-cuenta
+  coincidencias: [SPF]
+  relacionados: [dkim, dmarc, dns]
+
+- id: dkim
+  termino: DKIM
+  tipo: sigla
+  siglas: DomainKeys Identified Mail
+  idioma: en
+  traduccion: Correo identificado con llaves del dominio
+  definicion: "Firma criptográfica que tu servidor de correo agrega a cada mensaje. La llave pública se publica en el DNS para que quien recibe compruebe que el mensaje salió de tu dominio y no se modificó."
+  area: seguridad
+  leccion: seguridad-ciclo-vida-cuenta
+  coincidencias: [DKIM]
+  relacionados: [spf, dmarc]
+
+- id: dmarc
+  termino: DMARC
+  tipo: sigla
+  siglas: Domain-based Message Authentication, Reporting and Conformance
+  idioma: en
+  traduccion: Autenticación, reportes y conformidad de mensajes basados en el dominio
+  definicion: "Registro DNS que le dice al servidor que recibe qué hacer con un correo que dice venir de tu dominio pero no pasa SPF ni DKIM (nada, cuarentena o rechazo), y a dónde enviarte reportes."
+  ejemplo: "v=DMARC1; p=reject; rua=mailto:dmarc@billetera.co"
+  area: seguridad
+  leccion: seguridad-ciclo-vida-cuenta
+  coincidencias: [DMARC]
+  relacionados: [spf, dkim, phishing]
+
+- id: k-anonymity
+  termino: k-anonymity
+  tipo: concepto
+  definicion: "Técnica para consultar un servicio sin revelarle el dato completo: envías solo un prefijo de su hash, el servicio devuelve todos los que empiezan igual y tú comparas localmente. Así se revisan contraseñas filtradas sin enviarlas."
+  ejemplo: "Enviar a Have I Been Pwned los primeros 5 caracteres del SHA-1 de la contraseña."
+  area: seguridad
+  leccion: seguridad-hashing-contrasenas
+  coincidencias: [k-anonymity]
+  relacionados: [hash, sha]
+
+- id: lista-de-bloqueo-contrasenas
+  termino: Lista de bloqueo de contraseñas
+  tipo: concepto
+  definicion: "Lista de contraseñas comunes, filtradas o predecibles (como el nombre del sitio) contra la que se compara cada contraseña nueva. NIST SP 800-63B-4 la exige; reemplaza a las viejas reglas de mayúsculas, números y símbolos."
+  area: seguridad
+  leccion: seguridad-hashing-contrasenas
+  coincidencias: [lista de bloqueo, listas de bloqueo, Lista de bloqueo]
+  relacionados: [nist, k-anonymity, credential-stuffing]
+
+# ---- Deserialización y parsers (18) ----
+- id: cwe
+  termino: CWE
+  tipo: sigla
+  siglas: Common Weakness Enumeration
+  idioma: en
+  traduccion: Enumeración común de debilidades
+  definicion: "Catálogo de MITRE que clasifica los tipos de error de software que causan vulnerabilidades (por ejemplo CWE-79 para XSS o CWE-502 para deserialización insegura). Una CVE es un caso concreto; una CWE es la clase de error."
+  ejemplo: "El CWE Top 25 de 2025 pone a CWE-502 en el puesto 15."
+  area: seguridad
+  leccion: seguridad-deserializacion-parsers
+  coincidencias: [CWE]
+  relacionados: [cve, owasp]
+
+- id: deserializacion-insegura
+  termino: Deserialización insegura
+  tipo: concepto
+  definicion: "Reconstruir objetos a partir de bytes que controla otra persona con un formato que guarda tipos y comportamiento (pickle, BinaryFormatter, Newtonsoft con $type). El contenido decide qué clases se crean y qué código corre al crearlas, y suele terminar en ejecución remota de código."
+  area: seguridad
+  leccion: seguridad-deserializacion-parsers
+  coincidencias: [deserialización insegura, Deserialización insegura]
+  relacionados: [cwe, gadget-chain, rce]
+
+- id: gadget-chain
+  termino: Gadget chain
+  tipo: concepto
+  definicion: "Cadena de clases que ya existen en tu aplicación o en sus dependencias y que, encadenadas durante una deserialización, terminan haciendo algo peligroso (leer archivos, ejecutar comandos) sin que tú hayas escrito esa función."
+  area: seguridad
+  leccion: seguridad-deserializacion-parsers
+  coincidencias: [gadget chain, gadget chains, Gadget chains]
+  relacionados: [deserializacion-insegura]
+
+- id: prototype-pollution
+  termino: Prototype pollution
+  tipo: concepto
+  definicion: "Ataque en JavaScript que agrega o cambia propiedades de Object.prototype, normalmente con una clave __proto__ en un JSON que se fusiona sin filtro. Como casi todos los objetos heredan de ahí, el cambio afecta a todo el proceso."
+  ejemplo: "{\"__proto__\": {\"esAdmin\": true}} en un merge profundo hace que cualquier objeto tenga esAdmin."
+  area: seguridad
+  leccion: seguridad-deserializacion-parsers
+  coincidencias: [prototype pollution, Prototype pollution]
+  relacionados: [deserializacion-insegura, javascript]
+
+- id: parser-differential
+  termino: Parser differential
+  tipo: concepto
+  definicion: "Diferencia en cómo dos componentes interpretan el mismo dato (claves JSON duplicadas, números grandes, codificaciones, rutas). Si el componente que valida y el que usa leen distinto, la validación se salta."
+  ejemplo: "{\"rol\":\"cliente\",\"rol\":\"admin\"}: el gateway lee cliente y la app lee admin."
+  area: seguridad
+  leccion: seguridad-deserializacion-parsers
+  coincidencias: [parser differential, parser differentials]
+  relacionados: [validacion, json]
+
+# ---- Lógica de negocio y carreras (19) ----
+- id: limit-overrun
+  termino: Limit overrun
+  tipo: concepto
+  definicion: "Superar un límite que debía cumplirse una sola vez (un cupón, un saldo, un retiro diario) enviando muchas peticiones a la vez, para que todas pasen la verificación antes de que alguna registre el uso."
+  area: seguridad
+  leccion: seguridad-logica-negocio-carreras
+  coincidencias: [limit overrun, Limit overrun]
+  relacionados: [condicion-de-carrera, single-packet-attack, toctou]
+
+- id: single-packet-attack
+  termino: Single-packet attack
+  tipo: concepto
+  definicion: "Técnica que envía 20 o 30 peticiones HTTP/2 casi completas y las termina con un solo paquete TCP, para que lleguen al servidor en el mismo instante. Elimina el ruido de la red y hace explotables ventanas de carrera de un milisegundo."
+  area: seguridad
+  leccion: seguridad-logica-negocio-carreras
+  coincidencias: [single-packet attack, Single-packet attack]
+  relacionados: [limit-overrun, condicion-de-carrera]
+
+- id: toctou
+  termino: TOCTOU
+  tipo: sigla
+  siglas: Time Of Check to Time Of Use
+  idioma: en
+  traduccion: Del momento de la verificación al momento del uso
+  definicion: "Falla en la que un dato cambia entre el momento en que se verifica y el momento en que se usa. Por ejemplo, revisar que un documento es tuyo y, antes de borrarlo, que otra petición lo transfiera a otra cuenta."
+  area: seguridad
+  leccion: seguridad-logica-negocio-carreras
+  coincidencias: [TOCTOU]
+  relacionados: [condicion-de-carrera, limit-overrun]
+
+- id: caso-de-abuso
+  termino: Caso de abuso
+  tipo: concepto
+  definicion: "Descripción de cómo alguien podría usar mal una funcionalidad, escrita junto a la historia de usuario (\"como atacante quiero canjear el mismo bono muchas veces\"). Cada caso de abuso se convierte en un requisito y en una prueba."
+  area: seguridad
+  leccion: seguridad-logica-negocio-carreras
+  coincidencias: [caso de abuso, casos de abuso, Casos de abuso]
+  relacionados: [modelo-de-amenazas, limit-overrun]
+
+# ---- AppSec en el pipeline (20) ----
+- id: sast
+  termino: SAST
+  tipo: sigla
+  siglas: Static Application Security Testing
+  idioma: en
+  traduccion: Pruebas estáticas de seguridad de aplicaciones
+  definicion: "Análisis del código fuente sin ejecutarlo, en busca de patrones inseguros como consultas armadas con texto o APIs peligrosas. Herramientas típicas son Semgrep y CodeQL."
+  area: seguridad
+  leccion: seguridad-appsec-pipeline
+  coincidencias: [SAST]
+  relacionados: [dast, sca, ci-cd]
+
+- id: dast
+  termino: DAST
+  tipo: sigla
+  siglas: Dynamic Application Security Testing
+  idioma: en
+  traduccion: Pruebas dinámicas de seguridad de aplicaciones
+  definicion: "Pruebas de seguridad contra la aplicación corriendo, desde afuera, como lo haría un atacante: envía peticiones y analiza las respuestas. OWASP ZAP es la herramienta abierta más usada."
+  area: seguridad
+  leccion: seguridad-appsec-pipeline
+  coincidencias: [DAST]
+  relacionados: [sast, staging]
+
+- id: sca
+  termino: SCA
+  tipo: sigla
+  siglas: Software Composition Analysis
+  idioma: en
+  traduccion: Análisis de composición de software
+  definicion: "Revisión de las dependencias de un proyecto (directas y transitivas) contra bases de vulnerabilidades conocidas. Dependabot, Renovate, OSV-Scanner y Trivy hacen SCA."
+  area: seguridad
+  leccion: seguridad-appsec-pipeline
+  coincidencias: [SCA]
+  relacionados: [sast, cve, sbom, dependencia-transitiva]
+
+- id: cvss
+  termino: CVSS
+  tipo: sigla
+  siglas: Common Vulnerability Scoring System
+  idioma: en
+  traduccion: Sistema común de puntuación de vulnerabilidades
+  definicion: "Puntaje de 0 a 10 que mide qué tan grave es técnicamente una vulnerabilidad si se explota. La versión vigente es la 4.0, de FIRST. No dice qué tan probable es que la ataquen."
+  area: seguridad
+  leccion: seguridad-appsec-pipeline
+  coincidencias: [CVSS]
+  relacionados: [cve, epss, kev]
+
+- id: epss
+  termino: EPSS
+  tipo: sigla
+  siglas: Exploit Prediction Scoring System
+  idioma: en
+  traduccion: Sistema de puntuación de predicción de explotación
+  definicion: "Probabilidad, entre 0 y 1, de que una CVE sea explotada en los próximos 30 días. La calcula FIRST cada día con datos de ataques reales y se consulta con una API pública."
+  area: seguridad
+  leccion: seguridad-appsec-pipeline
+  coincidencias: [EPSS]
+  relacionados: [cvss, kev, cve]
+
+- id: kev
+  termino: KEV
+  tipo: sigla
+  siglas: Known Exploited Vulnerabilities
+  idioma: en
+  traduccion: Vulnerabilidades explotadas conocidas
+  definicion: "Catálogo público de CISA (agencia de ciberseguridad de Estados Unidos) con las CVE que ya se están explotando de verdad. Si una de tus dependencias tiene una CVE en KEV, va primero en la fila."
+  area: seguridad
+  leccion: seguridad-appsec-pipeline
+  coincidencias: [KEV]
+  relacionados: [cve, epss, cvss]
+
+- id: vex
+  termino: VEX
+  tipo: sigla
+  siglas: Vulnerability Exploitability eXchange
+  idioma: en
+  traduccion: Intercambio de explotabilidad de vulnerabilidades
+  definicion: "Documento que declara si un producto está afectado por una CVE y por qué (por ejemplo, porque el código vulnerable nunca se ejecuta). Los escáneres lo usan para dejar de reportar lo ya analizado. Formatos comunes son OpenVEX, CycloneDX y CSAF."
+  area: seguridad
+  leccion: seguridad-appsec-pipeline
+  coincidencias: [VEX]
+  relacionados: [sbom, cve, alcanzabilidad]
+
+- id: alcanzabilidad
+  termino: Alcanzabilidad
+  tipo: concepto
+  definicion: "Si tu código llega a ejecutar la función vulnerable de una dependencia. Una CVE en una función que nunca llamas es mucho menos urgente que una en el camino de cada petición."
+  area: seguridad
+  leccion: seguridad-appsec-pipeline
+  coincidencias: [alcanzabilidad, Alcanzabilidad]
+  relacionados: [vex, sca]
+
+- id: security-champion
+  termino: Security champion
+  tipo: concepto
+  definicion: "Persona de un equipo de desarrollo con tiempo asignado para la seguridad de su servicio: revisa hallazgos, aprueba excepciones y es el puente con el equipo de seguridad."
+  area: seguridad
+  leccion: seguridad-appsec-pipeline
+  coincidencias: [security champion, security champions, Security champions]
+  relacionados: [sast, sca]
+
+# ---- Privacidad y datos personales (21) ----
+- id: habeas-data
+  termino: Habeas Data
+  tipo: concepto
+  definicion: "Derecho de toda persona a conocer, actualizar, rectificar y pedir la supresión de los datos que una organización tiene sobre ella. En Colombia lo desarrolla la Ley 1581 de 2012 y lo vigila la SIC."
+  area: seguridad
+  leccion: seguridad-privacidad-datos-personales
+  coincidencias: [Habeas Data]
+  relacionados: [sic, pii, rnbd]
+
+- id: rnbd
+  termino: RNBD
+  tipo: sigla
+  siglas: Registro Nacional de Bases de Datos
+  idioma: es
+  definicion: "Registro de la SIC donde las sociedades con activos de más de 100.000 UVT y las entidades públicas inscriben sus bases de datos personales, con su finalidad y sus medidas de seguridad. También se usa para reportar incidentes."
+  area: seguridad
+  leccion: seguridad-privacidad-datos-personales
+  coincidencias: [RNBD]
+  relacionados: [habeas-data, sic]
+
+- id: gdpr
+  termino: GDPR
+  tipo: sigla
+  siglas: General Data Protection Regulation
+  idioma: en
+  traduccion: Reglamento General de Protección de Datos
+  definicion: "Ley de protección de datos de la Unión Europea. Aplica si tratas datos de personas en Europa, aunque tu empresa esté en otro país. Exige notificar brechas en 72 horas y responder a los titulares en un mes."
+  area: seguridad
+  leccion: seguridad-privacidad-datos-personales
+  coincidencias: [GDPR]
+  relacionados: [habeas-data, dpia]
+
+- id: dpia
+  termino: DPIA
+  tipo: sigla
+  siglas: Data Protection Impact Assessment
+  idioma: en
+  traduccion: Evaluación de impacto en la protección de datos
+  definicion: "Análisis previo de los riesgos para las personas de un tratamiento de datos de alto riesgo (biometría, salud, vigilancia a gran escala) y de las medidas para reducirlos. El GDPR lo exige en esos casos."
+  area: seguridad
+  leccion: seguridad-privacidad-datos-personales
+  coincidencias: [DPIA]
+  relacionados: [gdpr, linddun]
+
+- id: linddun
+  termino: LINDDUN
+  tipo: sigla
+  siglas: Linking, Identifying, Non-repudiation, Detecting, Data disclosure, Unawareness, Non-compliance
+  idioma: en
+  traduccion: Vinculación, identificación, no repudio, detección, divulgación de datos, desconocimiento e incumplimiento
+  definicion: "Método de modelado de amenazas a la privacidad, equivalente a STRIDE pero para datos personales: ayuda a encontrar dónde un diseño permite identificar, vincular o exponer a las personas."
+  area: seguridad
+  leccion: seguridad-privacidad-datos-personales
+  coincidencias: [LINDDUN]
+  relacionados: [stride, modelo-de-amenazas, privacidad-por-diseno]
+
+- id: privacidad-por-diseno
+  termino: Privacidad por diseño
+  tipo: concepto
+  definicion: "Construir el sistema de forma que la protección de datos personales sea parte de la arquitectura desde el inicio: inventario de datos, minimización, retención implementada y borrado que llega a todas las copias."
+  area: seguridad
+  leccion: seguridad-privacidad-datos-personales
+  coincidencias: [privacidad por diseño, Privacidad por diseño]
+  relacionados: [minimizacion, linddun, habeas-data]
+
+- id: minimizacion
+  termino: Minimización de datos
+  tipo: concepto
+  definicion: "Principio de recoger y conservar solo los datos personales necesarios para una finalidad concreta, y solo mientras se necesiten. Lo que no guardas no se puede filtrar."
+  area: seguridad
+  leccion: seguridad-privacidad-datos-personales
+  coincidencias: [minimización, Minimización]
+  relacionados: [privacidad-por-diseno, pii]
+
+- id: seudonimizacion
+  termino: Seudonimización
+  tipo: concepto
+  definicion: "Reemplazar los identificadores directos por otros (un HMAC con llave secreta, un token) para reducir la exposición. A diferencia de la anonimización, se puede volver a la persona con información adicional, así que sigue siendo dato personal."
+  area: seguridad
+  leccion: seguridad-privacidad-datos-personales
+  coincidencias: [seudonimización, Seudonimización, seudonimizar]
+  relacionados: [anonimizacion, hmac]
+
+- id: anonimizacion
+  termino: Anonimización
+  tipo: concepto
+  definicion: "Transformar datos personales de forma que ya no se pueda volver a la persona, ni combinándolos con otras fuentes. Un hash de la cédula no anonimiza: se revierte probando todas las cédulas posibles."
+  area: seguridad
+  leccion: seguridad-privacidad-datos-personales
+  coincidencias: [anonimización, Anonimización, anonimizar, Anonimizar]
+  relacionados: [seudonimizacion, pii]
+
+# ---- ATO, fraude y bots (22) ----
+- id: ato
+  termino: ATO
+  tipo: sigla
+  siglas: Account Takeover
+  idioma: en
+  traduccion: Toma de control de cuenta
+  definicion: "Cuando un atacante toma el control de la cuenta de un usuario legítimo, ya sea con su contraseña, con su sesión robada o abusando de la recuperación de cuenta."
+  area: seguridad
+  leccion: seguridad-ato-fraude-bots
+  coincidencias: [ATO, account takeover, Account takeover]
+  relacionados: [credential-stuffing, infostealer, mfa]
+
+- id: infostealer
+  termino: Infostealer
+  tipo: concepto
+  definicion: "Malware que roba del equipo de la víctima las contraseñas guardadas, las cookies de sesión y los tokens del navegador. Con una cookie robada el atacante entra sin contraseña ni MFA."
+  area: seguridad
+  leccion: seguridad-ato-fraude-bots
+  coincidencias: [infostealer, infostealers, Infostealer, Infostealers]
+  relacionados: [ato, dbsc, cookie]
+
+- id: dbsc
+  termino: DBSC
+  tipo: sigla
+  siglas: Device Bound Session Credentials
+  idioma: en
+  traduccion: Credenciales de sesión ligadas al dispositivo
+  definicion: "Mecanismo del navegador que liga la sesión a una llave privada guardada en el hardware (TPM). El servidor entrega cookies de vida corta y solo las renueva si el navegador firma un reto con esa llave, así una cookie robada deja de servir en minutos."
+  area: seguridad
+  leccion: seguridad-ato-fraude-bots
+  coincidencias: [DBSC]
+  relacionados: [infostealer, dpop, cookie]
+
+- id: aitm
+  termino: AitM
+  tipo: sigla
+  siglas: Adversary-in-the-Middle
+  idioma: en
+  traduccion: Adversario en el medio
+  definicion: "Phishing en el que el atacante pone un proxy entre la víctima y el sitio real: la víctima ve la página verdadera, escribe su contraseña y su código MFA, y el atacante se queda con la sesión ya autenticada. Las passkeys lo frenan porque están ligadas al dominio."
+  area: seguridad
+  leccion: seguridad-ato-fraude-bots
+  coincidencias: [AitM]
+  relacionados: [phishing, passkey, ato]
+
+- id: autenticacion-basada-en-riesgo
+  termino: Autenticación basada en riesgo
+  tipo: concepto
+  definicion: "Decidir en cada login u operación cuánta verificación pedir según señales como el dispositivo, la red, la ubicación, el monto o los cambios recientes en la cuenta, en vez de tratar todas las peticiones igual."
+  area: seguridad
+  leccion: seguridad-ato-fraude-bots
+  coincidencias: [autenticación basada en riesgo, Autenticación basada en riesgo]
+  relacionados: [step-up, viaje-imposible, ato]
+
+- id: viaje-imposible
+  termino: Viaje imposible
+  tipo: concepto
+  definicion: "Señal de riesgo que aparece cuando dos accesos de la misma cuenta vienen de lugares tan lejanos que nadie podría haber viajado entre ellos en el tiempo transcurrido (por ejemplo, Bogotá y Madrid con 40 minutos de diferencia)."
+  area: seguridad
+  leccion: seguridad-ato-fraude-bots
+  coincidencias: [viaje imposible, Viaje imposible]
+  relacionados: [autenticacion-basada-en-riesgo]
+
+- id: periodo-de-enfriamiento
+  termino: Periodo de enfriamiento
+  tipo: concepto
+  definicion: "Espera obligatoria antes de que una operación sensible tenga efecto (la primera transferencia a un beneficiario nuevo, un cambio de correo). Le da tiempo a la víctima de reaccionar ante una notificación y le quita al atacante la rapidez que necesita."
+  area: seguridad
+  leccion: seguridad-ato-fraude-bots
+  coincidencias: [periodo de enfriamiento, Periodo de enfriamiento]
+  relacionados: [autenticacion-basada-en-riesgo, ato]
+
+- id: oat
+  termino: OAT
+  tipo: sigla
+  siglas: OWASP Automated Threats
+  idioma: en
+  traduccion: Amenazas automatizadas de OWASP
+  definicion: "Clasificación de OWASP de los abusos automatizados contra aplicaciones web, cada uno con su código: OAT-008 es credential stuffing, OAT-005 es acaparamiento (scalping) y OAT-009 es la evasión de captchas."
+  area: seguridad
+  leccion: seguridad-ato-fraude-bots
+  coincidencias: [OAT]
+  relacionados: [credential-stuffing, owasp]
+
+- id: private-access-tokens
+  termino: Private Access Tokens
+  tipo: concepto
+  definicion: "Tokens que un dispositivo obtiene de un emisor de confianza para demostrar que es un equipo real sin revelar quién es el usuario. Se basan en el protocolo Privacy Pass (RFC 9576) y permiten saltarse captchas."
+  area: seguridad
+  leccion: seguridad-ato-fraude-bots
+  coincidencias: [Private Access Tokens]
+  relacionados: [oat]
+
+# ---- WAF (11) ----
+- id: owasp-crs
+  termino: OWASP CRS
+  tipo: sigla
+  siglas: Core Rule Set
+  idioma: en
+  traduccion: Conjunto central de reglas
+  definicion: "Conjunto abierto de reglas de OWASP para WAF como ModSecurity y Coraza. Suma un puntaje de anomalía por cada regla que coincide y bloquea solo si supera un umbral; el nivel de paranoia (1 a 4) decide cuántas reglas se activan."
+  area: seguridad
+  leccion: seguridad-rate-limiting-ddos
+  coincidencias: [OWASP CRS, CRS]
+  relacionados: [waf, virtual-patching]
+
+- id: virtual-patching
+  termino: Virtual patching
+  tipo: concepto
+  definicion: "Regla temporal en el WAF que bloquea el patrón de explotación de una vulnerabilidad mientras se despliega el parche real. Compra tiempo, pero se puede evadir cambiando la forma del ataque."
+  area: seguridad
+  leccion: seguridad-rate-limiting-ddos
+  coincidencias: [virtual patching, Virtual patching]
+  relacionados: [waf, owasp-crs]

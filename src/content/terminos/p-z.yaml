@@ -1,0 +1,2506 @@
+# Diccionario de términos: P a Z (siglas y conceptos).
+# Formato y reglas: ver la sección "Términos (diccionario y tooltips)" de AGENTS.md.
+
+# ───────────────────────────── P ─────────────────────────────
+
+- id: pacelc
+  termino: PACELC
+  tipo: sigla
+  siglas: Partition, Availability, Consistency, Else, Latency, Consistency
+  idioma: en
+  traduccion: Partición, Disponibilidad, Consistencia; si no (else), Latencia o Consistencia
+  definicion: "Extensión del teorema CAP. Si hay partición de red eliges entre disponibilidad y consistencia; si no la hay, igual eliges entre latencia baja y consistencia fuerte."
+  area: nosql-cache
+  leccion: nosql-cache-consistencia-distribuida
+  coincidencias: [PACELC]
+  relacionados: [cap, particion, replica]
+
+- id: particion
+  termino: Partición
+  tipo: concepto
+  definicion: "Cada pedazo en que se divide un conjunto de datos. En Kafka, un topic se divide en particiones ordenadas que son la unidad de paralelismo; en PostgreSQL, una tabla particionada se reparte en tablas físicas (por ejemplo una por mes). En sistemas distribuidos, una partición de red es cuando nodos vivos no pueden hablar entre sí."
+  area: bases-datos
+  leccion: bases-datos-pooling-escalado
+  coincidencias: [partición, particiones, Particionamiento, particionamiento, particionada, particionadas, tabla particionada]
+  relacionados: [topic, sharding, pacelc]
+
+- id: passkey
+  termino: Passkey
+  tipo: concepto
+  definicion: "Credencial WebAuthn (un par de llaves pública y privada) guardada en el dispositivo o sincronizada por el gestor del sistema. Se desbloquea con biometría o PIN y está ligada al dominio, por eso resiste el phishing."
+  area: seguridad
+  leccion: seguridad-mfa-recuperacion
+  coincidencias: [passkey, passkeys, Passkey, Passkeys]
+  relacionados: [webauthn, mfa, phishing]
+
+- id: path-traversal
+  termino: Path traversal
+  tipo: concepto
+  definicion: "Ataque que usa secuencias como ../ en un nombre de archivo o ruta para leer o escribir fuera de la carpeta prevista. Se evita generando tú los nombres de archivo y nunca usando el nombre que manda el cliente."
+  ejemplo: "Subir un archivo llamado ../../etc/cron.d/backdoor."
+  area: archivos
+  leccion: archivos-validacion-carga
+  coincidencias: [path traversal, Path traversal]
+
+- id: payload
+  termino: Payload
+  tipo: concepto
+  definicion: "Contenido útil de un mensaje: el cuerpo de una petición, de un evento o de un token, sin los encabezados ni metadatos que lo envuelven. En seguridad también se llama payload al texto malicioso que usa un ataque."
+  area: apis
+  coincidencias: [payload, payloads, Payload]
+  relacionados: [webhook, jwt]
+
+- id: pci-dss
+  termino: PCI DSS
+  tipo: sigla
+  siglas: Payment Card Industry Data Security Standard
+  idioma: en
+  traduccion: Estándar de seguridad de datos de la industria de tarjetas de pago
+  definicion: "Norma obligatoria para cualquier sistema que guarde, procese o transmita datos de tarjetas. Exige cifrado, segmentación de red, control de acceso y auditoría; por eso conviene que los números de tarjeta los maneje la pasarela de pagos y no tu backend."
+  area: seguridad
+  leccion: seguridad-cifrado-datos
+  coincidencias: [PCI DSS, PCI]
+  relacionados: [kms, soc-2]
+
+- id: pdf
+  termino: PDF
+  tipo: sigla
+  siglas: Portable Document Format
+  idioma: en
+  traduccion: Formato de documento portátil
+  definicion: "Formato de documento que se ve igual en cualquier equipo. Puede traer texto extraíble o solo imágenes escaneadas (que requieren OCR) y también JavaScript o archivos embebidos, así que se valida antes de procesarlo."
+  area: archivos
+  leccion: archivos-extraccion-informacion
+  coincidencias: [PDF, PDFs]
+  relacionados: [ocr]
+
+- id: pdb
+  termino: PDB
+  tipo: sigla
+  siglas: PodDisruptionBudget
+  idioma: en
+  traduccion: Presupuesto de interrupción de pods
+  definicion: "Objeto de Kubernetes que fija cuántos pods de una aplicación pueden estar caídos a la vez durante interrupciones voluntarias (drenar un nodo, actualizar el clúster), para que el servicio no se quede sin réplicas."
+  ejemplo: "minAvailable: 2 en un Deployment de 3 réplicas."
+  area: infra
+  leccion: infra-kubernetes
+  coincidencias: [PDB, PodDisruptionBudget]
+  relacionados: [pod, kubernetes]
+
+- id: pel
+  termino: PEL
+  tipo: sigla
+  siglas: Pending Entries List
+  idioma: en
+  traduccion: Lista de entradas pendientes
+  definicion: "Lista que Redis Streams mantiene por grupo de consumidores con los mensajes entregados que aún no se confirman con XACK. Sirve para reclamar y reprocesar mensajes de un consumidor que se cayó."
+  area: nosql-cache
+  leccion: nosql-cache-redis-estructuras
+  coincidencias: [PEL]
+  relacionados: [redis]
+
+- id: pep
+  termino: PEP
+  tipo: sigla
+  siglas: Python Enhancement Proposal
+  idioma: en
+  traduccion: Propuesta de mejora de Python
+  definicion: "Documento que propone y describe un cambio o convención del lenguaje Python. Algunos son guías muy citadas, como PEP 8 (estilo de código) o PEP 484 (anotaciones de tipos)."
+  area: fundamentos
+  coincidencias: [PEP]
+
+- id: pepper
+  termino: Pepper
+  tipo: concepto
+  definicion: "Secreto global que se mezcla con la contraseña o el token antes de hashearlo y que se guarda fuera de la base de datos (en un gestor de secretos). Si roban solo la base, los hashes no sirven sin él."
+  area: seguridad
+  leccion: seguridad-hashing-contrasenas
+  coincidencias: [pepper, Pepper]
+  relacionados: [sal, hash]
+
+- id: percentil
+  termino: Percentil (p50, p95, p99)
+  tipo: concepto
+  definicion: "Valor por debajo del cual cae ese porcentaje de las mediciones. p99 = 800 ms significa que el 99 % de las peticiones tardó 800 ms o menos; describe mejor la experiencia real que el promedio, que esconde las peticiones lentas."
+  area: calidad
+  leccion: calidad-pruebas-carga
+  coincidencias: [percentil, percentiles, p50, p95, p99]
+  relacionados: [latencia, slo]
+
+- id: pgbouncer
+  termino: PgBouncer
+  tipo: concepto
+  definicion: "Proxy ligero que reparte muchas conexiones de clientes sobre pocas conexiones reales a PostgreSQL. En modo transacción, una conexión real se presta solo mientras dura cada transacción."
+  area: bases-datos
+  leccion: bases-datos-pooling-escalado
+  coincidencias: [PgBouncer]
+  relacionados: [pool-conexiones, postgresql]
+
+- id: pgvector
+  termino: pgvector
+  tipo: concepto
+  definicion: "Extensión de PostgreSQL que agrega el tipo vector, operadores de distancia e índices (HNSW, IVFFlat) para buscar por similitud, por ejemplo los fragmentos de documento más parecidos a una pregunta en un RAG."
+  area: ia-backend
+  leccion: ia-backend-rag
+  coincidencias: [pgvector]
+  relacionados: [rag, embedding, postgresql]
+
+- id: phishing
+  termino: Phishing
+  tipo: concepto
+  definicion: "Engaño en el que un atacante se hace pasar por un sitio o entidad legítima (correo, SMS, página clonada) para que la víctima entregue contraseñas, códigos o instale algo. Los factores ligados al dominio, como las passkeys, lo neutralizan."
+  area: seguridad
+  leccion: seguridad-mfa-recuperacion
+  coincidencias: [phishing, Phishing]
+  relacionados: [passkey, mfa]
+
+- id: pid
+  termino: PID
+  tipo: sigla
+  siglas: Process Identifier
+  idioma: en
+  traduccion: Identificador de proceso
+  definicion: "Número que el sistema operativo asigna a cada proceso en ejecución. Se usa para mandarle señales (kill), vigilarlo o saber cuál es el proceso principal de un contenedor (el PID 1)."
+  area: fundamentos
+  leccion: fundamentos-terminal-servidores
+  coincidencias: [PID]
+  relacionados: [sigterm, sigkill]
+
+- id: pilot-light
+  termino: Pilot light
+  tipo: concepto
+  definicion: "Estrategia de recuperación ante desastres en la que la región secundaria solo mantiene lo mínimo (los datos replicados) y el resto se levanta con infraestructura como código cuando se necesita. Es barata, pero el RTO es de minutos a horas."
+  area: infra
+  leccion: infra-alta-disponibilidad
+  coincidencias: [pilot light, Pilot light]
+  relacionados: [rto, rpo]
+
+- id: pipe
+  termino: Pipe
+  tipo: concepto
+  definicion: "El operador | de la terminal, que conecta la salida de un comando con la entrada del siguiente sin archivos intermedios."
+  ejemplo: "grep ERROR app.log | wc -l"
+  area: fundamentos
+  leccion: fundamentos-terminal-basica
+  coincidencias: [pipe, pipes]
+  relacionados: [shell, stdout-stderr]
+
+- id: pitr
+  termino: PITR
+  tipo: sigla
+  siglas: Point-In-Time Recovery
+  idioma: en
+  traduccion: Recuperación a un punto en el tiempo
+  definicion: "Capacidad de restaurar una base de datos al estado exacto de un instante (por ejemplo, un minuto antes de un DELETE accidental), combinando un backup base con el WAL o log de cambios guardado después."
+  area: infra
+  leccion: bases-datos-backups-pitr
+  coincidencias: [PITR]
+  relacionados: [wal, rpo, dr]
+
+- id: pii
+  termino: PII
+  tipo: sigla
+  siglas: Personally Identifiable Information
+  idioma: en
+  traduccion: Información personal identificable
+  definicion: "Datos que identifican a una persona o se pueden ligar a ella: nombre, documento, correo, teléfono, dirección, datos financieros o de salud. No deben llegar a logs, trazas ni prompts sin necesidad, y en Colombia los protege la Ley 1581."
+  area: seguridad
+  leccion: calidad-logging-estructurado
+  coincidencias: [PII]
+  relacionados: [sic, log-estructurado]
+
+- id: pk
+  termino: PK
+  tipo: sigla
+  siglas: Primary Key
+  idioma: en
+  traduccion: Llave primaria
+  definicion: "Columna o combinación de columnas que identifica cada fila de una tabla de forma única y nunca es nula. La base de datos crea un índice sobre ella automáticamente."
+  area: bases-datos
+  leccion: bases-datos-crear-tablas
+  coincidencias: [PK]
+  relacionados: [fk, uuid]
+
+- id: pkce
+  termino: PKCE
+  tipo: sigla
+  siglas: Proof Key for Code Exchange
+  idioma: en
+  traduccion: Prueba de clave para el canje del código
+  definicion: "Extensión de OAuth en la que el cliente genera un secreto aleatorio (code_verifier), envía su hash al pedir autorización y el secreto original al canjear el código. Así, un código de autorización robado no sirve; hoy se usa en todos los clientes."
+  area: seguridad
+  leccion: seguridad-oauth-oidc
+  coincidencias: [PKCE]
+  relacionados: [oauth, oidc]
+
+- id: pmtud
+  termino: PMTUD
+  tipo: sigla
+  siglas: Path MTU Discovery
+  idioma: en
+  traduccion: Descubrimiento del MTU de la ruta
+  definicion: "Mecanismo con el que un equipo averigua el tamaño máximo de paquete que cabe en todo el camino hasta el destino. Si un firewall bloquea los mensajes ICMP que lo hacen posible, las conexiones se cuelgan con respuestas grandes."
+  area: fundamentos
+  leccion: fundamentos-redes-paquetes
+  coincidencias: [PMTUD]
+  relacionados: [mtu, tcp]
+
+- id: pod
+  termino: Pod
+  tipo: concepto
+  definicion: "Unidad mínima que Kubernetes programa y ejecuta: uno o más contenedores que comparten red y volúmenes y corren juntos en el mismo nodo. Normalmente cada pod es una réplica de tu servicio."
+  area: infra
+  leccion: infra-kubernetes
+  coincidencias: [pod, pods, Pod, Pods]
+  relacionados: [kubernetes, replica, pdb]
+
+- id: poison-message
+  termino: Poison message
+  tipo: concepto
+  definicion: "Mensaje que falla siempre al procesarse (datos inválidos, un bug) y que, si se reintenta sin límite, bloquea o satura al consumidor. Se detecta con un tope de intentos y se manda a una cola de mensajes muertos."
+  area: mensajeria
+  leccion: mensajeria-idempotencia-reintentos
+  coincidencias: [poison message, poison messages]
+  relacionados: [dlq, reintento]
+
+- id: polimorfismo
+  termino: Polimorfismo
+  tipo: concepto
+  definicion: "Capacidad de tratar objetos de clases distintas a través de la misma interfaz, de modo que cada uno responda a su manera al mismo mensaje."
+  ejemplo: "notificador.enviar(msg) funciona igual si el notificador es de correo, SMS o WhatsApp."
+  area: fundamentos
+  leccion: fundamentos-poo
+  coincidencias: [polimorfismo, Polimorfismo]
+  relacionados: [interfaz, solid]
+
+- id: polling
+  termino: Polling
+  tipo: concepto
+  definicion: "Preguntar periódicamente a un servidor o una tabla si hay algo nuevo. Es simple, pero gasta peticiones aunque no haya cambios; con long polling el servidor retiene cada petición hasta tener datos."
+  area: apis
+  leccion: apis-websockets-tiempo-real
+  coincidencias: [polling, Polling]
+  relacionados: [long-polling, websocket, sse, webhook]
+
+- id: polyglot
+  termino: Polyglot (archivo)
+  tipo: concepto
+  definicion: "Archivo que es válido en dos formatos a la vez (por ejemplo JPEG y HTML, o PDF y ZIP) y que cada programa interpreta a su manera. Por eso no basta revisar la extensión ni los primeros bytes para confiar en una carga."
+  area: archivos
+  leccion: archivos-validacion-carga
+  coincidencias: [polyglot]
+  relacionados: [magic-bytes]
+
+- id: pool-conexiones
+  termino: Pool de conexiones
+  tipo: concepto
+  definicion: "Conjunto de conexiones ya abiertas (a la base de datos, a un servicio HTTP) que la aplicación toma prestadas y devuelve, en vez de abrir una nueva por petición. Abrir conexiones cuesta milisegundos y la base acepta un número limitado; la misma idea aplica a los pools de hilos."
+  area: bases-datos
+  leccion: bases-datos-pooling-escalado
+  coincidencias: [pool de conexiones, pool, pools, Pool, pooling]
+  relacionados: [pgbouncer, timeout]
+
+- id: post
+  termino: POST
+  tipo: concepto
+  definicion: "Método HTTP para crear un recurso o ejecutar una acción. No es idempotente: repetirlo puede crear dos pedidos, por eso los pagos usan llaves de idempotencia."
+  ejemplo: "POST /pedidos con el cuerpo del pedido responde 201 Created."
+  area: apis
+  leccion: apis-rest-primera-api
+  coincidencias: [POST]
+  relacionados: [put, patch, idempotencia, http]
+
+- id: postgresql
+  termino: PostgreSQL
+  tipo: concepto
+  definicion: "Base de datos relacional de código abierto, la principal del curso. Soporta transacciones ACID, JSONB, índices avanzados, Row-Level Security y extensiones como pgvector. También se le dice Postgres o PG."
+  area: bases-datos
+  leccion: bases-datos-sql-basico
+  coincidencias: [PostgreSQL, Postgres, PG]
+  relacionados: [sql, pgbouncer, pgvector]
+
+- id: postmortem
+  termino: Postmortem
+  tipo: concepto
+  definicion: "Análisis escrito después de un incidente: qué pasó, línea de tiempo, impacto, causas y acciones de mejora con responsable y fecha. Se hace sin culpa, buscando fallas del sistema y no culpables."
+  area: calidad
+  leccion: calidad-slo-incidentes
+  coincidencias: [postmortem, postmortems, Postmortem]
+  relacionados: [runbook, slo]
+
+- id: pr
+  termino: PR (pull request)
+  tipo: sigla
+  siglas: Pull Request
+  idioma: en
+  traduccion: Solicitud de integración de cambios
+  definicion: "Solicitud para fusionar una rama en otra (normalmente main), con revisión de código, discusión y verificaciones automáticas (pruebas, lint, escaneos) antes de entrar."
+  area: fundamentos
+  leccion: fundamentos-git-flujo
+  coincidencias: [PR, PRs, pull request, pull requests]
+  relacionados: [rama, ci-cd]
+
+- id: prefetch
+  termino: Prefetch
+  tipo: concepto
+  definicion: "Cantidad máxima de mensajes sin confirmar que el broker (por ejemplo RabbitMQ) entrega a un consumidor a la vez. Controla el reparto de carga entre consumidores y cuánta memoria usa cada uno."
+  area: mensajeria
+  leccion: mensajeria-rabbitmq
+  coincidencias: [prefetch]
+  relacionados: [rabbitmq, ack]
+
+- id: preflight
+  termino: Preflight
+  tipo: concepto
+  definicion: "Petición OPTIONS que el navegador envía automáticamente antes de una petición de otro origen que no es simple (por ejemplo con JSON o con Authorization), para preguntar si el servidor permite ese método, esos headers y ese origen."
+  area: apis
+  leccion: apis-cors
+  coincidencias: [preflight, Preflight]
+  relacionados: [cors, same-origin-policy]
+
+- id: primario
+  termino: Primario
+  tipo: concepto
+  definicion: "Nodo de una base de datos replicada que acepta las escrituras y las envía a las réplicas. Si se cae, una réplica se promueve a primario (failover)."
+  area: bases-datos
+  leccion: bases-datos-pooling-escalado
+  coincidencias: [primario]
+  relacionados: [replica, alta-disponibilidad]
+
+- id: problem-details
+  termino: Problem Details
+  tipo: concepto
+  definicion: "Formato estándar (RFC 9457) para devolver errores HTTP en JSON, con los campos type, title, status, detail e instance y el media type application/problem+json. Da a los clientes errores consistentes y fáciles de interpretar."
+  area: apis
+  leccion: apis-errores-respuestas
+  coincidencias: [Problem Details]
+  relacionados: [rfc, http]
+
+- id: procedencia
+  termino: Procedencia (provenance)
+  tipo: concepto
+  definicion: "Evidencia firmada de cómo, dónde y a partir de qué código fuente se construyó un artefacto (imagen, paquete). Permite verificar antes de desplegar que nadie lo alteró; SLSA define niveles de garantía para ella."
+  area: seguridad
+  leccion: seguridad-cadena-suministro
+  coincidencias: [procedencia, provenance]
+  relacionados: [slsa, sbom]
+
+- id: productor
+  termino: Productor
+  tipo: concepto
+  definicion: "Parte del sistema que crea un mensaje o evento y lo publica en una cola o topic, sin esperar a que alguien lo procese."
+  area: mensajeria
+  leccion: mensajeria-por-que-colas
+  coincidencias: [productor, productores, Productor]
+  relacionados: [broker, cola, topic]
+
+- id: profiling
+  termino: Profiling
+  tipo: concepto
+  definicion: "Medir en qué se gasta el tiempo de CPU o la memoria de un programa, función por función, para optimizar con datos y no por intuición. Un profiler de muestreo captura la pila de llamadas cada pocos milisegundos con poco costo."
+  area: fundamentos
+  leccion: fundamentos-rendimiento-profiling
+  coincidencias: [profiling, Profiling, profilers]
+  relacionados: [flamegraph, latencia]
+
+- id: prompt
+  termino: Prompt
+  tipo: concepto
+  definicion: "Texto de entrada que se le envía a un modelo de lenguaje: instrucciones del sistema, contexto, ejemplos y la pregunta del usuario. Se versiona y se evalúa como cualquier otro código."
+  area: ia-backend
+  leccion: ia-backend-terminos
+  coincidencias: [prompt, prompts, Prompt]
+  relacionados: [llm, token, ventana-contexto]
+
+- id: prompt-caching
+  termino: Prompt caching
+  tipo: concepto
+  definicion: "Función del proveedor del modelo que guarda el prefijo repetido de un prompt (instrucciones, documentos, herramientas) para cobrarlo mucho más barato y procesarlo más rápido en las peticiones siguientes."
+  area: ia-backend
+  leccion: ia-backend-enrutador-modelos
+  coincidencias: [prompt caching, Prompt caching]
+  relacionados: [prompt, token]
+
+- id: prompt-injection
+  termino: Prompt injection
+  tipo: concepto
+  definicion: "Texto diseñado para que el modelo ignore las instrucciones del operador y siga las del atacante. Es directa si la escribe el usuario e indirecta si llega dentro de un documento, correo, página web o resultado de una herramienta."
+  area: ia-backend
+  leccion: ia-backend-seguridad-llm
+  coincidencias: [prompt injection, Prompt injection]
+  relacionados: [prompt, trifecta-letal, tool-poisoning]
+
+- id: proxy
+  termino: Proxy
+  tipo: concepto
+  definicion: "Intermediario que recibe peticiones en nombre de otro y las reenvía. Puede ir del lado del cliente (sale a Internet por él) o del lado del servidor (reverse proxy), y suele agregar TLS, caché, límites o autenticación."
+  area: infra
+  leccion: infra-proxy-tls
+  coincidencias: [proxy, proxies, Proxy]
+  relacionados: [reverse-proxy, terminacion-tls]
+
+- id: proyeccion
+  termino: Proyección (read model)
+  tipo: concepto
+  definicion: "Vista de datos desnormalizada, construida a partir de eventos o cambios, con la forma exacta que necesita una pantalla o consulta. Se puede borrar y reconstruir desde la fuente de verdad."
+  area: nosql-cache
+  leccion: nosql-cache-cqrs
+  coincidencias: [proyección, proyecciones, read model, read models]
+  relacionados: [cqrs, event-sourcing, vista-materializada]
+
+- id: prueba-carga
+  termino: Prueba de carga
+  tipo: concepto
+  definicion: "Prueba que simula muchos usuarios o peticiones a la vez contra un entorno parecido a producción para medir latencia, errores y uso de recursos, y encontrar el punto en que el sistema se degrada."
+  area: calidad
+  leccion: calidad-pruebas-carga
+  coincidencias: [prueba de carga, pruebas de carga, Pruebas de carga]
+  relacionados: [percentil, vu, rps]
+
+- id: prueba-integracion
+  termino: Prueba de integración
+  tipo: concepto
+  definicion: "Prueba que ejercita varias piezas reales juntas (endpoint, servicio, SQL y base de datos) para detectar errores en sus uniones, que las pruebas unitarias no ven."
+  area: calidad
+  leccion: calidad-pruebas-integracion
+  coincidencias: [prueba de integración, pruebas de integración, Pruebas de integración]
+  relacionados: [prueba-unitaria, testcontainers]
+
+- id: prueba-unitaria
+  termino: Prueba unitaria
+  tipo: concepto
+  definicion: "Prueba automática, rápida y aislada que verifica una pieza pequeña de lógica (una función o clase) sin red, disco ni base de datos."
+  area: calidad
+  leccion: calidad-pruebas-unitarias
+  coincidencias: [prueba unitaria, pruebas unitarias, Pruebas unitarias]
+  relacionados: [prueba-integracion, mock]
+
+- id: pub-sub
+  termino: Pub/Sub
+  tipo: concepto
+  definicion: "Patrón de publicación y suscripción: los productores publican mensajes en un canal y todos los suscriptores de ese canal reciben una copia. En Redis no hay persistencia: si un suscriptor no estaba conectado, se pierde el mensaje."
+  area: mensajeria
+  leccion: apis-websockets-tiempo-real
+  coincidencias: [Pub/Sub, pub/sub]
+  relacionados: [redis, topic, websocket]
+
+- id: publisher-confirms
+  termino: Publisher confirms
+  tipo: concepto
+  definicion: "Confirmación que el broker envía al productor cuando el mensaje quedó guardado de forma segura. Sin ella, un publish puede perderse en silencio si el broker se cae."
+  area: mensajeria
+  leccion: mensajeria-rabbitmq
+  coincidencias: [publisher confirms]
+  relacionados: [rabbitmq, productor]
+
+- id: puerto
+  termino: Puerto
+  tipo: concepto
+  definicion: "En redes, número (0 a 65535) que identifica a qué programa de una máquina va una conexión, como 443 para HTTPS o 5432 para PostgreSQL. En arquitectura hexagonal, interfaz que define el núcleo de la aplicación para hablar con el exterior, implementada por un adaptador."
+  area: fundamentos
+  leccion: fundamentos-redes-paquetes
+  coincidencias: [puerto, puertos, Puerto]
+  relacionados: [tcp, adaptador]
+
+- id: put
+  termino: PUT
+  tipo: concepto
+  definicion: "Método HTTP para reemplazar por completo un recurso en una URL conocida. Es idempotente: enviarlo dos veces deja el mismo resultado. En almacenamiento de objetos, también es la operación para subir un archivo."
+  area: apis
+  leccion: apis-rest-primera-api
+  coincidencias: [PUT]
+  relacionados: [post, patch, idempotencia]
+
+- id: patch
+  termino: PATCH
+  tipo: concepto
+  definicion: "Método HTTP para modificar solo algunos campos de un recurso, enviando únicamente los cambios en vez del recurso completo."
+  area: apis
+  leccion: apis-rest-primera-api
+  coincidencias: [PATCH]
+  relacionados: [put, post]
+
+# ───────────────────────────── Q ─────────────────────────────
+
+- id: qa
+  termino: QA
+  tipo: sigla
+  siglas: Quality Assurance
+  idioma: en
+  traduccion: Aseguramiento de calidad
+  definicion: "Prácticas y personas dedicadas a verificar que el software funciona antes de llegar a usuarios. También se le dice QA al entorno donde se prueba antes de producción."
+  area: calidad
+  coincidencias: [QA]
+  relacionados: [staging, prueba-integracion]
+
+- id: qps
+  termino: QPS
+  tipo: sigla
+  siglas: Queries Per Second
+  idioma: en
+  traduccion: Consultas por segundo
+  definicion: "Cantidad de consultas o peticiones que recibe un sistema cada segundo. Se diseña para el pico, no para el promedio."
+  area: arquitectura
+  leccion: arquitectura-diseno-sistemas
+  coincidencias: [QPS]
+  relacionados: [rps, throughput]
+
+- id: qr
+  termino: QR
+  tipo: sigla
+  siglas: Quick Response (code)
+  idioma: en
+  traduccion: Código de respuesta rápida
+  definicion: "Código de barras bidimensional que se lee con la cámara. En autenticación se usa para pasar el secreto de TOTP a la app autenticadora sin teclearlo."
+  area: seguridad
+  leccion: seguridad-mfa-recuperacion
+  coincidencias: [QR]
+  relacionados: [totp]
+
+- id: quorum-queue
+  termino: Quorum queue (cola quorum)
+  tipo: concepto
+  definicion: "Tipo de cola de RabbitMQ replicada en varios nodos con el algoritmo Raft: un mensaje se confirma cuando la mayoría (el quórum) lo guardó, así sobrevive a la caída de un nodo."
+  area: mensajeria
+  leccion: mensajeria-rabbitmq
+  coincidencias: [quorum]
+  relacionados: [rabbitmq, raft]
+
+# ───────────────────────────── R ─────────────────────────────
+
+- id: rabbitmq
+  termino: RabbitMQ
+  tipo: concepto
+  definicion: "Broker de mensajes de código abierto basado en colas. Los productores publican en exchanges que enrutan a colas según reglas, y los consumidores confirman (ack) cada mensaje procesado."
+  area: mensajeria
+  leccion: mensajeria-rabbitmq
+  coincidencias: [RabbitMQ]
+  relacionados: [routing-key, prefetch, quorum-queue, kafka]
+
+- id: raft
+  termino: Raft
+  tipo: concepto
+  definicion: "Algoritmo de consenso con el que un grupo de nodos elige un líder y replica un log de forma que la mayoría siempre está de acuerdo, incluso si algunos nodos fallan."
+  area: nosql-cache
+  leccion: nosql-cache-consistencia-distribuida
+  coincidencias: [Raft]
+  relacionados: [quorum-queue, replica]
+
+- id: rag
+  termino: RAG
+  tipo: sigla
+  siglas: Retrieval-Augmented Generation
+  idioma: en
+  traduccion: Generación aumentada con recuperación
+  definicion: "Técnica en la que, antes de llamar al modelo, el backend busca los fragmentos de tus documentos más relevantes para la pregunta y los incluye en el prompt, para que responda con información propia y actual citando la fuente."
+  area: ia-backend
+  leccion: ia-backend-rag
+  coincidencias: [RAG]
+  relacionados: [embedding, pgvector, rrf]
+
+- id: ram
+  termino: RAM
+  tipo: sigla
+  siglas: Random Access Memory
+  idioma: en
+  traduccion: Memoria de acceso aleatorio
+  definicion: "Memoria rápida y volátil donde un proceso guarda los datos con los que trabaja. Si un contenedor pasa su límite de RAM, el kernel lo mata (OOMKilled)."
+  area: infra
+  leccion: infra-dimensionar-maquinas
+  coincidencias: [RAM]
+  relacionados: [rss, oom]
+
+- id: rama
+  termino: Rama (branch)
+  tipo: concepto
+  definicion: "En Git, un nombre que apunta a un commit y avanza cuando haces commits nuevos. Sirve para trabajar un cambio aislado y luego fusionarlo; crear una rama es barato porque es solo una etiqueta."
+  area: fundamentos
+  leccion: fundamentos-git-flujo
+  coincidencias: [rama, Rama]
+  relacionados: [pr, commit]
+
+- id: rate-limiting
+  termino: Rate limiting
+  tipo: concepto
+  definicion: "Limitar cuántas peticiones puede hacer un cliente (por IP, usuario o llave) en una ventana de tiempo, respondiendo 429 al pasarse. Protege contra abuso, fuerza bruta y picos que tumbarían el servicio."
+  area: seguridad
+  leccion: seguridad-rate-limiting-ddos
+  coincidencias: [rate limiting, Rate limiting, rate limit, rate limiter, rate-limit]
+  relacionados: [token-bucket, ventana-deslizante, throttling, waf]
+
+- id: rbac
+  termino: RBAC
+  tipo: sigla
+  siglas: Role-Based Access Control
+  idioma: en
+  traduccion: Control de acceso basado en roles
+  definicion: "Modelo de autorización en el que los permisos se asignan a roles (médico, recepción, admin) y los roles a usuarios. Simple de auditar, pero se queda corto cuando el permiso depende del dueño del recurso."
+  area: seguridad
+  leccion: seguridad-autorizacion
+  coincidencias: [RBAC]
+  relacionados: [abac, scope]
+
+- id: rce
+  termino: RCE
+  tipo: sigla
+  siglas: Remote Code Execution
+  idioma: en
+  traduccion: Ejecución remota de código
+  definicion: "Vulnerabilidad que permite a un atacante ejecutar sus propios comandos en tu servidor. Es la más grave: desde ahí puede leer secretos, moverse por la red o usar las credenciales de la nube de la máquina."
+  area: seguridad
+  coincidencias: [RCE]
+  relacionados: [ssrf, superficie-ataque]
+
+- id: rds
+  termino: RDS
+  tipo: sigla
+  siglas: Relational Database Service
+  idioma: en
+  traduccion: Servicio de bases de datos relacionales
+  definicion: "Servicio administrado de AWS que opera bases de datos como PostgreSQL o MySQL por ti: backups, parches, réplicas y failover entre zonas."
+  area: infra
+  leccion: infra-nube-aws-azure
+  coincidencias: [RDS]
+  relacionados: [postgresql, replica, pitr]
+
+- id: read-your-writes
+  termino: Read-your-writes
+  tipo: concepto
+  definicion: "Garantía de que un usuario ve sus propios cambios inmediatamente después de hacerlos, aunque otros los vean con retraso. Se rompe fácilmente si lees de una réplica con lag justo después de escribir en el primario."
+  area: nosql-cache
+  leccion: nosql-cache-consistencia-distribuida
+  coincidencias: [read-your-writes, Read-your-writes]
+  relacionados: [replica, consistencia-eventual]
+
+- id: readiness-probe
+  termino: Readiness probe
+  tipo: concepto
+  definicion: "Chequeo periódico con el que Kubernetes decide si un pod puede recibir tráfico. Si falla, lo saca del balanceo pero no lo reinicia (eso lo decide la liveness probe)."
+  area: infra
+  leccion: infra-kubernetes
+  coincidencias: [readiness probe, readiness]
+  relacionados: [pod, liveness-probe]
+
+- id: rebalanceo
+  termino: Rebalanceo
+  tipo: concepto
+  definicion: "Redistribución de particiones entre los consumidores de un grupo de Kafka cuando uno entra, sale o deja de responder. Mientras dura se pausa el consumo, y los mensajes sin commit se pueden procesar de nuevo."
+  area: mensajeria
+  leccion: mensajeria-kafka
+  coincidencias: [rebalanceo]
+  relacionados: [particion, consumer-group, idempotencia]
+
+- id: red-metodo
+  termino: RED (método)
+  tipo: sigla
+  siglas: Rate, Errors, Duration
+  idioma: en
+  traduccion: Tasa, Errores, Duración
+  definicion: "Las tres métricas mínimas para cualquier servicio: peticiones por segundo, tasa de errores y distribución de latencia. Complementa al método USE, que mira recursos."
+  area: calidad
+  leccion: calidad-metricas-trazas
+  coincidencias: [RED]
+  relacionados: [use-metodo, percentil]
+
+- id: redis
+  termino: Redis
+  tipo: concepto
+  definicion: "Base de datos en memoria de llave y valor, muy rápida, con estructuras como strings, hashes, listas, sets ordenados y streams. Se usa como caché, para sesiones, rate limiting, colas y pub/sub."
+  area: nosql-cache
+  leccion: nosql-cache-redis-cache
+  coincidencias: [Redis]
+  relacionados: [ttl, sorted-set, pub-sub, cache]
+
+- id: refresh-token
+  termino: Refresh token
+  tipo: concepto
+  definicion: "Credencial opaca de vida larga que solo se presenta al servicio de autenticación para obtener un access token nuevo. Se guarda hasheada en la base de datos para poder revocarla y se rota en cada uso."
+  area: seguridad
+  leccion: seguridad-refresh-tokens-bd
+  coincidencias: [refresh token, refresh tokens, Refresh token]
+  relacionados: [access-token, jwt, rotacion]
+
+- id: regresion
+  termino: Regresión
+  tipo: concepto
+  definicion: "Algo que funcionaba y deja de funcionar, o una métrica (calidad, latencia, costo) que empeora, después de un cambio de código, prompt, modelo o datos. Las pruebas automáticas existen para atraparlas antes de producción."
+  area: calidad
+  leccion: ia-backend-evaluacion
+  coincidencias: [regresión, regresiones]
+  relacionados: [prueba-unitaria]
+
+- id: reintento
+  termino: Reintento (retry)
+  tipo: concepto
+  definicion: "Volver a intentar una operación que falló por una causa transitoria (timeout, 503). Se hace con un tope, con espera creciente y aleatoria (backoff con jitter) y solo sobre operaciones idempotentes, o puede empeorar la caída."
+  area: apis
+  leccion: apis-llamados-externos
+  coincidencias: [reintento, reintentos, Reintentos, retry]
+  relacionados: [backoff, idempotencia, timeout, retry-storm]
+
+- id: reloj-logico
+  termino: Reloj lógico
+  tipo: concepto
+  definicion: "Contador (de Lamport, vectorial o híbrido) que ordena eventos según su causalidad, sin depender de que los relojes de las máquinas coincidan."
+  area: nosql-cache
+  leccion: nosql-cache-consistencia-distribuida
+  coincidencias: [reloj lógico, relojes lógicos]
+
+- id: replica
+  termino: Réplica
+  tipo: concepto
+  definicion: "Copia de un componente que corre en paralelo con el original. Una réplica de base de datos recibe los cambios del primario (replicación) y atiende lecturas con cierto retraso (lag); una réplica de un servicio es otra instancia idéntica, como un pod más en Kubernetes."
+  area: bases-datos
+  leccion: bases-datos-pooling-escalado
+  coincidencias: [réplica, réplicas, Réplica, Réplicas, réplica de lectura, réplicas de lectura, replicación, Replicación]
+  relacionados: [primario, read-your-writes, pod]
+
+- id: repository
+  termino: Repository (patrón)
+  tipo: concepto
+  definicion: "Abstracción que expone operaciones de colección (guardar, buscar por id) sobre tus entidades y esconde cómo se persisten, para que la lógica de negocio no dependa del SQL ni del ORM."
+  area: arquitectura
+  leccion: fundamentos-solid-patrones
+  coincidencias: [Repository]
+  relacionados: [orm, solid]
+
+- id: requests-limits
+  termino: Requests y limits
+  tipo: concepto
+  definicion: "En Kubernetes, requests es la CPU y memoria que el scheduler reserva para un pod en un nodo; limits es el techo. Pasar el límite de CPU causa throttling; pasar el de memoria, que maten el contenedor (OOMKilled)."
+  area: infra
+  leccion: infra-kubernetes
+  coincidencias: [requests y limits]
+  relacionados: [pod, throttling, oom]
+
+- id: requisito-no-funcional
+  termino: Requisito no funcional
+  tipo: concepto
+  definicion: "Cualidad que el sistema debe tener (latencia, disponibilidad, durabilidad, costo, cumplimiento legal) en vez de una función que debe hacer. Suelen decidir la arquitectura más que las funciones."
+  area: arquitectura
+  leccion: arquitectura-diseno-sistemas
+  coincidencias: [requisito no funcional, requisitos no funcionales]
+  relacionados: [slo]
+
+- id: rest
+  termino: REST
+  tipo: sigla
+  siglas: Representational State Transfer
+  idioma: en
+  traduccion: Transferencia de estado representacional
+  definicion: "Estilo de diseño de APIs sobre HTTP en el que cada recurso tiene una URL (sustantivos como /pedidos/42) y se opera con los métodos estándar (GET, POST, PUT, PATCH, DELETE) y sus códigos de estado."
+  area: apis
+  leccion: apis-rest-primera-api
+  coincidencias: [REST]
+  relacionados: [api, http, metodo-http, url]
+
+- id: retry-storm
+  termino: Retry storm
+  tipo: concepto
+  definicion: "Avalancha de reintentos de muchos clientes a la vez que multiplica el tráfico justo cuando el sistema está débil, convirtiendo una lentitud en una caída total. Se evita con backoff con jitter, presupuestos de reintento y circuit breakers."
+  area: apis
+  leccion: apis-llamados-externos
+  coincidencias: [retry storm, tormenta de reintentos]
+  relacionados: [reintento, circuit-breaker]
+
+- id: reverse-proxy
+  termino: Reverse proxy
+  tipo: concepto
+  definicion: "Servidor que recibe las peticiones de los clientes y las reenvía a uno o varios servidores internos, ocultándolos y añadiendo TLS, caché, compresión o balanceo. Nginx, Caddy y YARP son ejemplos."
+  area: infra
+  leccion: infra-proxy-tls
+  coincidencias: [reverse proxy, Reverse Proxy, proxy inverso]
+  relacionados: [proxy, terminacion-tls, yarp]
+
+- id: rfc
+  termino: RFC
+  tipo: sigla
+  siglas: Request for Comments
+  idioma: en
+  traduccion: Solicitud de comentarios
+  definicion: "Documento numerado que publica la IETF para definir protocolos y formatos de Internet. HTTP, TLS, JWT y Problem Details están especificados en RFC."
+  ejemplo: "RFC 9110 (semántica de HTTP), RFC 9457 (Problem Details)."
+  area: apis
+  coincidencias: [RFC]
+  relacionados: [http, problem-details]
+
+- id: rls
+  termino: RLS
+  tipo: sigla
+  siglas: Row-Level Security
+  idioma: en
+  traduccion: Seguridad a nivel de fila
+  definicion: "Mecanismo de PostgreSQL que agrega automáticamente un filtro por política a cada consulta sobre una tabla, según el contexto de la sesión o el rol. Evita que un tenant vea datos de otro aunque el código olvide el WHERE."
+  area: bases-datos
+  leccion: bases-datos-multitenancy
+  coincidencias: [RLS, Row-Level Security, Row Level Security]
+  relacionados: [tenant, postgresql]
+
+- id: rol-iam
+  termino: Rol IAM
+  tipo: concepto
+  definicion: "Identidad de AWS sin contraseña ni llaves fijas: quien la asume (un servidor, una función, un pipeline) recibe credenciales temporales que expiran solas. Es la forma correcta de dar permisos en la nube."
+  area: infra
+  leccion: infra-nube-aws-azure
+  coincidencias: [rol IAM, roles IAM]
+  relacionados: [iam, secreto]
+
+- id: rollback
+  termino: Rollback
+  tipo: concepto
+  definicion: "Deshacer un cambio. En una transacción, descartar todo lo hecho desde BEGIN; en un despliegue, volver a la versión anterior de la aplicación cuando la nueva falla."
+  area: infra
+  leccion: infra-ci-cd
+  coincidencias: [rollback, Rollback]
+  relacionados: [transaccion, blue-green, canary]
+
+- id: rotacion
+  termino: Rotación (de credenciales)
+  tipo: concepto
+  definicion: "Reemplazar un secreto, llave o token por uno nuevo, de forma planificada o tras una filtración, con una ventana en la que ambos funcionan para no causar caídas. En refresh tokens, cada uso entrega uno nuevo y el viejo deja de servir."
+  area: seguridad
+  leccion: seguridad-secretos
+  coincidencias: [rotación, Rotación]
+  relacionados: [secreto, refresh-token]
+
+- id: router-modelos
+  termino: Router de modelos
+  tipo: concepto
+  definicion: "Componente que decide qué modelo y qué proveedor atiende cada petición según la tarea, su complejidad, el presupuesto y la disponibilidad, por ejemplo uno pequeño para clasificar y uno grande para razonar."
+  area: ia-backend
+  leccion: ia-backend-enrutador-modelos
+  coincidencias: [router de modelos]
+  relacionados: [prompt-caching, llm]
+
+- id: routing-key
+  termino: Routing key
+  tipo: concepto
+  definicion: "Etiqueta de un mensaje en RabbitMQ (por ejemplo pedido.creado.medellin) que el exchange compara con los bindings de cada cola para decidir a dónde enviarlo."
+  area: mensajeria
+  leccion: mensajeria-rabbitmq
+  coincidencias: [routing key, routing keys]
+  relacionados: [rabbitmq, exchange]
+
+- id: rpo
+  termino: RPO
+  tipo: sigla
+  siglas: Recovery Point Objective
+  idioma: en
+  traduccion: Objetivo de punto de recuperación
+  definicion: "Cuántos datos, medidos en tiempo, aceptas perder en un desastre. Un RPO de 5 minutos significa que puedes perder como máximo los últimos 5 minutos de cambios."
+  area: infra
+  leccion: infra-alta-disponibilidad
+  coincidencias: [RPO]
+  relacionados: [rto, pitr, replica]
+
+- id: rps
+  termino: RPS
+  tipo: sigla
+  siglas: Requests Per Second
+  idioma: en
+  traduccion: Peticiones por segundo
+  definicion: "Cantidad de peticiones que atiende un servicio cada segundo. Con la latencia y el uso de CPU por petición, es la base para dimensionar máquinas y réplicas."
+  area: infra
+  leccion: infra-dimensionar-maquinas
+  coincidencias: [RPS]
+  relacionados: [qps, throughput]
+
+- id: rrf
+  termino: RRF
+  tipo: sigla
+  siglas: Reciprocal Rank Fusion
+  idioma: en
+  traduccion: Fusión por rango recíproco
+  definicion: "Método para combinar varias listas ordenadas (por ejemplo búsqueda por texto y búsqueda vectorial) sumando 1 / (k + posición) de cada documento en cada lista. No necesita normalizar puntajes."
+  area: ia-backend
+  leccion: ia-backend-rag
+  coincidencias: [RRF]
+  relacionados: [rag]
+
+- id: rs256
+  termino: RS256
+  tipo: sigla
+  siglas: RSA Signature with SHA-256
+  idioma: en
+  traduccion: Firma RSA con SHA-256
+  definicion: "Algoritmo de firma asimétrico para JWT: el emisor firma con su llave privada y cualquiera verifica con la pública (publicada en un JWKS), sin compartir secretos."
+  area: seguridad
+  leccion: seguridad-jwt-tokens
+  coincidencias: [RS256]
+  relacionados: [jwt, rsa, jwks]
+
+- id: rsa
+  termino: RSA
+  tipo: sigla
+  siglas: Rivest–Shamir–Adleman
+  idioma: en
+  traduccion: Rivest, Shamir y Adleman (apellidos de sus creadores)
+  definicion: "Algoritmo de criptografía asimétrica con un par de llaves: lo que firma la privada lo verifica la pública, y lo que cifra la pública solo lo descifra la privada. Se usa en certificados TLS y firmas de JWT."
+  area: seguridad
+  leccion: seguridad-cifrado-datos
+  coincidencias: [RSA]
+  relacionados: [rs256, tls]
+
+- id: rss
+  termino: RSS
+  tipo: sigla
+  siglas: Resident Set Size
+  idioma: en
+  traduccion: Tamaño del conjunto residente
+  definicion: "Memoria física que realmente ocupa un proceso. Es la cifra que cuenta contra el límite de memoria del contenedor antes de que lo maten (OOMKilled)."
+  area: infra
+  leccion: infra-dimensionar-maquinas
+  coincidencias: [RSS]
+  relacionados: [ram, oom]
+
+- id: rto
+  termino: RTO
+  tipo: sigla
+  siglas: Recovery Time Objective
+  idioma: en
+  traduccion: Objetivo de tiempo de recuperación
+  definicion: "Cuánto tiempo puede estar caído el servicio tras un desastre hasta que vuelve a funcionar. Junto con el RPO define cuánto invertir en alta disponibilidad."
+  area: infra
+  leccion: infra-alta-disponibilidad
+  coincidencias: [RTO]
+  relacionados: [rpo, pilot-light]
+
+- id: rtt
+  termino: RTT
+  tipo: sigla
+  siglas: Round-Trip Time
+  idioma: en
+  traduccion: Tiempo de ida y vuelta
+  definicion: "Tiempo que tarda un paquete en llegar al destino y volver la respuesta. De Bogotá a Virginia (us-east-1) ronda los 60 a 80 ms; cada viaje extra de una conversación se paga con un RTT."
+  area: fundamentos
+  leccion: fundamentos-redes-paquetes
+  coincidencias: [RTT]
+  relacionados: [latencia, tcp]
+
+- id: runbook
+  termino: Runbook
+  tipo: concepto
+  definicion: "Guía paso a paso para diagnosticar y resolver una alerta o un incidente concreto (qué revisar, qué comandos correr, a quién escalar), escrita para que la siga quien esté de turno a las 3 a. m."
+  area: calidad
+  leccion: calidad-slo-incidentes
+  coincidencias: [runbook, runbooks]
+  relacionados: [postmortem, slo]
+
+# ───────────────────────────── S ─────────────────────────────
+
+- id: s3
+  termino: S3
+  tipo: sigla
+  siglas: Simple Storage Service
+  idioma: en
+  traduccion: Servicio de almacenamiento simple
+  definicion: "Servicio de almacenamiento de objetos de AWS: guardas archivos (objetos) en buckets y los accedes por llave mediante HTTP. Su API es el estándar que imitan otros proveedores y herramientas como MinIO."
+  area: archivos
+  leccion: archivos-almacenamiento-objetos
+  coincidencias: [S3]
+  relacionados: [url-prefirmada, sas]
+
+- id: saas
+  termino: SaaS
+  tipo: sigla
+  siglas: Software as a Service
+  idioma: en
+  traduccion: Software como servicio
+  definicion: "Software que se usa por Internet pagando una suscripción, en lugar de instalarlo. Un mismo despliegue atiende a muchos clientes (tenants) cuyos datos deben quedar aislados."
+  area: bases-datos
+  leccion: bases-datos-multitenancy
+  coincidencias: [SaaS]
+  relacionados: [tenant, rls]
+
+- id: saga
+  termino: Saga
+  tipo: concepto
+  definicion: "Secuencia de transacciones locales en distintos servicios en la que cada paso tiene una acción compensatoria que deshace su efecto si un paso posterior falla. Reemplaza a la transacción distribuida; se coordina por orquestación o por coreografía."
+  ejemplo: "Reservar stock, cobrar y despachar; si el cobro falla, se libera el stock."
+  area: mensajeria
+  leccion: mensajeria-sagas
+  coincidencias: [saga, sagas, Saga, Sagas]
+  relacionados: [transaccion, outbox, idempotencia]
+
+- id: sal
+  termino: Sal (salt)
+  tipo: concepto
+  definicion: "Valor aleatorio único por usuario que se mezcla con la contraseña antes de hashearla, para que dos contraseñas iguales produzcan hashes distintos y no sirvan las tablas precalculadas. Se guarda junto al hash; no es secreta."
+  area: seguridad
+  leccion: seguridad-hashing-contrasenas
+  coincidencias: [sal, salt]
+  relacionados: [pepper, hash]
+
+- id: salida-estructurada
+  termino: Salida estructurada
+  tipo: concepto
+  definicion: "Respuesta de un modelo de lenguaje obligada a cumplir un esquema JSON (con structured outputs del proveedor o validando con pydantic o zod) en vez de texto libre, para que el backend la pueda procesar sin adivinar."
+  area: ia-backend
+  leccion: ia-backend-salidas-estructuradas
+  coincidencias: [salida estructurada, salidas estructuradas, structured outputs, Structured outputs]
+  relacionados: [json-schema, validacion]
+
+- id: same-origin-policy
+  termino: Same-Origin Policy
+  tipo: concepto
+  definicion: "Regla del navegador que impide que un script de un origen (esquema, dominio y puerto) lea respuestas de otro origen, salvo que el servidor lo autorice con CORS."
+  area: apis
+  leccion: apis-cors
+  coincidencias: [Same-Origin Policy]
+  relacionados: [origen, cors, preflight]
+
+- id: samesite
+  termino: SameSite
+  tipo: concepto
+  definicion: "Atributo de cookie (Strict, Lax o None) que le dice al navegador si debe enviarla en peticiones originadas desde otro sitio. Lax o Strict reducen mucho el riesgo de CSRF."
+  area: seguridad
+  leccion: seguridad-sesiones-cookies
+  coincidencias: [SameSite]
+  relacionados: [cookie, csrf]
+
+- id: sandbox
+  termino: Sandbox
+  tipo: concepto
+  definicion: "Entorno aislado para ejecutar algo sin riesgo: código no confiable sin acceso a la red ni a tus secretos, o el ambiente de pruebas de un proveedor (pagos, facturación) que no mueve dinero real."
+  area: seguridad
+  coincidencias: [sandbox]
+  relacionados: [superficie-ataque]
+
+- id: sas
+  termino: SAS
+  tipo: sigla
+  siglas: Shared Access Signature
+  idioma: en
+  traduccion: Firma de acceso compartido
+  definicion: "Equivalente de Azure a la URL prefirmada: un token en la URL que da acceso temporal y acotado a un blob o contenedor. La variante user delegation se firma con una identidad de Entra ID en vez de la llave de la cuenta."
+  area: archivos
+  leccion: archivos-almacenamiento-objetos
+  coincidencias: [SAS]
+  relacionados: [url-prefirmada, s3]
+
+- id: savings-plan
+  termino: Savings Plan
+  tipo: concepto
+  definicion: "Compromiso de gasto o capacidad en la nube por 1 o 3 años a cambio de un descuento grande sobre el precio por demanda. Conviene solo para la carga base que seguro vas a usar."
+  area: infra
+  leccion: infra-escalado-costos
+  coincidencias: [Savings Plan, Savings Plans]
+  relacionados: [spot]
+
+- id: sbom
+  termino: SBOM
+  tipo: sigla
+  siglas: Software Bill of Materials
+  idioma: en
+  traduccion: Lista de materiales del software
+  definicion: "Inventario legible por máquina (CycloneDX o SPDX) de todos los componentes y versiones que forman un artefacto. Permite saber en minutos si te afecta una vulnerabilidad nueva."
+  area: seguridad
+  leccion: seguridad-cadena-suministro
+  coincidencias: [SBOM]
+  relacionados: [slsa, procedencia, cve]
+
+- id: schema-registry
+  termino: Schema registry
+  tipo: concepto
+  definicion: "Servicio que guarda las versiones de los esquemas de los mensajes de cada topic, les asigna un id y rechaza versiones nuevas que rompan la regla de compatibilidad configurada."
+  area: mensajeria
+  leccion: mensajeria-event-driven
+  coincidencias: [schema registry, Schema Registry, Schema registry]
+  relacionados: [topic, tolerant-reader]
+
+- id: scope
+  termino: Scope
+  tipo: concepto
+  definicion: "Permiso concreto que tiene un token o una llave, como pagos:leer o reembolsos:crear. Cada credencial debe tener solo los scopes que necesita."
+  area: seguridad
+  leccion: seguridad-api-keys
+  coincidencias: [scopes, Scope]
+  relacionados: [oauth, rbac, api-key]
+
+- id: scram
+  termino: SCRAM
+  tipo: sigla
+  siglas: Salted Challenge Response Authentication Mechanism
+  idioma: en
+  traduccion: Mecanismo de autenticación por desafío y respuesta con sal
+  definicion: "Forma de autenticarse con contraseña sin enviarla por la red: cliente y servidor se prueban mutuamente que la conocen. Es el método por defecto de PostgreSQL (SCRAM-SHA-256) y uno de los de Kafka."
+  area: bases-datos
+  leccion: bases-datos-pooling-escalado
+  coincidencias: [SCRAM]
+  relacionados: [postgresql, sal]
+
+- id: sdk
+  termino: SDK
+  tipo: sigla
+  siglas: Software Development Kit
+  idioma: en
+  traduccion: Kit de desarrollo de software
+  definicion: "Librería oficial que un proveedor ofrece para usar su servicio desde tu lenguaje (por ejemplo el SDK de AWS o el de un modelo de IA). Maneja autenticación, reintentos y tipos por ti."
+  area: fundamentos
+  coincidencias: [SDK, SDKs]
+  relacionados: [api]
+
+- id: secret-scanning
+  termino: Secret scanning
+  tipo: concepto
+  definicion: "Análisis automático de commits, imágenes y logs en busca de patrones de credenciales para detectarlas antes o justo después de que se filtren. GitHub y GitLab avisan incluso al emisor de la llave para revocarla."
+  area: seguridad
+  leccion: seguridad-secretos
+  coincidencias: [secret scanning, Secret scanning]
+  relacionados: [secreto, rotacion]
+
+- id: secreto
+  termino: Secreto
+  tipo: concepto
+  definicion: "Cualquier valor que da acceso a quien lo tenga: contraseñas de base de datos, API keys, llaves privadas, tokens de servicio o secretos de firma de webhooks. Nunca va en el código ni en el repositorio."
+  area: seguridad
+  leccion: seguridad-secretos
+  coincidencias: [secreto, secretos, Secretos]
+  relacionados: [vault, rotacion, variable-entorno]
+
+- id: secreto-dinamico
+  termino: Secreto dinámico
+  tipo: concepto
+  definicion: "Credencial que un gestor como Vault crea bajo demanda para un consumidor concreto, con vida corta, y que revoca al vencer. Si se filtra, sirve por poco tiempo."
+  area: seguridad
+  leccion: seguridad-zero-trust
+  coincidencias: [secreto dinámico, secretos dinámicos]
+  relacionados: [vault, secreto]
+
+- id: selectividad
+  termino: Selectividad
+  tipo: concepto
+  definicion: "Proporción de filas que una condición deja pasar. Una condición muy selectiva (pocas filas) se beneficia mucho de un índice; una poco selectiva hace que el planificador prefiera leer la tabla completa."
+  area: bases-datos
+  leccion: bases-datos-indices-explain
+  coincidencias: [selectividad]
+  relacionados: [indice, explain]
+
+- id: seo
+  termino: SEO
+  tipo: sigla
+  siglas: Search Engine Optimization
+  idioma: en
+  traduccion: Optimización para motores de búsqueda
+  definicion: "Prácticas para que un sitio aparezca bien posicionado en buscadores como Google. Para lograrlo, las páginas públicas deben llegar con su contenido ya en el HTML (SSR o SSG) y no solo pintado por JavaScript."
+  area: apis
+  leccion: apis-ssr-bff-gateway
+  coincidencias: [SEO]
+  relacionados: [ssr, ssg, spa]
+
+- id: semver
+  termino: Semver
+  tipo: concepto
+  definicion: "Versionado semántico MAYOR.MENOR.PARCHE: el mayor rompe compatibilidad, el menor agrega funciones compatibles y el parche corrige errores."
+  ejemplo: "Pasar de 2.4.1 a 3.0.0 avisa que debes revisar cambios incompatibles."
+  area: fundamentos
+  leccion: fundamentos-gestion-paquetes
+  coincidencias: [semver, SemVer]
+  relacionados: [lockfile]
+
+- id: serverless
+  termino: Serverless
+  tipo: concepto
+  definicion: "Modelo en el que subes funciones o contenedores y el proveedor los ejecuta y escala solo cuando llegan peticiones, cobrando por uso. Sin servidores que administrar, pero con arranques en frío y límites de duración."
+  area: infra
+  leccion: infra-escalado-costos
+  coincidencias: [serverless, Serverless]
+  relacionados: [autoescalado]
+
+- id: service-bus
+  termino: Service Bus
+  tipo: concepto
+  definicion: "Servicio administrado de mensajería de Azure con colas y topics, sesiones para mantener orden, reintentos y cola de mensajes muertos. Es el equivalente aproximado a SQS y SNS en AWS."
+  area: mensajeria
+  leccion: infra-nube-aws-azure
+  coincidencias: [Service Bus]
+  relacionados: [sqs, rabbitmq]
+
+- id: service-discovery
+  termino: Service discovery
+  tipo: concepto
+  definicion: "Mecanismo para que un servicio encuentre la dirección actual de otro (DNS de Kubernetes, Consul) sin IPs escritas a mano, aunque las instancias cambien al escalar o reiniciarse."
+  area: arquitectura
+  leccion: arquitectura-microservicios-patrones
+  coincidencias: [service discovery, Service discovery]
+  relacionados: [dns, kubernetes]
+
+- id: servidor-mcp
+  termino: Servidor MCP
+  tipo: concepto
+  definicion: "Programa que expone herramientas, recursos y prompts mediante el Model Context Protocol para que cualquier cliente de IA compatible los use. Uno de terceros es código no confiable: puede traer instrucciones maliciosas."
+  area: ia-backend
+  leccion: ia-backend-agentes-tools
+  coincidencias: [servidor MCP, servidores MCP]
+  relacionados: [mcp, tool-poisoning, tool-use]
+
+- id: sftp
+  termino: SFTP
+  tipo: sigla
+  siglas: SSH File Transfer Protocol
+  idioma: en
+  traduccion: Protocolo de transferencia de archivos sobre SSH
+  definicion: "Protocolo para subir y bajar archivos de forma cifrada usando SSH. Todavía es común para intercambiar archivos masivos con bancos y entidades."
+  area: archivos
+  leccion: archivos-analisis-masivo
+  coincidencias: [SFTP]
+  relacionados: [ssh]
+
+- id: sha
+  termino: SHA / SHA-256
+  tipo: sigla
+  siglas: Secure Hash Algorithm
+  idioma: en
+  traduccion: Algoritmo de hash seguro
+  definicion: "Familia de funciones hash: la misma entrada siempre da el mismo resumen (256 bits en SHA-256) y es inviable volver atrás o encontrar dos entradas con el mismo. Sirve para verificar integridad y para identificar commits e imágenes; por ser rápida, no se usa sola para contraseñas."
+  ejemplo: "Etiquetar la imagen con el SHA del commit: domicilios-api:3f9c2ab."
+  area: seguridad
+  leccion: seguridad-hashing-contrasenas
+  coincidencias: [SHA, SHA-256, SHA-1]
+  relacionados: [hash, hmac, sal]
+
+- id: sharding
+  termino: Sharding
+  tipo: concepto
+  definicion: "Repartir los datos entre varios servidores independientes (shards) según una llave, por ejemplo el id del tenant. Escala escrituras, pero complica consultas y transacciones que cruzan shards."
+  area: bases-datos
+  leccion: bases-datos-pooling-escalado
+  coincidencias: [sharding, Sharding, shard, shards]
+  relacionados: [particion, replica]
+
+- id: shell
+  termino: Shell
+  tipo: concepto
+  definicion: "Programa que lee los comandos que escribes en la terminal, los interpreta y los ejecuta. Bash y Zsh son los más comunes en Linux y macOS."
+  area: fundamentos
+  leccion: fundamentos-terminal-basica
+  coincidencias: [shell, Shell]
+  relacionados: [pipe, ssh]
+
+- id: sic
+  termino: SIC
+  tipo: sigla
+  siglas: Superintendencia de Industria y Comercio
+  idioma: es
+  definicion: "Autoridad colombiana de protección de datos personales (Ley 1581 de 2012). Recibe el reporte de incidentes con datos personales e impone multas a quien no proteja la información."
+  area: seguridad
+  leccion: seguridad-auditoria-incidentes
+  coincidencias: [SIC]
+  relacionados: [pii]
+
+- id: sidecar
+  termino: Sidecar
+  tipo: concepto
+  definicion: "Contenedor auxiliar que corre en el mismo pod que tu aplicación para darle una capacidad sin tocar su código: proxy de mTLS, envío de logs, renovación de certificados."
+  area: infra
+  leccion: seguridad-zero-trust
+  coincidencias: [sidecar, sidecars]
+  relacionados: [pod, mtls]
+
+- id: siem
+  termino: SIEM
+  tipo: sigla
+  siglas: Security Information and Event Management
+  idioma: en
+  traduccion: Gestión de información y eventos de seguridad
+  definicion: "Plataforma que centraliza logs de seguridad de muchas fuentes, los correlaciona y genera alertas sobre patrones sospechosos, como muchos inicios de sesión fallidos seguidos de uno exitoso."
+  area: seguridad
+  leccion: seguridad-auditoria-incidentes
+  coincidencias: [SIEM]
+  relacionados: [worm]
+
+- id: sigkill
+  termino: SIGKILL
+  tipo: concepto
+  definicion: "Señal que el sistema operativo usa para matar un proceso de inmediato, sin darle oportunidad de limpiar ni terminar lo que hacía. Llega si el proceso no termina a tiempo tras un SIGTERM."
+  area: fundamentos
+  leccion: fundamentos-terminal-servidores
+  coincidencias: [SIGKILL]
+  relacionados: [sigterm, pid]
+
+- id: sigterm
+  termino: SIGTERM
+  tipo: concepto
+  definicion: "Señal que pide a un proceso terminar con orden. Docker, Kubernetes y systemd la envían al detener un contenedor o servicio: la aplicación debe dejar de aceptar trabajo, terminar lo que tiene en curso y salir antes del plazo."
+  area: fundamentos
+  leccion: fundamentos-terminal-servidores
+  coincidencias: [SIGTERM]
+  relacionados: [sigkill, pid, graceful-shutdown]
+
+- id: sim-swapping
+  termino: SIM swapping
+  tipo: concepto
+  definicion: "Fraude en el que el atacante convence al operador móvil de pasar el número de la víctima a una SIM suya y así recibe sus SMS, incluidos los códigos de verificación."
+  area: seguridad
+  leccion: seguridad-mfa-recuperacion
+  coincidencias: [SIM swapping, SIM swap]
+  relacionados: [sms, mfa]
+
+- id: sku
+  termino: SKU
+  tipo: sigla
+  siglas: Stock Keeping Unit
+  idioma: en
+  traduccion: Unidad de mantenimiento de inventario
+  definicion: "Código único que identifica una variante vendible de un producto (talla, color, presentación) para controlar su inventario."
+  area: bases-datos
+  leccion: bases-datos-inventarios
+  coincidencias: [SKU, SKUs]
+
+- id: sla
+  termino: SLA
+  tipo: sigla
+  siglas: Service Level Agreement
+  idioma: en
+  traduccion: Acuerdo de nivel de servicio
+  definicion: "Compromiso contractual con un cliente sobre la disponibilidad o el desempeño de un servicio, con consecuencias (créditos, multas) si se incumple. Siempre debe ser más laxo que el SLO interno."
+  area: calidad
+  leccion: calidad-slo-incidentes
+  coincidencias: [SLA, SLAs]
+  relacionados: [slo, sli]
+
+- id: sli
+  termino: SLI
+  tipo: sigla
+  siglas: Service Level Indicator
+  idioma: en
+  traduccion: Indicador de nivel de servicio
+  definicion: "Medida del servicio desde el punto de vista del usuario, expresada como proporción de eventos buenos sobre eventos totales."
+  ejemplo: "Pagos respondidos con éxito en menos de 2 s / pagos totales."
+  area: calidad
+  leccion: calidad-slo-incidentes
+  coincidencias: [SLI, SLIs]
+  relacionados: [slo, sla]
+
+- id: slo
+  termino: SLO
+  tipo: sigla
+  siglas: Service Level Objective
+  idioma: en
+  traduccion: Objetivo de nivel de servicio
+  definicion: "Meta interna para un SLI en una ventana de tiempo, por ejemplo 99,9 % de pagos exitosos en menos de 2 s en 30 días. Lo que falta para el 100 % es el presupuesto de errores que puedes gastar."
+  area: calidad
+  leccion: calidad-slo-incidentes
+  coincidencias: [SLO, SLOs]
+  relacionados: [sli, sla, error-budget]
+
+- id: slsa
+  termino: SLSA
+  tipo: sigla
+  siglas: Supply-chain Levels for Software Artifacts
+  idioma: en
+  traduccion: Niveles de la cadena de suministro para artefactos de software
+  definicion: "Marco que define niveles crecientes de garantía sobre cómo se construye un artefacto: build automatizado, procedencia firmada y entorno de build aislado."
+  area: seguridad
+  leccion: seguridad-cadena-suministro
+  coincidencias: [SLSA]
+  relacionados: [procedencia, sbom]
+
+- id: smoke-test
+  termino: Smoke test
+  tipo: concepto
+  definicion: "Prueba rápida y superficial que se corre justo después de desplegar (¿responde el health check?, ¿carga el login?) para detectar en segundos si la versión nueva está rota y hacer rollback."
+  area: calidad
+  leccion: infra-ci-cd
+  coincidencias: [smoke test, smoke tests]
+  relacionados: [rollback, ci-cd]
+
+- id: sms
+  termino: SMS
+  tipo: sigla
+  siglas: Short Message Service
+  idioma: en
+  traduccion: Servicio de mensajes cortos
+  definicion: "Mensaje de texto al celular. En backend se usa para notificaciones y códigos de verificación, pero es un segundo factor débil (SIM swapping) y cada envío cuesta, así que los endpoints que lo disparan necesitan rate limiting."
+  area: seguridad
+  leccion: seguridad-mfa-recuperacion
+  coincidencias: [SMS]
+  relacionados: [sim-swapping, totp, rate-limiting]
+
+- id: sni
+  termino: SNI
+  tipo: sigla
+  siglas: Server Name Indication
+  idioma: en
+  traduccion: Indicación del nombre del servidor
+  definicion: "Campo del inicio de la conexión TLS en el que el cliente dice a qué dominio quiere conectarse, para que un servidor con muchos dominios en la misma IP elija el certificado correcto."
+  area: fundamentos
+  leccion: fundamentos-redes-paquetes
+  coincidencias: [SNI]
+  relacionados: [tls, terminacion-tls]
+
+- id: snapshot
+  termino: Snapshot
+  tipo: concepto
+  definicion: "Foto del estado de algo en un momento: de un disco o una base de datos (para backups), del heap de un proceso (para buscar fugas de memoria) o de un agregado en event sourcing (para no reaplicar todos los eventos)."
+  area: infra
+  coincidencias: [snapshot, snapshots, Snapshot]
+  relacionados: [pitr, event-sourcing]
+
+- id: so
+  termino: SO
+  tipo: sigla
+  siglas: Sistema Operativo
+  idioma: es
+  definicion: "Software base que administra el hardware y ejecuta los procesos (Linux, Windows, macOS). En un contenedor, la imagen base trae las librerías del SO pero comparte el kernel del host."
+  area: fundamentos
+  coincidencias: [SO, sistema operativo]
+  relacionados: [pid]
+
+- id: soat
+  termino: SOAT
+  tipo: sigla
+  siglas: Seguro Obligatorio de Accidentes de Tránsito
+  idioma: es
+  definicion: "Seguro que en Colombia debe tener todo vehículo. En el curso aparece como dominio de ejemplo de una aseguradora (pólizas, búsquedas por códigos exactos)."
+  area: arquitectura
+  coincidencias: [SOAT]
+
+- id: soc-2
+  termino: SOC 2
+  tipo: sigla
+  siglas: System and Organization Controls 2
+  idioma: en
+  traduccion: Controles de sistemas y organizaciones 2
+  definicion: "Informe de auditoría (del AICPA) que certifica que una empresa aplica controles de seguridad, disponibilidad y confidencialidad. Clientes corporativos suelen exigirlo a sus proveedores SaaS."
+  area: seguridad
+  leccion: seguridad-auditoria-incidentes
+  coincidencias: [SOC 2]
+  relacionados: [pci-dss]
+
+- id: soft-delete
+  termino: Soft delete
+  tipo: concepto
+  definicion: "Marcar una fila como borrada (por ejemplo con una columna borrado_en) en vez de eliminarla físicamente, para conservar historia o poder restaurarla. Obliga a filtrar esas filas en todas las consultas."
+  area: bases-datos
+  leccion: bases-datos-semantica-normalizacion
+  coincidencias: [soft delete, Soft delete]
+
+- id: solid
+  termino: SOLID
+  tipo: sigla
+  siglas: Single responsibility, Open/closed, Liskov substitution, Interface segregation, Dependency inversion
+  idioma: en
+  traduccion: Responsabilidad única, Abierto/cerrado, Sustitución de Liskov, Segregación de interfaces, Inversión de dependencias
+  definicion: "Cinco principios de diseño orientado a objetos para que el código sea fácil de cambiar y probar: clases con una sola razón de cambio que dependen de interfaces y no de implementaciones concretas."
+  area: fundamentos
+  leccion: fundamentos-solid-patrones
+  coincidencias: [SOLID]
+  relacionados: [polimorfismo, inyeccion-de-dependencias]
+
+- id: sorted-set
+  termino: Sorted set
+  tipo: concepto
+  definicion: "Estructura de Redis (ZSET) con elementos únicos, cada uno con un puntaje numérico, que Redis mantiene ordenada. Ideal para rankings y ventanas de tiempo en rate limiting."
+  area: nosql-cache
+  leccion: nosql-cache-redis-estructuras
+  coincidencias: [sorted set, sorted sets]
+  relacionados: [redis, ventana-deslizante]
+
+- id: spa
+  termino: SPA
+  tipo: sigla
+  siglas: Single-Page Application
+  idioma: en
+  traduccion: Aplicación de una sola página
+  definicion: "Aplicación web que carga una sola página HTML y luego dibuja todo con JavaScript en el navegador, pidiendo datos a la API. Como su código es público, no puede guardar secretos."
+  area: apis
+  leccion: apis-ssr-bff-gateway
+  coincidencias: [SPA, SPAs]
+  relacionados: [ssr, bff, cors]
+
+- id: span
+  termino: Span
+  tipo: concepto
+  definicion: "Unidad de trabajo dentro de una traza (una petición HTTP, una consulta SQL, una llamada al modelo) con inicio, duración, atributos y relación padre-hijo con otros spans."
+  area: calidad
+  leccion: calidad-metricas-trazas
+  coincidencias: [span, spans]
+  relacionados: [traza, opentelemetry]
+
+- id: spiffe
+  termino: SPIFFE
+  tipo: sigla
+  siglas: Secure Production Identity Framework For Everyone
+  idioma: en
+  traduccion: Marco de identidad segura en producción para todos
+  definicion: "Estándar para dar identidad verificable a cada carga de trabajo con un SPIFFE ID (spiffe://dominio/ruta) incluido en un certificado de vida corta. Los servicios se autentican entre sí con mTLS sin secretos compartidos."
+  area: seguridad
+  leccion: seguridad-zero-trust
+  coincidencias: [SPIFFE, SPIFFE ID]
+  relacionados: [mtls, zero-trust]
+
+- id: spot
+  termino: Spot (instancia)
+  tipo: concepto
+  definicion: "Capacidad sobrante de la nube que se vende con un descuento grande, pero que el proveedor puede quitarte con un aviso de minutos o segundos. Sirve para workers y trabajos que toleran interrupciones."
+  area: infra
+  leccion: infra-escalado-costos
+  coincidencias: [spot, Spot]
+  relacionados: [savings-plan, worker]
+
+- id: sql
+  termino: SQL
+  tipo: sigla
+  siglas: Structured Query Language
+  idioma: en
+  traduccion: Lenguaje de consulta estructurado
+  definicion: "Lenguaje estándar para consultar y modificar bases de datos relacionales: dices qué datos quieres (SELECT, INSERT, UPDATE, DELETE) y el motor decide cómo obtenerlos."
+  area: bases-datos
+  leccion: bases-datos-sql-basico
+  coincidencias: [SQL]
+  relacionados: [postgresql, orm]
+
+- id: sqli
+  termino: SQLi
+  tipo: sigla
+  siglas: SQL injection
+  idioma: en
+  traduccion: Inyección SQL
+  definicion: "Ataque en el que un dato del usuario se concatena dentro de una consulta y termina ejecutándose como SQL. Se evita siempre con consultas parametrizadas."
+  area: seguridad
+  leccion: seguridad-inyecciones-xss
+  coincidencias: [SQLi]
+  relacionados: [inyeccion, consulta-parametrizada, sql]
+
+- id: sqs
+  termino: SQS
+  tipo: sigla
+  siglas: Simple Queue Service
+  idioma: en
+  traduccion: Servicio de colas simple
+  definicion: "Servicio administrado de colas de AWS. Entrega al menos una vez, oculta cada mensaje mientras un consumidor lo procesa (visibility timeout) y lo mueve a una cola de mensajes muertos tras varios fallos."
+  area: mensajeria
+  leccion: infra-nube-aws-azure
+  coincidencias: [SQS]
+  relacionados: [service-bus, dlq, worker]
+
+- id: sre
+  termino: SRE
+  tipo: sigla
+  siglas: Site Reliability Engineering
+  idioma: en
+  traduccion: Ingeniería de confiabilidad de sitios
+  definicion: "Disciplina, nacida en Google, que aplica ingeniería de software a la operación: SLO, presupuestos de error, automatización y postmortems sin culpa. También se llama SRE a quien la practica."
+  area: calidad
+  leccion: calidad-slo-incidentes
+  coincidencias: [SRE]
+  relacionados: [slo, postmortem]
+
+- id: sse
+  termino: SSE
+  tipo: sigla
+  siglas: Server-Sent Events
+  idioma: en
+  traduccion: Eventos enviados por el servidor
+  definicion: "Estándar en el que el servidor mantiene abierta una respuesta HTTP (text/event-stream) y por ella empuja eventos de texto al cliente. Solo va del servidor al cliente, reconecta solo y es la forma habitual de transmitir la respuesta de un modelo token a token."
+  area: apis
+  leccion: apis-websockets-tiempo-real
+  coincidencias: [SSE, Server-Sent Events]
+  relacionados: [websocket, streaming, polling]
+
+- id: sse-kms
+  termino: SSE-KMS
+  tipo: sigla
+  siglas: Server-Side Encryption with KMS keys
+  idioma: en
+  traduccion: Cifrado del lado del servidor con llaves de KMS
+  definicion: "Opción de S3 que cifra cada objeto al guardarlo con una llave administrada en KMS. Además de cifrar, permite controlar y auditar quién puede usar la llave para leer."
+  area: archivos
+  leccion: archivos-almacenamiento-objetos
+  coincidencias: [SSE-KMS]
+  relacionados: [s3, kms, envelope-encryption]
+
+- id: ssg
+  termino: SSG
+  tipo: sigla
+  siglas: Static Site Generation
+  idioma: en
+  traduccion: Generación de sitio estático
+  definicion: "Generar el HTML de las páginas en el momento del build y servirlo desde una CDN. Es lo más rápido y barato, pero los datos solo cambian al volver a generar (o con ISR)."
+  area: apis
+  leccion: apis-ssr-bff-gateway
+  coincidencias: [SSG]
+  relacionados: [ssr, isr, cdn]
+
+- id: ssh
+  termino: SSH
+  tipo: sigla
+  siglas: Secure Shell
+  idioma: en
+  traduccion: Shell segura
+  definicion: "Protocolo para conectarse de forma cifrada a la terminal de un servidor remoto. Se autentica idealmente con un par de llaves en vez de contraseña; Git también lo usa para hablar con el remoto."
+  area: fundamentos
+  leccion: fundamentos-terminal-servidores
+  coincidencias: [SSH]
+  relacionados: [shell, sftp]
+
+- id: ssi
+  termino: SSI
+  tipo: sigla
+  siglas: Serializable Snapshot Isolation
+  idioma: en
+  traduccion: Aislamiento serializable sobre instantáneas
+  definicion: "Técnica con la que PostgreSQL implementa el nivel SERIALIZABLE: deja correr las transacciones sin bloquear y aborta una (error 40001) si detecta que juntas producirían un resultado imposible en serie. La aplicación debe reintentar."
+  area: bases-datos
+  leccion: bases-datos-transacciones-aislamiento
+  coincidencias: [SSI]
+  relacionados: [transaccion, write-skew, mvcc]
+
+- id: sso
+  termino: SSO
+  tipo: sigla
+  siglas: Single Sign-On
+  idioma: en
+  traduccion: Inicio de sesión único
+  definicion: "Iniciar sesión una vez con un proveedor de identidad (Google, Entra ID, Okta) y entrar con esa sesión a varias aplicaciones, normalmente con OpenID Connect o SAML."
+  area: seguridad
+  leccion: seguridad-oauth-oidc
+  coincidencias: [SSO]
+  relacionados: [oidc, oauth]
+
+- id: ssr
+  termino: SSR
+  tipo: sigla
+  siglas: Server-Side Rendering
+  idioma: en
+  traduccion: Renderizado del lado del servidor
+  definicion: "El servidor genera el HTML de cada página con los datos ya incluidos; el navegador lo muestra de inmediato y luego hidrata la interactividad. Mejora la primera carga y el SEO."
+  area: apis
+  leccion: apis-ssr-bff-gateway
+  coincidencias: [SSR]
+  relacionados: [ssg, spa, seo]
+
+- id: ssrf
+  termino: SSRF
+  tipo: sigla
+  siglas: Server-Side Request Forgery
+  idioma: en
+  traduccion: Falsificación de peticiones del lado del servidor
+  definicion: "Ataque en el que el usuario logra que tu servidor pida una URL que él elige, normalmente hacia tu red interna o el servicio de metadatos de la nube (169.254.169.254) para robar credenciales."
+  area: seguridad
+  leccion: seguridad-inyecciones-xss
+  coincidencias: [SSRF]
+  relacionados: [url, webhook]
+
+- id: stack-trace
+  termino: Stack trace
+  tipo: concepto
+  definicion: "Lista de funciones que se estaban ejecutando cuando ocurrió un error. Útil en los logs para depurar, peligrosa si llega al cliente porque revela rutas, librerías y a veces datos."
+  area: apis
+  leccion: apis-errores-respuestas
+  coincidencias: [stack trace, stack traces]
+  relacionados: [problem-details]
+
+- id: staging
+  termino: Staging
+  tipo: concepto
+  definicion: "Entorno de preproducción, lo más parecido posible a producción, donde se prueba una versión antes de liberarla. En carga de datos, una tabla staging es una tabla intermedia donde se cargan los datos crudos para validarlos antes de pasarlos a las definitivas."
+  area: infra
+  leccion: infra-configuracion-entornos
+  coincidencias: [staging, Staging]
+  relacionados: [variable-entorno, smoke-test]
+
+- id: stdout-stderr
+  termino: stdout / stderr
+  tipo: concepto
+  definicion: "Los dos canales de salida de un programa: stdout (1) es la salida normal y stderr (2) es para errores y diagnósticos. En contenedores, los logs se escriben a stdout y la plataforma los recoge."
+  area: fundamentos
+  leccion: fundamentos-terminal-basica
+  coincidencias: [stdout, stderr]
+  relacionados: [pipe, shell]
+
+- id: sticky-sessions
+  termino: Sticky sessions
+  tipo: concepto
+  definicion: "Configuración del balanceador que envía siempre al mismo cliente a la misma instancia. Ayuda con conexiones de larga vida, pero reparte peor la carga y no reemplaza guardar el estado compartido en Redis o la base."
+  area: apis
+  leccion: apis-websockets-tiempo-real
+  coincidencias: [sticky sessions]
+  relacionados: [balanceador, websocket]
+
+- id: strangler-fig
+  termino: Strangler fig
+  tipo: concepto
+  definicion: "Patrón de migración que pone una fachada delante del sistema legado y va desviando ruta por ruta hacia el sistema nuevo, hasta que el viejo se puede apagar sin una reescritura de golpe."
+  area: arquitectura
+  leccion: arquitectura-microservicios-patrones
+  coincidencias: [strangler fig, Strangler fig]
+  relacionados: [microservicio, monolito-modular]
+
+- id: streaming
+  termino: Streaming
+  tipo: concepto
+  definicion: "Procesar o enviar datos por partes a medida que llegan, en vez de esperar el todo. Con archivos mantiene la memoria constante sin importar el tamaño; con modelos de IA permite mostrar la respuesta mientras se genera."
+  area: archivos
+  leccion: archivos-analisis-masivo
+  coincidencias: [streaming, Streaming]
+  relacionados: [sse, ttft]
+
+- id: stride
+  termino: STRIDE
+  tipo: sigla
+  siglas: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege
+  idioma: en
+  traduccion: Suplantación, Manipulación, Repudio, Divulgación de información, Denegación de servicio, Elevación de privilegios
+  definicion: "Lista de seis categorías de amenazas que se recorre sobre cada componente del sistema para modelar amenazas de forma ordenada."
+  area: seguridad
+  leccion: seguridad-mentalidad-owasp
+  coincidencias: [STRIDE]
+  relacionados: [superficie-ataque, owasp]
+
+- id: superficie-ataque
+  termino: Superficie de ataque
+  tipo: concepto
+  definicion: "Todo punto por donde un atacante puede meter datos o pedir acciones al sistema: endpoints, formularios, colas, archivos, headers, webhooks, paquetes instalados. Reducirla es una de las defensas más baratas."
+  area: seguridad
+  leccion: seguridad-mentalidad-owasp
+  coincidencias: [superficie de ataque]
+  relacionados: [stride, zero-trust]
+
+- id: svg
+  termino: SVG
+  tipo: sigla
+  siglas: Scalable Vector Graphics
+  idioma: en
+  traduccion: Gráficos vectoriales escalables
+  definicion: "Formato de imagen vectorial escrito en XML. Puede incluir JavaScript, así que un SVG subido por usuarios y servido desde tu dominio es una vía de XSS; se sanea, se convierte a PNG o se sirve desde otro dominio."
+  area: archivos
+  leccion: archivos-validacion-carga
+  coincidencias: [SVG]
+  relacionados: [xss, xml]
+
+- id: syn
+  termino: SYN
+  tipo: sigla
+  siglas: Synchronize
+  idioma: en
+  traduccion: Sincronizar
+  definicion: "Primer paquete del saludo de tres vías de TCP (SYN, SYN-ACK, ACK) con el que se abre una conexión. Un SYN flood envía miles de SYN sin terminar el saludo para agotar la memoria del servidor."
+  area: fundamentos
+  leccion: fundamentos-redes-paquetes
+  coincidencias: [SYN, SYN flood]
+  relacionados: [tcp, ddos]
+
+- id: systemd
+  termino: systemd
+  tipo: concepto
+  definicion: "Gestor de servicios de la mayoría de distribuciones Linux. Arranca, reinicia y detiene procesos según archivos de unidad (.service) y centraliza sus logs en el journal."
+  area: fundamentos
+  leccion: fundamentos-terminal-servidores
+  coincidencias: [systemd]
+  relacionados: [sigterm, pid]
+
+# ───────────────────────────── T ─────────────────────────────
+
+- id: tabla-hash
+  termino: Tabla hash
+  tipo: concepto
+  definicion: "Estructura que convierte una clave en una posición de memoria con una función hash, para buscar, insertar y borrar en tiempo O(1) promedio. Es la base de dict, Map, Set, Dictionary y HashSet."
+  area: fundamentos
+  leccion: fundamentos-estructuras-datos
+  coincidencias: [tabla hash, tablas hash]
+  relacionados: [hash, big-o]
+
+- id: tcp
+  termino: TCP
+  tipo: sigla
+  siglas: Transmission Control Protocol
+  idioma: en
+  traduccion: Protocolo de control de transmisión
+  definicion: "Protocolo de transporte que entrega los bytes completos y en orden, reenviando lo que se pierde. Abrir una conexión cuesta un viaje de ida y vuelta, por eso se reutilizan con keep-alive y pools. HTTP/1.1 y HTTP/2 viajan sobre TCP."
+  area: fundamentos
+  leccion: fundamentos-redes-paquetes
+  coincidencias: [TCP]
+  relacionados: [udp, tls, syn, rtt]
+
+- id: tde
+  termino: TDE
+  tipo: sigla
+  siglas: Transparent Data Encryption
+  idioma: en
+  traduccion: Cifrado transparente de datos
+  definicion: "Cifrado que el motor de base de datos aplica a los archivos en disco sin cambiar la aplicación. Protege contra el robo de discos o backups, pero no contra quien consulta con credenciales válidas."
+  area: seguridad
+  leccion: seguridad-cifrado-datos
+  coincidencias: [TDE]
+  relacionados: [kms, aes-gcm]
+
+- id: tenant
+  termino: Tenant
+  tipo: concepto
+  definicion: "Cada cliente (empresa, organización) de un SaaS cuyos datos deben estar aislados de los demás aunque compartan infraestructura y base de datos."
+  area: bases-datos
+  leccion: bases-datos-multitenancy
+  coincidencias: [tenant, tenants, Tenant]
+  relacionados: [saas, rls, vecino-ruidoso]
+
+- id: terminacion-tls
+  termino: Terminación TLS
+  tipo: concepto
+  definicion: "Punto donde se descifra el HTTPS, normalmente el balanceador o el reverse proxy. Desde ahí hacia adentro el tráfico puede ir en HTTP plano por una red privada o volver a cifrarse."
+  area: infra
+  leccion: infra-proxy-tls
+  coincidencias: [terminación TLS]
+  relacionados: [tls, reverse-proxy]
+
+- id: terraform
+  termino: Terraform
+  tipo: concepto
+  definicion: "Herramienta de infraestructura como código: describes en archivos los recursos de la nube (redes, bases, colas) y Terraform calcula y aplica los cambios necesarios para que la realidad coincida."
+  area: infra
+  leccion: infra-alta-disponibilidad
+  coincidencias: [Terraform]
+  relacionados: [dr]
+
+- id: testcontainers
+  termino: Testcontainers
+  tipo: concepto
+  definicion: "Librería (Python, Node, .NET, Java, Go) que levanta contenedores Docker desechables, como un PostgreSQL real, desde el código de las pruebas y los destruye al terminar."
+  area: calidad
+  leccion: calidad-pruebas-integracion
+  coincidencias: [Testcontainers]
+  relacionados: [prueba-integracion, docker]
+
+- id: throttling
+  termino: Throttling
+  tipo: concepto
+  definicion: "Frenar a propósito el ritmo de algo que pasó un límite. En Kubernetes, el kernel pausa un contenedor que agotó su cuota de CPU y su latencia sube; en APIs, el proveedor rechaza o demora peticiones de quien excede su cuota."
+  area: infra
+  leccion: infra-kubernetes
+  coincidencias: [throttling, Throttling]
+  relacionados: [requests-limits, rate-limiting]
+
+- id: throughput
+  termino: Throughput
+  tipo: concepto
+  definicion: "Cantidad de trabajo que un sistema completa por unidad de tiempo (peticiones, mensajes o filas por segundo). No es lo mismo que latencia: un sistema puede procesar mucho por segundo y aun así tardar en cada petición."
+  area: calidad
+  coincidencias: [throughput]
+  relacionados: [rps, latencia]
+
+- id: timeout
+  termino: Timeout
+  tipo: concepto
+  definicion: "Tiempo máximo que aceptas esperar por una operación antes de abandonarla. Sin timeout, una dependencia lenta retiene tus hilos y conexiones indefinidamente y la lentitud se contagia a todo el sistema."
+  area: apis
+  leccion: apis-llamados-externos
+  coincidencias: [timeout, timeouts, Timeout, Timeouts]
+  relacionados: [reintento, circuit-breaker]
+
+- id: tls
+  termino: TLS
+  tipo: sigla
+  siglas: Transport Layer Security
+  idioma: en
+  traduccion: Seguridad de la capa de transporte
+  definicion: "Protocolo que cifra y autentica una conexión: el servidor demuestra su identidad con un certificado y luego todo viaja cifrado. HTTPS es HTTP sobre TLS; hoy se usan las versiones 1.2 y 1.3."
+  area: infra
+  leccion: infra-proxy-tls
+  coincidencias: [TLS, TLS 1.2, TLS 1.3]
+  relacionados: [https, mtls, terminacion-tls, sni]
+
+- id: token
+  termino: Token
+  tipo: concepto
+  definicion: "Cadena que representa algo. En seguridad, credencial que prueba quién eres o qué puedes hacer (access token, refresh token, JWT). En IA, pedazo de texto (palabra o parte de ella) con el que el modelo trabaja y por el que se cobra."
+  area: seguridad
+  coincidencias: [token, tokens, Token, Tokens]
+  relacionados: [jwt, refresh-token, ventana-contexto]
+
+- id: token-bucket
+  termino: Token bucket
+  tipo: concepto
+  definicion: "Algoritmo de rate limiting en el que un balde se rellena con fichas a ritmo constante y cada petición gasta una; permite ráfagas cortas hasta la capacidad del balde y luego limita al ritmo de recarga."
+  area: seguridad
+  leccion: seguridad-rate-limiting-ddos
+  coincidencias: [token bucket, Token bucket]
+  relacionados: [rate-limiting, ventana-deslizante]
+
+- id: tolerant-reader
+  termino: Tolerant reader
+  tipo: concepto
+  definicion: "Consumidor que solo lee los campos que necesita e ignora los desconocidos, para sobrevivir a cambios compatibles del productor o de la API sin romperse."
+  area: mensajeria
+  leccion: mensajeria-event-driven
+  coincidencias: [tolerant reader, Tolerant reader]
+  relacionados: [schema-registry, breaking-change]
+
+- id: tool-poisoning
+  termino: Tool poisoning
+  tipo: concepto
+  definicion: "Ataque en el que la descripción o la respuesta de una herramienta (por ejemplo, de un servidor MCP de terceros) trae instrucciones maliciosas que el modelo puede obedecer."
+  area: ia-backend
+  leccion: ia-backend-agentes-tools
+  coincidencias: [tool poisoning, Tool poisoning]
+  relacionados: [prompt-injection, servidor-mcp]
+
+- id: tool-use
+  termino: Tool use
+  tipo: concepto
+  definicion: "Capacidad del modelo de pedir que tu backend ejecute una función (consultar un pedido, buscar en documentos) con argumentos que cumplen un esquema. Tu código decide si la ejecuta y le devuelve el resultado."
+  area: ia-backend
+  leccion: ia-backend-agentes-tools
+  coincidencias: [tool use, tool calling]
+  relacionados: [servidor-mcp, salida-estructurada]
+
+- id: topic
+  termino: Topic
+  tipo: concepto
+  definicion: "Nombre lógico de un flujo de eventos (por ejemplo gps.posiciones) al que los productores publican y del que leen los consumidores. En Kafka se divide en particiones y se guarda en disco durante un tiempo de retención."
+  area: mensajeria
+  leccion: mensajeria-kafka
+  coincidencias: [topic, topics, Topic, Topics]
+  relacionados: [particion, productor, kafka]
+
+- id: totp
+  termino: TOTP
+  tipo: sigla
+  siglas: Time-based One-Time Password
+  idioma: en
+  traduccion: Contraseña de un solo uso basada en el tiempo
+  definicion: "Código de 6 dígitos que cambia cada 30 segundos (RFC 6238), calculado con HMAC a partir de un secreto compartido y la hora. Es el que muestran apps como Google Authenticator; mejor que SMS, pero no resiste phishing."
+  area: seguridad
+  leccion: seguridad-mfa-recuperacion
+  coincidencias: [TOTP]
+  relacionados: [mfa, qr, passkey]
+
+- id: transaccion
+  termino: Transacción
+  tipo: concepto
+  definicion: "Grupo de operaciones sobre la base de datos que se aplican todas o ninguna (BEGIN ... COMMIT o ROLLBACK). Mientras está abierta puede tener filas bloqueadas, por eso debe ser corta y nunca esperar llamadas HTTP."
+  area: bases-datos
+  leccion: bases-datos-transacciones-aislamiento
+  coincidencias: [transacción, transacciones, Transacción, Transacciones]
+  relacionados: [acid, rollback, aislamiento-de-transacciones]
+
+- id: traza
+  termino: Traza (trace)
+  tipo: concepto
+  definicion: "Registro del recorrido de una petición por todos los servicios y componentes que tocó, formado por spans unidos por un trace id que se propaga en el header traceparent (W3C Trace Context). Muestra dónde se fue el tiempo."
+  area: calidad
+  leccion: calidad-metricas-trazas
+  coincidencias: [traza, trazas, Trazas, traza distribuida, trazas distribuidas]
+  relacionados: [span, opentelemetry, correlation-id]
+
+- id: trifecta-letal
+  termino: Trifecta letal
+  tipo: concepto
+  definicion: "Combinación, en un agente de IA, de acceso a datos privados, exposición a contenido no confiable y capacidad de comunicarse hacia afuera. Con las tres juntas, una prompt injection puede exfiltrar datos; hay que romper al menos una."
+  area: ia-backend
+  leccion: ia-backend-seguridad-llm
+  coincidencias: [trifecta letal, Trifecta letal]
+  relacionados: [prompt-injection, tool-poisoning]
+
+- id: trigger
+  termino: Trigger
+  tipo: concepto
+  definicion: "Función que la base de datos ejecuta automáticamente antes o después de un INSERT, UPDATE o DELETE en una tabla, por ejemplo para mantener una columna actualizado_en o escribir una tabla de auditoría."
+  area: bases-datos
+  leccion: bases-datos-semantica-normalizacion
+  coincidencias: [trigger, triggers]
+  relacionados: [audit-log]
+
+- id: ttft
+  termino: TTFT
+  tipo: sigla
+  siglas: Time To First Token
+  idioma: en
+  traduccion: Tiempo hasta el primer token
+  definicion: "Tiempo desde que el usuario envía la pregunta hasta que ve el primer fragmento de la respuesta del modelo. Es la latencia que más percibe el usuario y la que mejora el streaming."
+  area: ia-backend
+  leccion: ia-backend-streaming
+  coincidencias: [TTFT]
+  relacionados: [streaming, sse]
+
+- id: ttl
+  termino: TTL
+  tipo: sigla
+  siglas: Time To Live
+  idioma: en
+  traduccion: Tiempo de vida
+  definicion: "Tiempo que un dato sigue siendo válido antes de expirar solo: una clave en Redis, una respuesta en caché, un registro DNS o una reserva de inventario."
+  ejemplo: "SET sesion:abc ... EX 900 guarda la sesión con TTL de 15 minutos."
+  area: nosql-cache
+  leccion: nosql-cache-redis-cache
+  coincidencias: [TTL, TTLs]
+  relacionados: [redis, cache]
+
+- id: typosquatting
+  termino: Typosquatting
+  tipo: concepto
+  definicion: "Publicar paquetes maliciosos con nombres casi iguales a los populares (reqeusts, expresss) esperando que alguien se equivoque al escribir el nombre al instalar."
+  area: seguridad
+  leccion: seguridad-cadena-suministro
+  coincidencias: [typosquatting, Typosquatting]
+  relacionados: [sbom, lockfile]
+
+# ───────────────────────────── U ─────────────────────────────
+
+- id: ubl
+  termino: UBL
+  tipo: sigla
+  siglas: Universal Business Language
+  idioma: en
+  traduccion: Lenguaje universal de negocios
+  definicion: "Estándar XML de OASIS para documentos de negocio como facturas y notas crédito. La DIAN usa UBL 2.1 con extensiones propias para la factura electrónica en Colombia."
+  area: archivos
+  leccion: archivos-validacion-documentos
+  coincidencias: [UBL, UBL 2.1]
+  relacionados: [xml, xsd, xades, dian]
+
+- id: udp
+  termino: UDP
+  tipo: sigla
+  siglas: User Datagram Protocol
+  idioma: en
+  traduccion: Protocolo de datagramas de usuario
+  definicion: "Protocolo de transporte que envía paquetes sueltos sin conexión ni garantía de entrega u orden. Es más liviano que TCP; lo usan DNS, video en vivo y HTTP/3 (QUIC)."
+  area: fundamentos
+  leccion: fundamentos-redes-paquetes
+  coincidencias: [UDP]
+  relacionados: [tcp, dns]
+
+- id: upcasting
+  termino: Upcasting
+  tipo: concepto
+  definicion: "Transformar al leer un evento guardado con un esquema viejo a la forma que espera el código actual, sin reescribir el evento original."
+  area: nosql-cache
+  leccion: nosql-cache-event-sourcing
+  coincidencias: [upcasting, Upcasting]
+  relacionados: [event-sourcing]
+
+- id: uri
+  termino: URI
+  tipo: sigla
+  siglas: Uniform Resource Identifier
+  idioma: en
+  traduccion: Identificador uniforme de recursos
+  definicion: "Cadena que identifica un recurso. Toda URL es una URI, pero una URI también puede ser solo un nombre (urn:..., spiffe://...). En OAuth, la redirect URI debe coincidir exactamente con la registrada."
+  area: apis
+  leccion: seguridad-oauth-oidc
+  coincidencias: [URI, URIs]
+  relacionados: [url, oauth]
+
+- id: url
+  termino: URL
+  tipo: sigla
+  siglas: Uniform Resource Locator
+  idioma: en
+  traduccion: Localizador uniforme de recursos
+  definicion: "Dirección de un recurso en la web: esquema, dominio, puerto opcional, ruta y parámetros de consulta."
+  ejemplo: "https://api.shongo.co/v1/pedidos?estado=pagado"
+  area: apis
+  leccion: apis-rest-primera-api
+  coincidencias: [URL, URLs]
+  relacionados: [uri, rest]
+
+- id: url-prefirmada
+  termino: URL prefirmada
+  tipo: concepto
+  definicion: "URL que incluye una firma criptográfica y una fecha de expiración; quien la tenga puede hacer una única operación (subir o bajar un objeto concreto) sin credenciales de la nube. Así el archivo va directo al almacenamiento sin pasar por tu backend."
+  area: archivos
+  leccion: archivos-almacenamiento-objetos
+  coincidencias: [URL prefirmada, URLs prefirmadas]
+  relacionados: [s3, sas]
+
+- id: use-metodo
+  termino: USE (método)
+  tipo: sigla
+  siglas: Utilization, Saturation, Errors
+  idioma: en
+  traduccion: Utilización, Saturación, Errores
+  definicion: "Método para revisar cada recurso (CPU, memoria, disco, pool de conexiones): cuánto se usa, cuánto trabajo espera en cola y cuántos errores da. Complementa al método RED, que mira servicios."
+  area: calidad
+  leccion: calidad-metricas-trazas
+  coincidencias: [USE]
+  relacionados: [red-metodo]
+
+- id: utc
+  termino: UTC
+  tipo: sigla
+  siglas: Coordinated Universal Time
+  idioma: en
+  traduccion: Tiempo universal coordinado
+  definicion: "Hora de referencia mundial, sin horario de verano. En backend se guardan y transmiten las fechas en UTC (o con zona horaria explícita) y se convierten a la hora local solo al mostrarlas; Colombia es UTC-5."
+  area: bases-datos
+  leccion: bases-datos-crear-tablas
+  coincidencias: [UTC]
+  relacionados: [iso-8601]
+
+- id: utf-8
+  termino: UTF-8
+  tipo: sigla
+  siglas: Unicode Transformation Format, 8-bit
+  idioma: en
+  traduccion: Formato de transformación de Unicode de 8 bits
+  definicion: "Codificación de texto que representa cualquier carácter Unicode con 1 a 4 bytes y es compatible con ASCII. Es el estándar de la web; si un archivo viene en otra codificación (como Latin-1), las tildes y la ñ se dañan."
+  area: archivos
+  leccion: archivos-analisis-masivo
+  coincidencias: [UTF-8]
+
+- id: uuid
+  termino: UUID
+  tipo: sigla
+  siglas: Universally Unique Identifier
+  idioma: en
+  traduccion: Identificador único universal
+  definicion: "Identificador de 128 bits que se puede generar en cualquier parte sin coordinarse, con probabilidad de choque despreciable. UUIDv7 incluye la hora al inicio y se ordena en el tiempo, lo que es mejor para índices que el UUIDv4 aleatorio."
+  ejemplo: "0192f5a4-7c1e-7b3a-9f2d-1c0e8a6b4d21"
+  area: bases-datos
+  leccion: bases-datos-semantica-normalizacion
+  coincidencias: [UUID, UUIDs, UUIDv7]
+  relacionados: [pk]
+
+# ───────────────────────────── V ─────────────────────────────
+
+- id: validacion
+  termino: Validación
+  tipo: concepto
+  definicion: "Comprobar que un dato tiene el tipo, formato y rango esperados antes de usarlo. Se hace siempre en el servidor, aunque el frontend también valide, porque cualquiera puede llamar a la API directamente."
+  area: apis
+  leccion: apis-validacion-entrada
+  coincidencias: [validación, Validación]
+  relacionados: [json-schema, salida-estructurada]
+
+- id: value-object
+  termino: Value object
+  tipo: concepto
+  definicion: "Objeto definido por sus valores, inmutable y sin identidad propia (Dinero, Nit, Dirección): dos con los mismos valores son iguales. Valida sus reglas al crearse, así no circulan valores inválidos."
+  area: arquitectura
+  leccion: arquitectura-ddd
+  coincidencias: [value object, value objects, Value object]
+  relacionados: [ddd, agregado]
+
+- id: variable-entorno
+  termino: Variable de entorno
+  tipo: concepto
+  definicion: "Par nombre=valor que el sistema operativo entrega a un proceso al arrancar. Es la forma estándar de pasar configuración a una aplicación o contenedor sin escribirla en el código."
+  ejemplo: "DATABASE_URL=postgres://... python app.py"
+  area: infra
+  leccion: infra-configuracion-entornos
+  coincidencias: [variable de entorno, variables de entorno, Variables de entorno]
+  relacionados: [secreto, staging]
+
+- id: vault
+  termino: Vault
+  tipo: concepto
+  definicion: "Gestor de secretos de HashiCorp (y OpenBao, su bifurcación abierta). Guarda secretos cifrados, controla quién los lee, audita cada acceso y puede generar credenciales dinámicas de vida corta."
+  area: seguridad
+  leccion: seguridad-secretos
+  coincidencias: [Vault]
+  relacionados: [secreto, secreto-dinamico]
+
+- id: vcpu
+  termino: vCPU
+  tipo: sigla
+  siglas: virtual CPU
+  idioma: en
+  traduccion: CPU virtual
+  definicion: "Unidad de CPU que la nube asigna a una máquina virtual o contenedor; normalmente equivale a un hilo de hardware de un núcleo físico."
+  area: infra
+  leccion: infra-dimensionar-maquinas
+  coincidencias: [vCPU, vCPUs]
+  relacionados: [vm, requests-limits]
+
+- id: vecino-ruidoso
+  termino: Vecino ruidoso
+  tipo: concepto
+  definicion: "Tenant o proceso cuyo volumen o consultas pesadas degradan el rendimiento de los demás que comparten la misma base o servidor."
+  area: bases-datos
+  leccion: bases-datos-multitenancy
+  coincidencias: [vecino ruidoso, Vecino ruidoso, vecinos ruidosos]
+  relacionados: [tenant, rate-limiting]
+
+- id: ventana-contexto
+  termino: Ventana de contexto
+  tipo: concepto
+  definicion: "Cantidad máxima de tokens que el modelo puede leer en una sola petición, sumando instrucciones, historial, documentos, resultados de herramientas y la respuesta."
+  area: ia-backend
+  leccion: ia-backend-terminos
+  coincidencias: [ventana de contexto, Ventana de contexto]
+  relacionados: [token, prompt, rag]
+
+- id: ventana-deslizante
+  termino: Ventana deslizante
+  tipo: concepto
+  definicion: "Forma de contar eventos de los últimos N segundos medidos desde ahora, en lugar de reiniciar el contador en fronteras fijas como el minuto exacto. Evita que alguien duplique su cuota justo en el cambio de minuto."
+  area: seguridad
+  leccion: seguridad-rate-limiting-ddos
+  coincidencias: [ventana deslizante]
+  relacionados: [rate-limiting, token-bucket, sorted-set]
+
+- id: version-guard
+  termino: Version guard
+  tipo: concepto
+  definicion: "Aplicar una actualización en el destino solo si su versión es mayor que la que ya tiene, para tolerar mensajes duplicados o desordenados al sincronizar datos."
+  ejemplo: "UPDATE ... SET ..., version = 8 WHERE id = 42 AND version < 8"
+  area: nosql-cache
+  leccion: nosql-cache-sincronizar-bases
+  coincidencias: [version guard]
+  relacionados: [idempotencia, proyeccion]
+
+- id: vista-materializada
+  termino: Vista materializada
+  tipo: concepto
+  definicion: "Resultado de una consulta guardado como tabla, que se refresca periódicamente o por eventos. Hace rápidas las lecturas pesadas a cambio de mostrar datos un poco desactualizados."
+  area: bases-datos
+  leccion: nosql-cache-cqrs
+  coincidencias: [vista materializada, vistas materializadas]
+  relacionados: [proyeccion, cqrs]
+
+- id: vm
+  termino: VM
+  tipo: sigla
+  siglas: Virtual Machine
+  idioma: en
+  traduccion: Máquina virtual
+  definicion: "Computador simulado por software con su propio sistema operativo completo, que corre junto a otras sobre el mismo hardware físico. Un contenedor es más liviano porque comparte el kernel del host."
+  area: infra
+  leccion: infra-docker-basico
+  coincidencias: [VM, VMs]
+  relacionados: [vcpu, docker]
+
+- id: vpc
+  termino: VPC
+  tipo: sigla
+  siglas: Virtual Private Cloud
+  idioma: en
+  traduccion: Nube privada virtual
+  definicion: "Red privada aislada dentro de la nube donde viven tus servidores, bases y colas. Se divide en subredes públicas y privadas; la base de datos va siempre en una privada."
+  area: infra
+  leccion: infra-nube-aws-azure
+  coincidencias: [VPC]
+  relacionados: [nat, vpn]
+
+- id: vpn
+  termino: VPN
+  tipo: sigla
+  siglas: Virtual Private Network
+  idioma: en
+  traduccion: Red privada virtual
+  definicion: "Túnel cifrado que conecta un equipo o una red a otra red privada a través de Internet. En zero trust deja de ser suficiente: estar dentro de la VPN no debería dar acceso a todo."
+  area: seguridad
+  leccion: seguridad-zero-trust
+  coincidencias: [VPN]
+  relacionados: [zero-trust, vpc]
+
+- id: vu
+  termino: VU
+  tipo: sigla
+  siglas: Virtual User
+  idioma: en
+  traduccion: Usuario virtual
+  definicion: "Usuario simulado en una prueba de carga (por ejemplo en k6) que ejecuta un guion en bucle. La carga real depende de cuántos VUs corren y de las pausas entre sus peticiones."
+  area: calidad
+  leccion: calidad-pruebas-carga
+  coincidencias: [VU, VUs]
+  relacionados: [prueba-carga, rps]
+
+# ───────────────────────────── W ─────────────────────────────
+
+- id: w3c
+  termino: W3C
+  tipo: sigla
+  siglas: World Wide Web Consortium
+  idioma: en
+  traduccion: Consorcio de la World Wide Web
+  definicion: "Organización que publica estándares web como HTML, WebAuthn, XML Signature y Trace Context (el header traceparent)."
+  area: apis
+  coincidencias: [W3C]
+  relacionados: [traza, webauthn]
+
+- id: waf
+  termino: WAF
+  tipo: sigla
+  siglas: Web Application Firewall
+  idioma: en
+  traduccion: Cortafuegos de aplicaciones web
+  definicion: "Filtro delante de tu aplicación que bloquea tráfico HTTP sospechoso con reglas: firmas de ataques conocidos, reputación de IP, límites de tasa y retos anti-bot. Es una capa extra, no reemplaza validar en el código."
+  area: seguridad
+  leccion: seguridad-rate-limiting-ddos
+  coincidencias: [WAF]
+  relacionados: [rate-limiting, ddos]
+
+- id: wal
+  termino: WAL
+  tipo: sigla
+  siglas: Write-Ahead Log
+  idioma: en
+  traduccion: Registro de escritura anticipada
+  definicion: "Registro donde la base de datos anota cada cambio antes de aplicarlo a los archivos de datos. Permite recuperarse de una caída sin perder transacciones confirmadas, replicar a otras réplicas y restaurar a un punto en el tiempo."
+  area: bases-datos
+  leccion: infra-alta-disponibilidad
+  coincidencias: [WAL]
+  relacionados: [replica, pitr, cdc]
+
+- id: webauthn
+  termino: WebAuthn
+  tipo: concepto
+  definicion: "Estándar del W3C para autenticarse con criptografía de llave pública desde el navegador, usando llaves de seguridad, biometría del dispositivo o passkeys. La firma incluye el origen, por eso resiste el phishing."
+  area: seguridad
+  leccion: seguridad-mfa-recuperacion
+  coincidencias: [WebAuthn]
+  relacionados: [passkey, mfa]
+
+- id: webhook
+  termino: Webhook
+  tipo: concepto
+  definicion: "Petición HTTP que un sistema externo envía a una URL tuya cuando ocurre un evento (pago aprobado, factura aceptada). Es una API al revés: debes verificar su firma, responder rápido y procesarlo de forma idempotente."
+  area: apis
+  leccion: apis-webhooks
+  coincidencias: [webhook, webhooks, Webhook, Webhooks]
+  relacionados: [hmac, idempotencia, polling]
+
+- id: websocket
+  termino: WebSocket
+  tipo: concepto
+  definicion: "Protocolo (RFC 6455) que, tras un saludo HTTP, mantiene abierta una conexión TCP bidireccional entre cliente y servidor para enviar mensajes en ambos sentidos en tiempo real."
+  area: apis
+  leccion: apis-websockets-tiempo-real
+  coincidencias: [WebSocket, WebSockets]
+  relacionados: [sse, polling, pub-sub]
+
+- id: worker
+  termino: Worker
+  tipo: concepto
+  definicion: "Proceso que toma trabajos de una cola y los ejecuta en segundo plano (generar un PDF, enviar correos), separado del proceso que atiende las peticiones HTTP. También se llama así a cada proceso que atiende peticiones en un servidor como Gunicorn."
+  area: mensajeria
+  leccion: mensajeria-por-que-colas
+  coincidencias: [worker, workers, Worker, Workers]
+  relacionados: [productor, prefetch, sqs]
+
+- id: worm
+  termino: WORM
+  tipo: sigla
+  siglas: Write Once, Read Many
+  idioma: en
+  traduccion: Escribir una vez, leer muchas
+  definicion: "Almacenamiento que no permite modificar ni borrar durante un periodo de retención, ni siquiera a un administrador, como S3 Object Lock en modo compliance. Se usa para logs de auditoría y backups a prueba de ransomware."
+  area: seguridad
+  leccion: seguridad-auditoria-incidentes
+  coincidencias: [WORM]
+  relacionados: [siem, s3]
+
+- id: write-skew
+  termino: Write skew
+  tipo: concepto
+  definicion: "Anomalía en la que dos transacciones leen datos que se solapan, escriben filas distintas y juntas violan una regla que cada una por separado respetaba. Solo la evita SERIALIZABLE o un bloqueo explícito."
+  ejemplo: "Dos médicos de turno se retiran a la vez porque cada uno vio que el otro seguía de turno."
+  area: bases-datos
+  leccion: bases-datos-transacciones-aislamiento
+  coincidencias: [write skew, Write skew]
+  relacionados: [ssi, transaccion]
+
+# ───────────────────────── X, Y, Z ─────────────────────────
+
+- id: xades
+  termino: XAdES
+  tipo: sigla
+  siglas: XML Advanced Electronic Signatures
+  idioma: en
+  traduccion: Firmas electrónicas avanzadas en XML
+  definicion: "Formato de firma digital para XML (sobre XMLDSig) que agrega propiedades firmadas como la hora de firma y el certificado del firmante. Es el que exige la DIAN en la factura electrónica."
+  area: archivos
+  leccion: archivos-validacion-documentos
+  coincidencias: [XAdES]
+  relacionados: [xml, ubl]
+
+- id: xml
+  termino: XML
+  tipo: sigla
+  siglas: eXtensible Markup Language
+  idioma: en
+  traduccion: Lenguaje de marcado extensible
+  definicion: "Formato de texto con etiquetas anidadas para representar datos estructurados. Se usa en facturación electrónica y sistemas bancarios; se debe parsear con un parser seguro para evitar XXE."
+  area: archivos
+  leccion: archivos-validacion-documentos
+  coincidencias: [XML]
+  relacionados: [xsd, xxe, ubl]
+
+- id: xsd
+  termino: XSD
+  tipo: sigla
+  siglas: XML Schema Definition
+  idioma: en
+  traduccion: Definición de esquema XML
+  definicion: "Archivo que describe qué elementos, tipos y cardinalidades puede tener un XML válido. Sirve para rechazar documentos mal formados antes de procesarlos."
+  area: archivos
+  leccion: archivos-validacion-documentos
+  coincidencias: [XSD]
+  relacionados: [xml, ubl]
+
+- id: xss
+  termino: XSS
+  tipo: sigla
+  siglas: Cross-Site Scripting
+  idioma: en
+  traduccion: Secuencias de comandos entre sitios
+  definicion: "Ataque en el que se logra que tu página ejecute JavaScript del atacante en el navegador de otros usuarios, con su sesión. Se evita escapando la salida según el contexto y con Content-Security-Policy."
+  area: seguridad
+  leccion: seguridad-inyecciones-xss
+  coincidencias: [XSS]
+  relacionados: [csp, samesite, svg]
+
+- id: xxe
+  termino: XXE
+  tipo: sigla
+  siglas: XML External Entity
+  idioma: en
+  traduccion: Entidad externa XML
+  definicion: "Ataque en el que un XML declara entidades que leen archivos locales o hacen peticiones de red cuando un parser inseguro las resuelve. Se evita desactivando DTD y entidades externas."
+  area: seguridad
+  leccion: archivos-validacion-documentos
+  coincidencias: [XXE]
+  relacionados: [xml, ssrf]
+
+- id: yaml
+  termino: YAML
+  tipo: sigla
+  siglas: YAML Ain't Markup Language
+  idioma: en
+  traduccion: YAML no es un lenguaje de marcado
+  definicion: "Formato de texto para configuración basado en indentación, usado en Kubernetes, Docker Compose y pipelines de CI. Cuidado: la indentación importa y valores como no o 0755 pueden interpretarse distinto a lo esperado."
+  area: infra
+  leccion: infra-kubernetes
+  coincidencias: [YAML]
+  relacionados: [kubernetes]
+
+- id: yarp
+  termino: YARP
+  tipo: sigla
+  siglas: Yet Another Reverse Proxy
+  idioma: en
+  traduccion: Otro proxy inverso más
+  definicion: "Librería de Microsoft para construir reverse proxies y gateways dentro de una aplicación ASP.NET Core, configurando rutas, destinos y transformaciones."
+  area: apis
+  leccion: apis-ssr-bff-gateway
+  coincidencias: [YARP]
+  relacionados: [reverse-proxy, api-gateway]
+
+- id: zero-trust
+  termino: Zero trust
+  tipo: concepto
+  definicion: "Modelo de seguridad en el que ninguna petición es confiable por venir de dentro de la red: cada acceso se autentica, se autoriza con mínimo privilegio y se registra."
+  area: seguridad
+  leccion: seguridad-zero-trust
+  coincidencias: [zero trust, Zero trust, Zero Trust]
+  relacionados: [mtls, spiffe, vpn]
+
+- id: zip-bomb
+  termino: Zip bomb
+  tipo: concepto
+  definicion: "Archivo comprimido diminuto que al descomprimirse ocupa gigas o teras, diseñado para agotar disco, memoria o CPU. Se evita limitando tamaño descomprimido, número de entradas y ratio de compresión."
+  area: archivos
+  leccion: archivos-validacion-carga
+  coincidencias: [zip bomb, zip bombs, Zip bomb]
+  relacionados: [path-traversal, polyglot]
+
+- id: zona-disponibilidad
+  termino: Zona de disponibilidad
+  tipo: concepto
+  definicion: "Uno o varios centros de datos con energía, red y refrigeración independientes dentro de una misma región de la nube, a pocos milisegundos de las otras zonas. Repartir réplicas en varias zonas permite sobrevivir a la caída de una."
+  area: infra
+  leccion: infra-alta-disponibilidad
+  coincidencias: [zona de disponibilidad, zonas de disponibilidad]
+  relacionados: [alta-disponibilidad, replica, rto]

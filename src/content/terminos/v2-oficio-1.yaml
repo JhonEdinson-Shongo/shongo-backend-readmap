@@ -1,0 +1,264 @@
+# Términos del área oficio (lecciones 1-5): leer codebase, code review,
+# desarrollo con IA, design docs y estimación.
+
+- id: hotspot
+  termino: Hotspot
+  tipo: concepto
+  definicion: Archivo que es grande y además cambia con mucha frecuencia según el historial de git. Concentra reglas de negocio, bugs y conocimiento del equipo, así que conviene leerlo y protegerlo con pruebas primero.
+  ejemplo: "reglas.py: 720 líneas y 58 cambios en seis meses."
+  area: oficio
+  leccion: oficio-leer-codebase
+  coincidencias: [hotspot, hotspots, Hotspots]
+  relacionados: [commit, prueba-de-caracterizacion]
+
+- id: prueba-de-caracterizacion
+  termino: Prueba de caracterización
+  tipo: concepto
+  definicion: Prueba que fija lo que el código hace hoy, sea correcto o no, para poder cambiarlo sin romper ese comportamiento por accidente. Es el primer paso antes de refactorizar código heredado sin pruebas.
+  area: oficio
+  leccion: oficio-leer-codebase
+  coincidencias: [prueba de caracterización, pruebas de caracterización, Pruebas de caracterización]
+  relacionados: [prueba-unitaria, regresion]
+
+- id: architecture-md
+  termino: ARCHITECTURE.md
+  tipo: concepto
+  definicion: Documento corto en la raíz del repositorio con el mapa del sistema (módulos, flujos críticos, invariantes y zonas frágiles) para que quien llega nuevo se oriente rápido. Se actualiza en los PRs que cambian la arquitectura.
+  area: oficio
+  leccion: oficio-leer-codebase
+  coincidencias: [ARCHITECTURE.md]
+  relacionados: [adr, design-doc]
+
+- id: nit-revision
+  termino: "Nit:"
+  tipo: concepto
+  definicion: Prefijo de un comentario de code review sobre un detalle menor (estilo, preferencia, pulido) que el autor puede ignorar. Deja claro que el comentario no bloquea la aprobación.
+  ejemplo: "Nit: `datos2` se leería mejor como `pedido_con_descuento`."
+  area: oficio
+  leccion: oficio-code-review
+  coincidencias: ["Nit:", "nit:", nits]
+  relacionados: [conventional-comments, lgtm]
+
+- id: lgtm
+  termino: LGTM
+  tipo: sigla
+  siglas: Looks Good To Me
+  idioma: en
+  traduccion: Me parece bien
+  definicion: Forma corta de aprobar un PR en una revisión de código. Solo tiene valor si el revisor de verdad leyó y entendió el cambio; aprobar sin leer es un sello vacío.
+  area: oficio
+  leccion: oficio-code-review
+  coincidencias: [LGTM]
+  relacionados: [pr, nit-revision]
+
+- id: codeowners
+  termino: CODEOWNERS
+  tipo: concepto
+  definicion: Archivo del repositorio que asigna dueños (personas o equipos) a rutas del código. La plataforma los pide como revisores automáticamente y, con protección de rama, su aprobación se vuelve obligatoria.
+  ejemplo: "/app/pagos/ @mi-org/pagos"
+  area: oficio
+  leccion: oficio-code-review
+  coincidencias: [CODEOWNERS]
+  relacionados: [pr, revision-basada-en-riesgo]
+
+- id: conventional-comments
+  termino: Conventional Comments
+  tipo: concepto
+  definicion: Convención para escribir comentarios de revisión con una etiqueta de intención (issue, suggestion, question, nitpick, praise…) y decoraciones como (blocking) o (non-blocking), para que el autor sepa qué es obligatorio.
+  ejemplo: "issue (blocking): el endpoint no verifica que el pedido sea del usuario."
+  area: oficio
+  leccion: oficio-code-review
+  coincidencias: [Conventional Comments, conventional comments]
+  relacionados: [nit-revision]
+
+- id: revision-basada-en-riesgo
+  termino: Revisión basada en riesgo
+  tipo: concepto
+  definicion: Ajustar la profundidad de una revisión y quién la hace según lo que el cambio podría romper. Un texto se revisa ligero; autenticación, pagos, migraciones o infraestructura piden dos aprobaciones y checklist de seguridad.
+  area: oficio
+  leccion: oficio-code-review
+  coincidencias: [revisión basada en riesgo, Revisión basada en riesgo, risk-tiered human oversight]
+  relacionados: [codeowners, human-in-the-loop]
+
+- id: meat-proxy
+  termino: Meat proxy
+  tipo: concepto
+  definicion: Antipatrón de la persona que reenvía a sus compañeros la salida de un modelo de IA sin leerla ni verificarla, por ejemplo un PR con código generado que su autor no sabe explicar.
+  area: oficio
+  leccion: oficio-code-review
+  coincidencias: [meat proxy, Meat proxy]
+  relacionados: [deuda-cognitiva, agente-de-codigo]
+
+- id: agente-de-codigo
+  termino: Agente de código
+  tipo: concepto
+  definicion: Herramienta de IA para programar que lee el repositorio, ejecuta comandos, edita varios archivos y corre pruebas en un bucle hasta terminar una tarea, incluso abriendo PRs por sí sola. Claude Code, Codex, el modo agente de Cursor y el agente de Copilot son ejemplos.
+  area: oficio
+  leccion: oficio-desarrollo-con-ia
+  coincidencias: [agente de código, agentes de código, Agente de código, Agentes de código, asistente de código, asistentes de código]
+  relacionados: [agente, agents-md, sandbox]
+
+- id: agents-md
+  termino: AGENTS.md
+  tipo: concepto
+  definicion: Archivo Markdown del repositorio con instrucciones para agentes de código, como comandos de build y pruebas, convenciones y límites. Es un formato abierto que leen muchas herramientas; en un monorepo gana el archivo más cercano al código editado.
+  area: oficio
+  leccion: oficio-desarrollo-con-ia
+  coincidencias: [AGENTS.md]
+  relacionados: [agente-de-codigo, hook]
+
+- id: deuda-cognitiva
+  termino: Deuda cognitiva
+  tipo: concepto
+  definicion: Brecha creciente entre el código que existe y lo que el equipo realmente entiende de él. Aumenta cuando se integra código generado sin comprenderlo y se paga en incidentes que nadie sabe diagnosticar.
+  area: oficio
+  leccion: oficio-desarrollo-con-ia
+  coincidencias: [deuda cognitiva, Deuda cognitiva, cognitive debt]
+  relacionados: [meat-proxy, agente-de-codigo]
+
+- id: spec-driven-development
+  termino: Spec-driven development
+  tipo: concepto
+  definicion: Forma de trabajar con agentes de IA en la que primero se escribe una especificación (objetivo, criterios de aceptación, fuera de alcance, cómo verificar) y después se pide el código que la cumpla.
+  area: oficio
+  leccion: oficio-desarrollo-con-ia
+  coincidencias: [spec-driven development, Spec-driven development]
+  relacionados: [agente-de-codigo]
+
+- id: vibe-coding
+  termino: Vibe coding
+  tipo: concepto
+  definicion: Programar pidiéndole todo a una IA y aceptando lo que genera sin leerlo ni entenderlo, guiándose solo por si "parece funcionar". Puede servir para prototipos desechables, pero no para código de producción.
+  area: oficio
+  leccion: oficio-desarrollo-con-ia
+  coincidencias: [vibe coding, Vibe coding]
+  relacionados: [deuda-cognitiva]
+
+- id: design-doc
+  termino: Design doc
+  tipo: concepto
+  definicion: Documento que describe un problema, la solución propuesta, las alternativas descartadas y sus trade-offs, y que se revisa entre pares antes de implementar. En muchas empresas se le llama RFC o RFD.
+  area: oficio
+  leccion: oficio-design-docs
+  coincidencias: [design doc, design docs, Design doc, Design docs]
+  relacionados: [adr, no-objetivos, dri]
+
+- id: no-objetivos
+  termino: No-objetivos
+  tipo: concepto
+  definicion: Cosas que razonablemente podrían ser objetivos de un proyecto pero que se decide explícitamente no abordar. Escribirlos corta discusiones de alcance antes de que empiecen.
+  ejemplo: "Precios dinámicos por demanda quedan fuera de este trimestre."
+  area: oficio
+  leccion: oficio-design-docs
+  coincidencias: [no-objetivos, No-objetivos, non-goals]
+  relacionados: [design-doc]
+
+- id: dri
+  termino: DRI
+  tipo: sigla
+  siglas: Directly Responsible Individual
+  idioma: en
+  traduccion: Persona directamente responsable
+  definicion: La persona con la última palabra sobre una decisión o un proyecto, que responde por el resultado. Nombrarla evita revisiones y discusiones que nunca terminan.
+  area: oficio
+  leccion: oficio-design-docs
+  coincidencias: [DRI]
+  relacionados: [design-doc]
+
+- id: bikeshedding
+  termino: Bikeshedding
+  tipo: concepto
+  definicion: Dedicar la mayor parte de una discusión a detalles triviales y fáciles de opinar, como un nombre o un color, mientras las decisiones difíciles e importantes reciben poca atención.
+  area: oficio
+  leccion: oficio-design-docs
+  coincidencias: [bikeshedding, Bikeshedding]
+  relacionados: [design-doc]
+
+- id: estimacion-tres-puntos
+  termino: Estimación de tres puntos
+  tipo: concepto
+  definicion: Estimar cada tarea con un valor optimista, uno más probable y uno pesimista en vez de un solo número. Refleja la incertidumbre y alimenta fórmulas como PERT o simulaciones de Monte Carlo.
+  area: oficio
+  leccion: oficio-estimacion-planeacion
+  coincidencias: [estimación de tres puntos, Estimación de tres puntos, estimar en tres puntos]
+  relacionados: [pert, monte-carlo]
+
+- id: pert
+  termino: PERT
+  tipo: sigla
+  siglas: Program Evaluation and Review Technique
+  idioma: en
+  traduccion: Técnica de evaluación y revisión de programas
+  definicion: Técnica de planeación que combina tres estimaciones por tarea en una duración esperada, E = (O + 4M + P) / 6, con una dispersión aproximada de (P − O) / 6.
+  ejemplo: "O = 2, M = 4, P = 12 días → E = 5 días."
+  area: oficio
+  leccion: oficio-estimacion-planeacion
+  coincidencias: [PERT]
+  relacionados: [estimacion-tres-puntos, monte-carlo]
+
+- id: monte-carlo
+  termino: Simulación de Monte Carlo
+  tipo: concepto
+  definicion: Técnica que simula miles de futuros posibles sorteando valores dentro de rangos (duración de tareas, ocurrencia de riesgos) y mira la distribución de resultados. En planeación da la probabilidad de terminar antes de cada fecha.
+  ejemplo: "P50 = 27,5 días y P85 = 31,2 días tras 10.000 simulaciones."
+  area: oficio
+  leccion: oficio-estimacion-planeacion
+  coincidencias: [simulación de Monte Carlo, Simulación de Monte Carlo, Monte Carlo]
+  relacionados: [percentil, estimacion-tres-puntos]
+
+- id: cono-de-incertidumbre
+  termino: Cono de incertidumbre
+  tipo: concepto
+  definicion: Idea de que el error posible de una estimación es muy grande al inicio de un proyecto y se reduce a medida que se definen requisitos, se diseña y se construye. Por eso las estimaciones tempranas deben ser rangos anchos.
+  area: oficio
+  leccion: oficio-estimacion-planeacion
+  coincidencias: [cono de incertidumbre, Cono de incertidumbre]
+  relacionados: [estimacion-tres-puntos, spike-tecnico]
+
+- id: spike-tecnico
+  termino: Spike técnico
+  tipo: concepto
+  definicion: Investigación con tiempo fijo (horas o pocos días) para responder una pregunta concreta y reducir la incertidumbre antes de estimar o diseñar. Su producto es conocimiento y una mejor estimación; el código normalmente se descarta.
+  area: oficio
+  leccion: oficio-estimacion-planeacion
+  coincidencias: [spike técnico, spikes técnicos, Spike técnico, Spikes técnicos]
+  relacionados: [cono-de-incertidumbre]
+
+- id: appetite
+  termino: Appetite
+  tipo: concepto
+  definicion: En el método Shape Up, el tiempo que el negocio está dispuesto a invertir en una idea, decidido antes de diseñarla. Fija el tiempo y obliga a ajustar el alcance para que quepa.
+  area: oficio
+  leccion: oficio-estimacion-planeacion
+  coincidencias: [appetite, Appetite]
+  relacionados: [moscow]
+
+- id: moscow
+  termino: MoSCoW
+  tipo: sigla
+  siglas: Must have, Should have, Could have, Won't have
+  idioma: en
+  traduccion: Imprescindible, deseable, opcional, no por ahora
+  definicion: Forma de priorizar el alcance clasificando cada funcionalidad en cuatro grupos. Sirve para decidir qué recortar cuando la fecha no se puede mover.
+  area: oficio
+  leccion: oficio-estimacion-planeacion
+  coincidencias: [MoSCoW]
+  relacionados: [appetite]
+
+- id: story-points
+  termino: Story points
+  tipo: concepto
+  definicion: Unidad relativa para comparar el tamaño y la complejidad de historias de usuario entre sí, sin convertirla a horas. Usarla para evaluar personas o como compromiso destruye su utilidad.
+  area: oficio
+  leccion: oficio-estimacion-planeacion
+  coincidencias: [story points, Story points, puntos de historia]
+  relacionados: [estimacion-tres-puntos]
+
+- id: rebanada-vertical
+  termino: Rebanada vertical
+  tipo: concepto
+  definicion: Incremento de trabajo que atraviesa todas las capas (datos, lógica, API, interfaz) y entrega algo funcional de punta a punta que se puede probar y demostrar, en vez de construir una capa completa a la vez.
+  area: oficio
+  leccion: oficio-estimacion-planeacion
+  coincidencias: [rebanada vertical, rebanadas verticales, Rebanadas verticales]
+  relacionados: [estimacion-tres-puntos]

@@ -1,0 +1,364 @@
+# Diccionario de términos: ampliación v2 del área apis
+# Formato y reglas: sección «Términos (diccionario y tooltips)» de AGENTS.md.
+# ETag, Cache-Control, Vary, s-maxage y stale-while-revalidate ya están en v2-plataforma-1.yaml.
+
+# ---------------------------------------------------------------- Idempotencia en el servidor
+
+- id: huella-peticion
+  termino: Huella de la petición
+  tipo: concepto
+  definicion: "Hash (por ejemplo SHA-256) del contenido de una petición que el servidor guarda junto a la Idempotency-Key. Si llega la misma llave con una huella distinta, alguien la reutilizó con otro contenido y se rechaza con 422."
+  ejemplo: "sha256 del cuerpo {destino_id, monto_centavos} ya validado, guardado en la columna huella."
+  area: apis
+  leccion: apis-idempotencia-servidor
+  coincidencias: [huella de la petición, Huella de la petición]
+  relacionados: [idempotency-key, idempotencia]
+
+- id: respuesta-reproducida
+  termino: Respuesta reproducida
+  tipo: concepto
+  definicion: "Copia de la respuesta original (mismo código y mismo cuerpo) que el servidor devuelve cuando llega un reintento con una Idempotency-Key que ya terminó de procesarse, en lugar de ejecutar la operación otra vez."
+  area: apis
+  leccion: apis-idempotencia-servidor
+  coincidencias: [respuesta reproducida, Respuesta reproducida, respuestas reproducidas]
+  relacionados: [idempotency-key, huella-peticion]
+
+- id: retry-after
+  termino: Retry-After
+  tipo: concepto
+  definicion: "Header HTTP con el que el servidor le dice al cliente cuántos segundos esperar (o hasta qué fecha) antes de volver a intentar o volver a consultar. Se usa con 429, 503, 409 y en los monitores de operaciones largas."
+  ejemplo: "Retry-After: 5"
+  area: apis
+  leccion: apis-operaciones-largas
+  coincidencias: [Retry-After]
+  relacionados: [backoff, rate-limiting, monitor-de-estado]
+
+# ---------------------------------------------------------------- Caché y peticiones condicionales
+
+- id: peticion-condicional
+  termino: Petición condicional
+  tipo: concepto
+  definicion: "Petición HTTP que solo se ejecuta si se cumple una condición sobre la versión actual del recurso, expresada con headers como If-Match o If-None-Match. Sirve para responder 304 sin cuerpo y para evitar que dos escrituras se pisen."
+  area: apis
+  leccion: apis-cache-condicionales
+  coincidencias: [petición condicional, peticiones condicionales, Petición condicional, Peticiones condicionales]
+  relacionados: [etag, if-match, if-none-match]
+
+- id: if-match
+  termino: If-Match
+  tipo: concepto
+  definicion: "Header de petición con el ETag que el cliente leyó. El servidor solo aplica la escritura si el recurso sigue en esa versión; si cambió, responde 412. Es la concurrencia optimista llevada a HTTP."
+  ejemplo: "PUT /v1/productos/42 con If-Match: \"v7\""
+  area: apis
+  leccion: apis-cache-condicionales
+  coincidencias: [If-Match]
+  relacionados: [etag, concurrencia-optimista, lost-update, precondition-failed-412]
+
+- id: if-none-match
+  termino: If-None-Match
+  tipo: concepto
+  definicion: "Header de petición con los ETag que el cliente ya tiene. Si alguno coincide con la versión actual, el servidor responde 304 sin cuerpo. Con el valor * en un PUT significa «créalo solo si no existe»."
+  area: apis
+  leccion: apis-cache-condicionales
+  coincidencias: [If-None-Match]
+  relacionados: [etag, not-modified-304, cache-control]
+
+- id: not-modified-304
+  termino: 304 Not Modified
+  tipo: concepto
+  definicion: "Respuesta sin cuerpo que indica que la copia que el cliente ya tiene sigue vigente. Ahorra ancho de banda y, si el ETag sale de una versión, también trabajo del servidor."
+  area: apis
+  leccion: apis-cache-condicionales
+  coincidencias: [304 Not Modified]
+  relacionados: [if-none-match, etag]
+
+- id: precondition-failed-412
+  termino: 412 Precondition Failed
+  tipo: concepto
+  definicion: "Respuesta que indica que la condición de la petición no se cumplió; típicamente, el ETag enviado en If-Match ya no es el actual porque otra persona modificó el recurso. El cliente debe recargar y decidir."
+  area: apis
+  leccion: apis-cache-condicionales
+  coincidencias: [412 Precondition Failed]
+  relacionados: [if-match, lost-update]
+
+# ---------------------------------------------------------------- Guías de diseño
+
+- id: guia-diseno-api
+  termino: Guía de diseño de APIs
+  tipo: concepto
+  definicion: "Documento con reglas obligatorias y recomendadas sobre nombres, métodos, errores, paginación, formatos y versionado que siguen todas las APIs de una organización. Las más conocidas son las de Google (AIP), Microsoft y Zalando."
+  area: apis
+  leccion: apis-guias-diseno
+  coincidencias: [guía de diseño, guías de diseño, Guía de diseño, guía de estilo, guías de estilo]
+  relacionados: [aip, spectral, openapi]
+
+- id: aip
+  termino: AIP
+  tipo: sigla
+  siglas: API Improvement Proposals
+  idioma: en
+  traduccion: Propuestas de mejora de APIs
+  definicion: "Colección numerada de reglas de diseño de APIs publicada por Google (aip.dev), válida para REST y gRPC. Cada AIP resuelve un tema: AIP-134 actualizaciones parciales, AIP-151 operaciones largas, AIP-158 paginación."
+  area: apis
+  leccion: apis-guias-diseno
+  coincidencias: [AIP, AIPs]
+  relacionados: [guia-diseno-api, grpc, lro]
+
+- id: api-first
+  termino: API-first
+  tipo: concepto
+  definicion: "Forma de trabajar en la que el contrato de la API (normalmente un OpenAPI) se diseña y revisa con sus consumidores antes de escribir la implementación."
+  area: apis
+  leccion: apis-guias-diseno
+  coincidencias: [API-first]
+  relacionados: [openapi, guia-diseno-api]
+
+- id: linter
+  termino: Linter
+  tipo: concepto
+  definicion: "Herramienta que revisa código o documentos sin ejecutarlos y reporta lo que viola un conjunto de reglas de estilo o de calidad. En APIs, revisa el OpenAPI contra la guía de diseño."
+  area: apis
+  leccion: apis-guias-diseno
+  coincidencias: [linter, linters, Linter]
+  relacionados: [spectral, ci]
+
+- id: spectral
+  termino: Spectral
+  tipo: concepto
+  definicion: "Linter de código abierto para documentos OpenAPI y AsyncAPI. Las reglas se escriben en YAML (casing de propiedades, errores con Problem Details, formatos) y se ejecuta en CI para bloquear los PR que no cumplen la guía."
+  ejemplo: "npx @stoplight/spectral-cli@6.17.1 lint openapi.json --fail-severity=warn"
+  area: apis
+  leccion: apis-guias-diseno
+  coincidencias: [Spectral]
+  relacionados: [linter, openapi, guia-diseno-api]
+
+- id: json-merge-patch
+  termino: JSON Merge Patch
+  tipo: concepto
+  definicion: "Formato de PATCH (RFC 7396, Content-Type application/merge-patch+json) en el que envías un JSON con solo los campos a cambiar: un campo con valor lo reemplaza, uno en null lo borra y uno ausente no se toca. Los arrays se reemplazan completos."
+  ejemplo: "{\"telefono\": null, \"nombre\": \"Ana\"}"
+  area: apis
+  leccion: apis-guias-diseno
+  coincidencias: [JSON Merge Patch]
+  relacionados: [patch, json-patch]
+
+- id: json-patch
+  termino: JSON Patch
+  tipo: concepto
+  definicion: "Formato de PATCH (RFC 6902, Content-Type application/json-patch+json) que describe una lista de operaciones (add, remove, replace, move, copy, test) sobre rutas del documento. Permite editar arrays por posición y condicionar el cambio con test."
+  ejemplo: "[{\"op\": \"replace\", \"path\": \"/nombre\", \"value\": \"Ana\"}]"
+  area: apis
+  leccion: apis-guias-diseno
+  coincidencias: [JSON Patch]
+  relacionados: [patch, json-merge-patch]
+
+- id: mascara-de-campos
+  termino: Máscara de campos
+  tipo: concepto
+  definicion: "Lista explícita de los campos que una actualización debe modificar (field mask en las AIP de Google). Lo que no está en la máscara no se toca, aunque venga en el cuerpo."
+  ejemplo: "PATCH /v1/clientes/7?update_mask=nombre,telefono"
+  area: apis
+  leccion: apis-guias-diseno
+  coincidencias: [máscara de campos, máscaras de campos, Máscara de campos, field mask]
+  relacionados: [patch, aip]
+
+- id: rfc-3339
+  termino: RFC 3339
+  tipo: concepto
+  definicion: "Perfil de ISO 8601 que fija un formato único de fecha y hora para internet, con zona horaria obligatoria. Es el formato recomendado para instantes en APIs, idealmente en UTC con la letra Z."
+  ejemplo: "2026-11-27T15:04:05Z"
+  area: apis
+  leccion: apis-guias-diseno
+  coincidencias: [RFC 3339]
+  relacionados: [iso-8601, utc]
+
+- id: iso-4217
+  termino: ISO 4217
+  tipo: concepto
+  definicion: "Estándar que asigna un código de tres letras a cada moneda (COP, USD, EUR) y define cuántos decimales tiene su unidad menor. En una API, todo monto va acompañado de su código ISO 4217."
+  ejemplo: "{\"valor\": \"158000.50\", \"moneda\": \"COP\"}"
+  area: apis
+  leccion: apis-guias-diseno
+  coincidencias: [ISO 4217]
+  relacionados: [iso-8601]
+
+# ---------------------------------------------------------------- Operaciones largas y lotes
+
+- id: lro
+  termino: LRO
+  tipo: sigla
+  siglas: Long-Running Operation
+  idioma: en
+  traduccion: Operación de larga duración
+  definicion: "Operación que tarda más de lo que un cliente puede esperar en una petición HTTP. La API la acepta con 202, entrega un monitor de estado y el cliente consulta su avance hasta que termina."
+  area: apis
+  leccion: apis-operaciones-largas
+  coincidencias: [LRO, LROs]
+  relacionados: [operacion-larga, monitor-de-estado, accepted-202]
+
+- id: operacion-larga
+  termino: Operación larga
+  tipo: concepto
+  definicion: "Trabajo que no cabe en un request (reportes, importaciones, aprovisionamiento): se acepta, se procesa en segundo plano y se consulta por su identificador. En inglés, long-running operation (LRO)."
+  area: apis
+  leccion: apis-operaciones-largas
+  coincidencias: [operación larga, operaciones largas, Operación larga, Operaciones largas]
+  relacionados: [lro, monitor-de-estado, job]
+
+- id: monitor-de-estado
+  termino: Monitor de estado
+  tipo: concepto
+  definicion: "Recurso, como /v1/operaciones/{id}, que describe una operación larga: su estado (pendiente, en ejecución, completada, fallida o cancelada), el progreso y el resultado o el error. Se retiene un tiempo documentado después de terminar."
+  area: apis
+  leccion: apis-operaciones-largas
+  coincidencias: [monitor de estado, monitores de estado, Monitor de estado]
+  relacionados: [lro, retry-after, polling]
+
+- id: accepted-202
+  termino: 202 Accepted
+  tipo: concepto
+  definicion: "Código HTTP que significa «recibí la petición y la voy a procesar», sin prometer que ya terminó ni que va a salir bien. En operaciones largas va acompañado de la URL del monitor de estado."
+  area: apis
+  leccion: apis-operaciones-largas
+  coincidencias: [202 Accepted]
+  relacionados: [lro, monitor-de-estado, codigo-de-estado]
+
+- id: cancelacion-cooperativa
+  termino: Cancelación cooperativa
+  tipo: concepto
+  definicion: "Forma de cancelar un trabajo en curso en la que solo se marca la solicitud y el propio worker la revisa en puntos seguros (entre lotes), limpia lo parcial y termina. Nadie mata el proceso a la fuerza."
+  area: apis
+  leccion: apis-operaciones-largas
+  coincidencias: [cancelación cooperativa, Cancelación cooperativa]
+  relacionados: [operacion-larga, worker]
+
+- id: endpoint-en-lote
+  termino: Endpoint en lote
+  tipo: concepto
+  definicion: "Endpoint que recibe varios elementos en una sola petición (crear 500 productos) y devuelve un resultado por elemento. Su contrato debe decir si es atómico (todo o nada) o de resultados parciales, y cuál es su tamaño máximo."
+  area: apis
+  leccion: apis-operaciones-largas
+  coincidencias: [endpoint en lote, endpoints en lote, Endpoint en lote, Endpoints en lote]
+  relacionados: [endpoint, aip]
+
+# ---------------------------------------------------------------- GraphQL federado y gRPC fuera del datacenter
+
+- id: federacion-graphql
+  termino: Federación GraphQL
+  tipo: concepto
+  definicion: "Arquitectura en la que varios equipos publican subgrafos independientes y un router los compone en un único supergrafo, que el cliente consume como si fuera una sola API GraphQL."
+  area: apis
+  leccion: apis-graphql-grpc
+  coincidencias: [federación GraphQL, Federación GraphQL]
+  relacionados: [graphql, subgrafo, supergrafo]
+
+- id: subgrafo
+  termino: Subgrafo
+  tipo: concepto
+  definicion: "Parte de un esquema GraphQL federado que pertenece a un equipo y se despliega por separado. Declara entidades con una llave para que otros subgrafos les agreguen campos."
+  area: apis
+  leccion: apis-graphql-grpc
+  coincidencias: [subgrafo, subgrafos, Subgrafo]
+  relacionados: [federacion-graphql, supergrafo]
+
+- id: supergrafo
+  termino: Supergrafo
+  tipo: concepto
+  definicion: "Esquema GraphQL completo que resulta de componer todos los subgrafos. El router lo usa para planear cómo repartir cada consulta entre los servicios."
+  area: apis
+  leccion: apis-graphql-grpc
+  coincidencias: [supergrafo, Supergrafo]
+  relacionados: [federacion-graphql, subgrafo]
+
+- id: grpc-web
+  termino: gRPC-Web
+  tipo: concepto
+  definicion: "Variante del protocolo gRPC que puede usarse desde el navegador, cuyas APIs no permiten manejar los trailers de HTTP/2 que gRPC necesita. Requiere un proxy (como Envoy) o soporte directo en el servidor."
+  area: apis
+  leccion: apis-graphql-grpc
+  coincidencias: [gRPC-Web]
+  relacionados: [grpc, connect-rpc]
+
+- id: connect-rpc
+  termino: Connect RPC
+  tipo: concepto
+  definicion: "Familia de librerías de código abierto que, desde un mismo handler definido en un .proto, sirve gRPC, gRPC-Web y el protocolo Connect: un POST con JSON o protobuf que se puede probar con curl."
+  area: apis
+  leccion: apis-graphql-grpc
+  coincidencias: [Connect RPC, ConnectRPC]
+  relacionados: [grpc, grpc-web]
+
+- id: transcodificacion
+  termino: Transcodificación HTTP/JSON a gRPC
+  tipo: concepto
+  definicion: "Traducción automática entre una API REST con JSON y un servicio gRPC, a partir de anotaciones google.api.http en el .proto. Permite exponer a terceros una API REST mientras internamente todo es gRPC."
+  area: apis
+  leccion: apis-graphql-grpc
+  coincidencias: [transcodificación, Transcodificación, transcodificar, Transcodificar]
+  relacionados: [grpc, aip]
+
+# ---------------------------------------------------------------- Webhooks, inventario y consumo de terceros
+
+- id: evento-thin
+  termino: Evento thin
+  tipo: concepto
+  definicion: "Evento o webhook delgado que solo dice qué pasó y a qué recurso (tipo, id y URL). El receptor consulta el estado actual con su autenticación, así que no actúa sobre datos viejos ni hace falta versionar el evento."
+  area: apis
+  leccion: apis-webhooks
+  coincidencias: [evento thin, eventos thin, Evento thin, Eventos thin]
+  relacionados: [webhook, evento-snapshot]
+
+- id: evento-snapshot
+  termino: Evento snapshot
+  tipo: concepto
+  definicion: "Evento o webhook que trae una foto completa del recurso en el momento del cambio. Evita una consulta extra, pero puede llegar desactualizado, cambia con cada versión de la API y replica datos sensibles."
+  area: apis
+  leccion: apis-webhooks
+  coincidencias: [evento snapshot, eventos snapshot, Evento snapshot, Eventos snapshot]
+  relacionados: [webhook, evento-thin]
+
+- id: inventario-de-apis
+  termino: Inventario de APIs
+  tipo: concepto
+  definicion: "Registro actualizado de cada host, entorno, versión y endpoint que expone una organización, con su dueño, audiencia y datos que maneja. Su ausencia es el riesgo API9 del OWASP API Security Top 10."
+  area: apis
+  leccion: apis-versionado-openapi
+  coincidencias: [inventario de APIs, Inventario de APIs]
+  relacionados: [api-sombra, api-zombi, owasp]
+
+- id: api-sombra
+  termino: API sombra
+  tipo: concepto
+  definicion: "Endpoint que funciona en producción pero no aparece en el inventario ni en la documentación: un endpoint de soporte, uno de depuración o un servicio que un equipo expuso por su cuenta. Nadie lo protege porque nadie sabe que existe."
+  area: apis
+  leccion: apis-versionado-openapi
+  coincidencias: [API sombra, APIs sombra]
+  relacionados: [inventario-de-apis, api-zombi]
+
+- id: api-zombi
+  termino: API zombi
+  tipo: concepto
+  definicion: "Versión o entorno de una API que se dio por retirado pero sigue respondiendo, normalmente sin los controles de seguridad que se agregaron después."
+  ejemplo: "Un /v1 o un host beta con la misma API de producción pero sin rate limiting."
+  area: apis
+  leccion: apis-versionado-openapi
+  coincidencias: [API zombi, APIs zombi]
+  relacionados: [inventario-de-apis, api-sombra]
+
+- id: consumo-inseguro-apis
+  termino: Consumo inseguro de APIs
+  tipo: concepto
+  definicion: "Riesgo API10 del OWASP API Security Top 10: confiar en lo que responde un tercero sin validarlo, seguir sus redirecciones a ciegas o no limitar el tamaño y el tiempo de sus respuestas."
+  area: apis
+  leccion: apis-llamados-externos
+  coincidencias: [consumo inseguro de APIs, Consumo inseguro de APIs]
+  relacionados: [owasp, ssrf, validacion]
+
+- id: firmas-mensajes-http
+  termino: HTTP Message Signatures
+  tipo: concepto
+  definicion: "Estándar (RFC 9421) para firmar componentes de una petición o respuesta HTTP (método, ruta, headers, cuerpo) de modo que el receptor verifique quién la envió y que nadie la modificó en el camino."
+  area: apis
+  leccion: apis-llamados-externos
+  coincidencias: [HTTP Message Signatures]
+  relacionados: [hmac, webhook]

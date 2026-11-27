@@ -1,0 +1,122 @@
+[
+  {
+    "id": "fundamentos",
+    "nombre": "Fundamentos y terminal",
+    "corto": "Fundamentos",
+    "color": "#7dd3a8",
+    "icono": "terminal",
+    "descripcion": "La base que no se negocia: terminal, git, HTTP, POO, redes y paso de paquetes, gestores de paquetes, concurrencia y rendimiento."
+  },
+  {
+    "id": "apis",
+    "nombre": "APIs y comunicación web",
+    "corto": "APIs",
+    "color": "#6cc7f0",
+    "icono": "api",
+    "descripcion": "REST, validación, errores, CORS, llamados externos resilientes, websockets, SSE, GraphQL, gRPC, webhooks, SSR y BFF."
+  },
+  {
+    "id": "bases-datos",
+    "nombre": "Bases de datos relacionales",
+    "corto": "SQL",
+    "color": "#8aa4ff",
+    "icono": "db",
+    "descripcion": "Crear tablas con semántica clara, normalizar, indexar, migrar, transacciones, inventarios concurrentes y escalar SQL."
+  },
+  {
+    "id": "nosql-cache",
+    "nombre": "NoSQL, Redis y datos distribuidos",
+    "corto": "NoSQL",
+    "color": "#ff8a7a",
+    "icono": "redis",
+    "descripcion": "Redis, MongoDB, sincronizar varias bases, CQRS, event sourcing, motores de búsqueda y consistencia distribuida."
+  },
+  {
+    "id": "datos",
+    "nombre": "Datos y analítica",
+    "corto": "Datos",
+    "color": "#c9a27e",
+    "icono": "chart",
+    "descripcion": "OLTP vs OLAP, ETL/ELT y CDC hacia el warehouse, bases columnares (ClickHouse, DuckDB), series de tiempo y contratos de datos."
+  },
+  {
+    "id": "seguridad",
+    "nombre": "Seguridad",
+    "corto": "Seguridad",
+    "color": "#ff5d73",
+    "icono": "shield",
+    "descripcion": "El área más importante: contraseñas, tokens, sesiones, OAuth, OWASP, inyecciones, rate limiting, DDoS, cifrado, auditoría y zero trust."
+  },
+  {
+    "id": "archivos",
+    "nombre": "Archivos y documentos",
+    "corto": "Archivos",
+    "color": "#f5c26b",
+    "icono": "file",
+    "descripcion": "Carga y validación de archivos, almacenamiento de objetos, antivirus, extracción de información, validación de documentos y análisis masivo."
+  },
+  {
+    "id": "integraciones",
+    "nombre": "Integraciones y pagos",
+    "corto": "Integraciones",
+    "color": "#7aa2c8",
+    "icono": "plug",
+    "descripcion": "Pasarelas de pago (PSE, Nequi, 3DS), ledger y conciliación, notificaciones que llegan (email, SMS, push, WhatsApp), sincronización con terceros y tu API como producto."
+  },
+  {
+    "id": "mensajeria",
+    "nombre": "Mensajería y asincronía",
+    "corto": "Mensajería",
+    "color": "#c79bff",
+    "icono": "queue",
+    "descripcion": "Colas, jobs en segundo plano, RabbitMQ, Kafka, idempotencia, reintentos, sagas y arquitecturas orientadas a eventos."
+  },
+  {
+    "id": "arquitectura",
+    "nombre": "Arquitectura de software",
+    "corto": "Arquitectura",
+    "color": "#5fe0d0",
+    "icono": "layers",
+    "descripcion": "Estructura de proyectos, capas, inyección de dependencias, monolito vs microservicios, hexagonal, DDD y decisiones de diseño."
+  },
+  {
+    "id": "calidad",
+    "nombre": "Testing y observabilidad",
+    "corto": "Calidad",
+    "color": "#b6e36b",
+    "icono": "pulse",
+    "descripcion": "Pruebas unitarias y de integración, logs estructurados, métricas, trazas, pruebas de carga, SLOs e incidentes."
+  },
+  {
+    "id": "infra",
+    "nombre": "Infraestructura, despliegue y nube",
+    "corto": "Infra",
+    "color": "#f0a35e",
+    "icono": "cloud",
+    "descripcion": "Docker, CI/CD, proxies y TLS, cómo dimensionar la máquina correcta, AWS y Azure, Kubernetes, autoescalado, costos y alta disponibilidad."
+  },
+  {
+    "id": "plataforma",
+    "nombre": "Plataforma, IaC y DevOps",
+    "corto": "Plataforma",
+    "color": "#ef8fb0",
+    "icono": "server",
+    "descripcion": "Terraform/OpenTofu, redes en la nube, serverless, CDN y edge, GitOps con Argo CD, Kubernetes día 2, platform engineering y migraciones a la nube."
+  },
+  {
+    "id": "ia-backend",
+    "nombre": "IA en el backend",
+    "corto": "IA",
+    "color": "#e879c9",
+    "icono": "spark",
+    "descripcion": "Términos de IA, conexión segura con modelos, streaming, salidas estructuradas, RAG, enrutadores de modelos, agentes, MCP, guardrails y evaluación."
+  },
+  {
+    "id": "oficio",
+    "nombre": "Oficio de ingeniería senior",
+    "corto": "Oficio",
+    "color": "#e8d98a",
+    "icono": "users",
+    "descripcion": "Lo que no es código pero define a un senior: code review, programar con agentes de IA, design docs, estimación, deuda técnica, entrevistas, comunicación con negocio, mentoría y métricas de entrega."
+  }
+]
