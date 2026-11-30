@@ -3,10 +3,20 @@
 **Curso web gratuito para convertirse en ingeniero backend senior**, de **Junior → Semi-mid → Semi-senior → Senior**,
 con cada implementación en **Python, Node.js (TypeScript) y C#/.NET**.
 
-🌐 **Sitio:** https://jhonedinson-shongo.github.io/shongo-backend-readmap/
+**🔗 Ver en vivo: [jhonedinson-shongo.github.io/shongo-backend-readmap](https://jhonedinson-shongo.github.io/shongo-backend-readmap/)**
+
+[![Deploy a GitHub Pages](https://github.com/JhonEdinson-Shongo/shongo-backend-readmap/actions/workflows/deploy.yml/badge.svg)](https://github.com/JhonEdinson-Shongo/shongo-backend-readmap/actions/workflows/deploy.yml)
+![Vue](https://img.shields.io/badge/Vue-3.5-42b883?logo=vuedotjs&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-38b2ac?logo=tailwindcss&logoColor=white)
+![GSAP](https://img.shields.io/badge/GSAP-3-0ae448?logo=greensock&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-WebAssembly-003b57?logo=sqlite&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)
+
+[![Portada: «De junior a senior, una petición a la vez», junto a una terminal que consulta el progreso con curl y devuelve JSON.](docs/screenshots/hero.jpg)](https://jhonedinson-shongo.github.io/shongo-backend-readmap/)
 
 - **158 lecciones** en 13 áreas, con escenarios reales, “cuándo usarlo y cuándo no”, errores comunes, checklist y quiz.
-- **1.021 términos y siglas** (JWT, CORS, CQRS, RAG…) explicados en español, con tooltip donde aparezcan.
+- **1.237 términos y siglas** (JWT, CORS, CQRS, RAG…) explicados en español, con tooltip donde aparezcan.
 - **Progreso local** en SQLite dentro del navegador: sin cuentas, sin servidor; exportable e importable.
 - Énfasis en **seguridad**: contraseñas, tokens, sesiones, cargue de archivos, rate limiting y DDoS, cadena de suministro.
 
@@ -21,6 +31,58 @@ con cada implementación en **Python, Node.js (TypeScript) y C#/.NET**.
 | | | Oficio de ingeniería senior | 5 |
 
 Las áreas *Datos y analítica* e *Integraciones y pagos* están planeadas (ver [docs/analisis-brechas.md](docs/analisis-brechas.md)).
+
+## El recorrido
+
+La portada presenta la escalera de niveles, el viaje de una petición por todo el backend y la seguridad como hilo conductor.
+
+| Cuatro niveles | El viaje de una petición |
+|---|---|
+| ![Tarjetas de los niveles Junior, Semi-mid, Semi-senior y Senior, cada una con lo que se espera en ese nivel](docs/screenshots/niveles.jpg) | ![Diagrama animado de una petición que pasa por CDN, balanceador, APIs, Redis, PostgreSQL y una cola, con la lista de paradas al lado](docs/screenshots/peticion.jpg) |
+| **La seguridad como hilo** | **13 áreas del backend** |
+| ![Las 27 lecciones de seguridad listadas junto al título «La seguridad no es un módulo. Es el hilo.»](docs/screenshots/seguridad.jpg) | ![Tarjetas de áreas con ícono, descripción, número de lecciones y anillo de progreso](docs/screenshots/areas.jpg) |
+
+### El roadmap completo
+
+Cada fila es un área y cada columna un nivel. Se filtra por pendientes, completadas o nivel.
+
+![Matriz de áreas por niveles con las lecciones de Fundamentos y terminal en cada columna](docs/screenshots/roadmap.jpg)
+
+### Una lección
+
+Cada lección tiene la idea, cómo funciona, implementación en los tres lenguajes, escenario real, cuándo usarlo y cuándo no, errores comunes, seguridad, checklist y quiz. El índice lateral sigue la lectura.
+
+| Portada de la lección | Código en tres lenguajes |
+|---|---|
+| ![Lección «Crear y verificar JWT sin dispararte en el pie» con nivel, duración, escenario, requisitos previos y botón para marcarla completada](docs/screenshots/leccion.jpg) | ![Sección de implementación con un bloque de terminal y pestañas Python, Node.js y C#/.NET](docs/screenshots/codigo.jpg) |
+| **Términos con tooltip** | **Quiz** |
+| ![Tooltip sobre la sigla JWT con su significado letra por letra, la definición y un ejemplo](docs/screenshots/termino.jpg) | ![Quiz «Comprueba lo aprendido» con preguntas de opción múltiple](docs/screenshots/quiz.jpg) |
+
+### Escenarios, términos y búsqueda
+
+| Escenarios reales | Diccionario de términos |
+|---|---|
+| ![«158 escenarios donde esto sí importó», con filtros por área y tarjetas de casos](docs/screenshots/escenarios.jpg) | ![Diccionario con 1.237 términos, buscador, filtros por área y abecedario](docs/screenshots/terminos.jpg) |
+| **Buscador (⌘K / Ctrl+K)** | **Un lenguaje para todo el curso** |
+| ![Buscador abierto con la consulta «rate limit», mostrando un término y tres lecciones](docs/screenshots/buscador.jpg) | ![Bloque de código de un rate limiter con pestañas Python, Node.js y C#/.NET](docs/screenshots/lenguajes.jpg) |
+
+### Tu progreso, en SQLite
+
+En **/progreso** la base local se consulta con SQL de solo lectura, y se exporta o importa como `.sqlite`.
+
+![Consola SQL con la consulta de tablas y su resultado: migraciones, progreso, intentos_quiz, notas, checklist, actividad y preferencias](docs/screenshots/consola-sql.jpg)
+
+### Modo claro
+
+| Portada | Lección |
+|---|---|
+| ![Portada en modo claro](docs/screenshots/hero-claro.jpg) | ![Código de una lección en modo claro](docs/screenshots/codigo-claro.jpg) |
+
+### En el celular
+
+| Portada | Roadmap | Lección |
+|---|---|---|
+| ![Portada en el celular](docs/screenshots/movil-portada.jpg) | ![Roadmap en el celular](docs/screenshots/movil-roadmap.jpg) | ![Código de una lección en el celular](docs/screenshots/movil-leccion.jpg) |
 
 ## Arrancar
 
